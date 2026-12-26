@@ -216,13 +216,13 @@ async function init(){
 
     client.auth.onAuthStateChange((event,session)=>{
       // Ignore INITIAL_SESSION/null callbacks: they must not reset the OTP form.
-      if(event==="SIGNED_IN"&&session) void showApp(session.user);
+      if(event==="SIGNED_IN"&&session){adminActivity();void showApp(session.user);}
       if(event==="SIGNED_OUT") showLogin();
     });
 
     const {data,error}=await client.auth.getSession();
     if(error) throw error;
-    if(data?.session) await showApp(data.session.user);
+    if(data?.session){adminActivity();await showApp(data.session.user);}
     else showLogin();
 
     if(!data?.session) say("loginMessage","");
@@ -287,6 +287,30 @@ function wireOtpLogin(){
   });
 }
 function showLogin(){ currentUser=null; $("loginView").hidden=false; $("appView").hidden=true; }
+
+const ADMIN_IDLE_LIMIT=5*60*1000;
+let adminIdleTimer=null,adminLastActivity=Date.now(),adminIdleSigningOut=false;
+function adminActivity(){
+ adminLastActivity=Date.now();
+ if(adminIdleTimer)clearTimeout(adminIdleTimer);
+ adminIdleTimer=setTimeout(checkAdminIdle,ADMIN_IDLE_LIMIT+50);
+}
+async function checkAdminIdle(){
+ if(adminIdleSigningOut)return;
+ const remaining=ADMIN_IDLE_LIMIT-(Date.now()-adminLastActivity);
+ if(remaining>0){adminIdleTimer=setTimeout(checkAdminIdle,remaining+50);return;}
+ const {data}=await client.auth.getSession();
+ if(!data?.session)return;
+ adminIdleSigningOut=true;
+ try{await client.auth.signOut({scope:"local"});}catch(error){console.error("Admin idle sign-out:",error);}
+ showLogin();
+ say("loginMessage","Sesión cerrada automáticamente tras 5 minutos sin actividad por seguridad.");
+ adminIdleSigningOut=false;
+}
+["pointerdown","pointermove","keydown","scroll","touchstart","click"].forEach(type=>document.addEventListener(type,adminActivity,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)adminActivity();else checkAdminIdle();});
+window.addEventListener("focus",adminActivity);
+
 
 const overviewQueryCache=new Map();
 const OVERVIEW_QUERY_CACHE_TTL_MS=30_000;
