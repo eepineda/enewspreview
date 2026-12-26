@@ -81,3 +81,14 @@ html body main .comments-panel{margin-top:48px!important;padding-top:30px!import
  html body main .article-body p{font-size:17px!important;line-height:1.8!important;margin-bottom:1.45em!important}
  html body main .article-hero .hero{max-height:280px!important}
 }
+
+
+/* Site-wide article paragraph rhythm: apply to every generated Spanish and English story. */
+html body main .article-body p{
+  margin:0 0 1.8em!important;
+  padding:0!important;
+  line-height:1.9!important;
+}
+html body main .article-body p+p{margin-top:.25em!important}
+html body main .article-body p:last-child{margin-bottom:0!important}
+@media(max-width:700px){html body main .article-body p{margin-bottom:1.55em!important;line-height:1.82!important}}
