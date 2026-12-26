@@ -26,3 +26,49 @@
 .edition-stage-actions--export{max-width:1180px;margin:0 auto 14px}
 #prepareSaveDraftBtn{min-height:43px}
 @media(max-width:600px){.edition-stage-actions{display:grid;grid-template-columns:1fr}.edition-stage-actions button{width:100%}}
+
+/* Approval queue — align the legacy review panel with the current editorial workspace */
+#editionReviewPanel{
+  max-width:1180px!important;margin:16px auto 20px!important;padding:22px 24px!important;
+  border:1px solid #dce4ec!important;border-radius:14px!important;background:#fff!important;
+  color:#173653!important;box-shadow:0 6px 22px rgba(17,39,66,.055)!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+#editionReviewPanel #editionReviewTitle{
+  margin:0 0 6px!important;color:#173653!important;
+  font:750 22px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:-.35px;
+}
+#editionReviewPanel #editionReviewDescription{
+  margin:0 0 16px!important;color:#718096!important;
+  font:13px/1.55 Arial,Helvetica,sans-serif!important;
+}
+#editionReviewList{display:grid!important;gap:10px!important}
+#editionReviewList>div,#editionReviewList>.edition-review-item,#editionReviewList>article{
+  padding:16px 17px!important;border:1px solid #e1e8ef!important;border-radius:10px!important;
+  background:#f8fafc!important;color:#263b50!important;
+  font:13px/1.5 Arial,Helvetica,sans-serif!important;
+}
+#editionReviewList strong,#editionReviewList h3,#editionReviewList h4{
+  color:#173653!important;font:700 15px/1.35 Arial,Helvetica,sans-serif!important;
+}
+#editionReviewList a{
+  display:inline-block;margin:5px 12px 4px 0!important;color:#24557d!important;
+  font:700 12px/1.4 Arial,Helvetica,sans-serif!important;text-decoration:none!important;
+  border-bottom:1px solid #b9cbdc;
+}
+#editionReviewList a:hover{color:#9e3445!important;border-color:#9e3445}
+#editionReviewList button{
+  min-height:37px!important;margin:7px 7px 0 0!important;padding:9px 13px!important;
+  border:1px solid #d5e0ea!important;border-radius:8px!important;
+  background:#fff!important;color:#173653!important;font:700 12px Arial,Helvetica,sans-serif!important;
+  cursor:pointer;
+}
+#editionReviewList button:first-of-type{background:#173653!important;border-color:#173653!important;color:#fff!important}
+#editionReviewList button.danger,#editionReviewList button.delete,
+#editionReviewList button[ data-action="delete"]{border-color:#d7a0a7!important;color:#9e3445!important}
+#editionReviewPanel #reloadEditionReviews{
+  margin-top:14px!important;padding:10px 14px!important;border:1px solid #d5e0ea!important;
+  border-radius:8px!important;background:#f8fafc!important;color:#173653!important;
+  font:700 12px Arial,Helvetica,sans-serif!important;cursor:pointer;
+}
+@media(max-width:700px){#editionReviewPanel{margin:12px!important;padding:16px!important}#editionReviewPanel #editionReviewTitle{font-size:19px!important}}
