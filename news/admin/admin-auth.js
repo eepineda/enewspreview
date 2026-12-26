@@ -38,6 +38,29 @@ window.runOldEditionPdfCleanup = async function(button){
     if(button){button.disabled=false;button.textContent="Reintentar purga";delete button.dataset.running;}
   }
 };
+window.runFailedDeliveryEmailPurge=async function(button){
+ if(button?.dataset.running==="true")return;
+ const status=document.getElementById("purgeFailedDeliveryEmailsStatus");
+ if(!window.confirm("Se eliminarán únicamente los registros con estado «failed» de la cola de distribución. No se borrarán correos enviados, suscriptores, cuentas, ediciones ni documentos PDF. Esta acción no reenvía mensajes. ¿Confirmas?"))return;
+ if(button){button.dataset.running="true";button.disabled=true;button.textContent="Purgando…";}
+ if(status)status.textContent="Comprobando permisos y purgando solo los registros fallidos…";
+ try{
+  const result=await invokePrintEdition("purge_failed_delivery_emails");
+  if(!result?.verified||Number(result.remaining)!==0)throw new Error("No se pudo verificar que la cola de fallidos haya quedado vacía.");
+  if(status)status.textContent=result.removed+" registros de correo fallido eliminados. Los correos enviados y las cuentas de lectores se conservaron.";
+  if(button){button.textContent="Purga completada";button.classList.remove("danger");}
+  await loadEditionDistribution();
+ }catch(error){
+  console.error("Failed delivery email purge:",error);
+  if(status)status.textContent="No se pudo completar la purga: "+(error?.message||"Error inesperado.");
+  if(button){button.disabled=false;button.textContent="Reintentar purga";delete button.dataset.running;}
+ }
+};
+document.addEventListener("click",event=>{
+ const button=event.target instanceof Element?event.target.closest("#purgeFailedDeliveryEmailsBtn"):null;
+ if(button){event.preventDefault();window.runFailedDeliveryEmailPurge(button);}
+},true);
+
 document.addEventListener("click",event=>{
   const button=event.target instanceof Element?event.target.closest("#purgeOldEditionPdfsBtn"):null;
   if(button){event.preventDefault();window.runOldEditionPdfCleanup(button);}
