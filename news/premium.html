@@ -588,14 +588,40 @@ header.premium-masthead > a.premium-brand > span.premium-brand-news{
  let client=null;
  if(window.supabase?.createClient){
   client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"sb-poywsdigujbarvnzbfnz-auth-token"}});
+
+  const READER_IDLE_LIMIT=5*60*1000;
+  let readerIdleTimer=null,readerLastActivity=Date.now(),readerIdleSigningOut=false;
+  const stopReaderIdle=()=>{if(readerIdleTimer)clearTimeout(readerIdleTimer);readerIdleTimer=null;};
+  const readerActivity=async()=>{
+   const {data:{session}}=await client.auth.getSession();
+   if(!session){stopReaderIdle();return;}
+   readerLastActivity=Date.now();stopReaderIdle();
+   readerIdleTimer=setTimeout(checkReaderIdle,READER_IDLE_LIMIT+50);
+  };
+  async function checkReaderIdle(){
+   const remaining=READER_IDLE_LIMIT-(Date.now()-readerLastActivity);
+   if(remaining>0){readerIdleTimer=setTimeout(checkReaderIdle,remaining+50);return;}
+   if(readerIdleSigningOut)return;
+   const {data:{session}}=await client.auth.getSession();
+   if(!session){stopReaderIdle();return;}
+   readerIdleSigningOut=true;stopReaderIdle();
+   try{await client.auth.signOut({scope:"local"});}catch(error){console.error("Reader idle sign-out:",error);}
+   $("readerEditions").innerHTML="";
+   message(document.documentElement.lang==="en"?"You were signed out after five minutes of inactivity for security.":"Tu sesión se cerró automáticamente tras 5 minutos sin actividad por seguridad.");
+   readerIdleSigningOut=false;
+  }
+  ["pointerdown","pointermove","keydown","scroll","touchstart","click"].forEach(type=>document.addEventListener(type,readerActivity,{passive:true}));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)readerActivity();else checkReaderIdle();});
+  window.addEventListener("focus",readerActivity);
   const renderAccount=async()=>{
    const {data:{session}}=await client.auth.getSession();
    $("readerSignedOut").hidden=!!session;
    $("readerSignedIn").hidden=!session;
    if(session)$("readerIdentity").textContent=session.user.email||"";
   };
-  client.auth.onAuthStateChange(()=>{renderAccount();});
+  client.auth.onAuthStateChange((_event,session)=>{if(session)readerActivity();else stopReaderIdle();renderAccount();});
   renderAccount();
+  readerActivity();
   $("readerLogin").addEventListener("click",async()=>{
    const email=$("readerEmail").value.trim();
    if(!email){message(document.documentElement.lang==="en"?"Enter your email address.":"Introduce tu correo electrónico.");return;}
