@@ -590,11 +590,10 @@ header.premium-masthead > a.premium-brand > span.premium-brand-news{
   client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"sb-poywsdigujbarvnzbfnz-auth-token"}});
 
   const READER_IDLE_LIMIT=5*60*1000;
-  let readerIdleTimer=null,readerLastActivity=Date.now(),readerIdleSigningOut=false;
+  let readerIdleTimer=null,readerLastActivity=Date.now(),readerIdleSigningOut=false,readerSessionActive=false;
   const stopReaderIdle=()=>{if(readerIdleTimer)clearTimeout(readerIdleTimer);readerIdleTimer=null;};
-  const readerActivity=async()=>{
-   const {data:{session}}=await client.auth.getSession();
-   if(!session){stopReaderIdle();return;}
+  const readerActivity=()=>{
+   if(!readerSessionActive)return;
    readerLastActivity=Date.now();stopReaderIdle();
    readerIdleTimer=setTimeout(checkReaderIdle,READER_IDLE_LIMIT+50);
   };
@@ -615,11 +614,12 @@ header.premium-masthead > a.premium-brand > span.premium-brand-news{
   window.addEventListener("focus",readerActivity);
   const renderAccount=async()=>{
    const {data:{session}}=await client.auth.getSession();
+   readerSessionActive=!!session;
    $("readerSignedOut").hidden=!!session;
    $("readerSignedIn").hidden=!session;
-   if(session)$("readerIdentity").textContent=session.user.email||"";
+   if(session){$("readerIdentity").textContent=session.user.email||"";readerActivity();}else stopReaderIdle();
   };
-  client.auth.onAuthStateChange((_event,session)=>{if(session)readerActivity();else stopReaderIdle();renderAccount();});
+  client.auth.onAuthStateChange((_event,session)=>{readerSessionActive=!!session;if(session)readerActivity();else stopReaderIdle();renderAccount();});
   renderAccount();
   readerActivity();
   $("readerLogin").addEventListener("click",async()=>{
