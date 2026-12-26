@@ -37,6 +37,30 @@ Deno.serve(async (req: Request) => {
   } catch { return json({ error: "Solicitud no válida." }, 400); }
   const action = String(payload.action || "load");
 
+  if (action === "cover_preview") {
+    const { data: edition, error } = await db.from("published_editions")
+      .select("id,issue_number,title,published_at,pdf_path")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error || !edition?.pdf_path) {
+      console.error("Public cover preview could not find the latest Spanish PDF:", error?.message);
+      return json({ error: "No hay una edición publicada con PDF disponible." }, 404);
+    }
+    const { data: signed, error: signedError } = await db.storage.from("weekly-editions")
+      .createSignedUrl(edition.pdf_path, 1800, { download: false });
+    if (signedError || !signed?.signedUrl) {
+      console.error("Could not create public cover preview URL:", signedError?.message);
+      return json({ error: "No se pudo preparar la vista previa de la portada." }, 500);
+    }
+    return json({ edition: {
+      id: edition.id, issue_number: edition.issue_number, title: edition.title,
+      published_at: edition.published_at, pdf_url: signed.signedUrl,
+    }});
+  }
+
+
   if (action === "public_list") {
     const { data: editions, error } = await db.from("published_editions")
       .select("id,issue_number,slug,title,edition_type,description,published_at,pdf_path,pdf_path_en,ad_campaign_id")
