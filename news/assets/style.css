@@ -799,3 +799,49 @@ body:not(.article-page) main .meta,
 body:not(.article-page) main .comments-panel .section-label {
   text-align: left !important;
 }
+
+
+/* Global editorial alignment: justify long-form reading text across EVOFORD NEWS,
+   in both Spanish and English. Headlines, navigation, controls and short metadata
+   remain left-aligned for legibility. */
+body :is(
+  p,
+  li,
+  blockquote,
+  dd,
+  figcaption,
+  .dek,
+  .summary,
+  .excerpt,
+  .description,
+  .article-summary,
+  .story-summary,
+  .card-description,
+  .editorial-note,
+  .intro-copy,
+  .section-intro,
+  .feature-copy p,
+  .startup-copy p,
+  .briefing-card p,
+  .country-story p,
+  .opinion p,
+  .article-body,
+  .article-body p,
+  .article-body li,
+  .article-content,
+  .article-content p,
+  .article-content li,
+  .content-body,
+  .content-body p,
+  .content-body li
+) {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: none !important;
+  overflow-wrap: break-word;
+}
+
+/* Keep compact interface text and editorial hierarchy aligned naturally. */
+body :is(h1,h2,h3,h4,h5,h6,nav a,button,label,.kicker,.meta,.date,.lead-meta,.section-label,.eyebrow) {
+  text-align: initial;
+}
