@@ -429,9 +429,15 @@ async function approveReviewedEdition(id,button){
  }catch(error){alert(error.message||(language==="en"?"Could not approve the edition.":"No se pudo aprobar la edición."));button.disabled=false;button.textContent=language==="en"?"Approve & distribute":"Aprobar y distribuir";}
 }
 document.addEventListener("click",event=>{
- const del=event.target.closest("[data-delete-review]");if(del){deleteReviewedEdition(del.getAttribute("data-delete-review"),del);return;}
- const button=event.target.closest("[data-approve-review]");if(button)approveReviewedEdition(button.getAttribute("data-approve-review"),button);
+ const button=event.target instanceof Element?event.target.closest("[data-approve-review]"):null;
+ if(button)approveReviewedEdition(button.getAttribute("data-approve-review"),button);
 });
+document.addEventListener("click",event=>{
+ const del=event.target instanceof Element?event.target.closest("[data-delete-review]"):null;
+ if(!del)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ deleteReviewedEdition(del.getAttribute("data-delete-review"),del);
+},true);
 $("reloadEditionReviews")?.addEventListener("click",loadEditionReviews);
 
 
