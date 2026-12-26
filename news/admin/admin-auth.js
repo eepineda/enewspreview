@@ -18,6 +18,31 @@ const isAdminEmail = email => ADMIN_EMAILS.includes((email || "").trim().toLower
 let client = null;
 let currentUser = null;
 const $ = (id) => document.getElementById(id);
+
+window.runOldEditionPdfCleanup = async function(button){
+  if(button?.dataset.running==="true")return;
+  const status=document.getElementById("purgeOldEditionPdfsStatus");
+  const confirmation="Esta acción eliminará los PDF históricos del almacenamiento y conservará únicamente los dos PDF (español e inglés) vinculados a la edición publicada más reciente. No borra artículos, suscripciones ni lectores. Es irreversible. ¿Confirmas la purga?";
+  if(!window.confirm(confirmation))return;
+  if(button){button.dataset.running="true";button.disabled=true;button.textContent="Purgando archivos…";}
+  if(status)status.textContent="Solicitud recibida. Comprobando sesión de administrador y archivos de la edición vigente…";
+  try{
+    if(!client)throw new Error("El servicio del panel aún no está inicializado. Recarga la página e inténtalo de nuevo.");
+    const result=await invokePrintEdition("cleanup_old_edition_pdfs");
+    if(!result?.verified)throw new Error("La verificación no confirma que queden exactamente los dos PDF permitidos.");
+    if(status)status.textContent="Purga verificada: "+result.removed+" PDF antiguos eliminados. Se conservan los 2 PDF de la edición vigente ("+(result.edition_title||"edición publicada")+", "+new Date(result.published_at).toLocaleDateString("es-GB")+").";
+    if(button){button.textContent="Purga completada";button.classList.remove("danger");}
+  }catch(error){
+    console.error("PDF cleanup:",error);
+    if(status)status.textContent="No se pudo completar la purga: "+(error?.message||"Error inesperado.");
+    if(button){button.disabled=false;button.textContent="Reintentar purga";delete button.dataset.running;}
+  }
+};
+document.addEventListener("click",event=>{
+  const button=event.target instanceof Element?event.target.closest("#purgeOldEditionPdfsBtn"):null;
+  if(button){event.preventDefault();window.runOldEditionPdfCleanup(button);}
+},true);
+
 const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90);
 
 function say(id, message){ $(id).textContent = message || ""; }
@@ -1709,28 +1734,7 @@ function wireArticleFormatters(){
   });
 }
 
-document.addEventListener("click",async event=>{
-  const button=event.target.closest("#purgeOldEditionPdfsBtn");
-  if(!button)return;
-  event.preventDefault();
-  if(button.dataset.running==="true")return;
-  const status=$("purgeOldEditionPdfsStatus");
-  const confirmation="Esta acción eliminará los PDF históricos del almacenamiento y conservará únicamente los dos PDF (español e inglés) vinculados a la edición publicada más reciente. No borra artículos, suscripciones ni lectores. Es irreversible. ¿Confirmas la purga?";
-  if(!window.confirm(confirmation))return;
-  button.dataset.running="true";button.disabled=true;button.textContent="Purgando archivos…";
-  if(status)status.textContent="Solicitud recibida. Comprobando sesión de administrador y archivos de la edición vigente…";
-  try{
-    if(!client)throw new Error("El servicio del panel aún no está inicializado. Recarga la página e inténtalo de nuevo.");
-    const result=await invokePrintEdition("cleanup_old_edition_pdfs");
-    if(!result?.verified)throw new Error("La verificación no confirma que queden exactamente los dos PDF permitidos.");
-    if(status)status.textContent="Purga verificada: "+result.removed+" PDF antiguos eliminados. Se conservan los 2 PDF de la edición vigente ("+(result.edition_title||"edición publicada")+", "+new Date(result.published_at).toLocaleDateString("es-GB")+").";
-    button.textContent="Purga completada";button.classList.remove("danger");
-  }catch(error){
-    if(status)status.textContent="No se pudo completar la purga: "+(error?.message||"Error inesperado.");
-    button.disabled=false;button.textContent="Reintentar purga";
-    delete button.dataset.running;
-  }
-});
+
 function wire(){
   wireArticleFormatters();
 
