@@ -624,19 +624,31 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
 <script src="assets/app-navigation.js?v=20261221-countries-nav1" defer></script>
 <script src="assets/pwa.js?v=20261122-cache1" defer></script>
 <script src="assets/desktop-navigation.js?v=20261215-premiumnav1" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
 <script>
 (function(){
  const endpoint="https://poywsdigujbarvnzbfnz.supabase.co/functions/v1/print-edition",publicKey="sb_publishable_1t7gv1Y9-6HHwMqW5E343A_51GH_L7f";
  const root=document.getElementById("printCoverPreview"),image=document.getElementById("printCoverImage"),large=document.getElementById("printCoverLarge"),dialog=document.getElementById("printCoverDialog");
  if(!root||!image||!large||!dialog)return;
+ const renderCover=async pdfUrl=>{
+  if(!window.pdfjsLib)throw new Error("No se pudo cargar el visor PDF.");
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await window.pdfjsLib.getDocument({url:pdfUrl}).promise;
+  const page=await pdf.getPage(1),viewport=page.getViewport({scale:1.15});
+  const canvas=document.createElement("canvas"),context=canvas.getContext("2d",{alpha:false});
+  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+  await page.render({canvasContext:context,viewport}).promise;
+  const preview=canvas.toDataURL("image/jpeg",0.9);image.src=preview;large.src=preview;
+ };
  fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicKey,"Authorization":"Bearer "+publicKey},body:JSON.stringify({action:"cover_preview"})})
- .then(response=>{if(!response.ok)throw new Error("Cover preview unavailable");return response.json();})
- .then(data=>{const cover=data.edition;if(!cover||!/^https:/i.test(cover.cover_image_url||""))return;
- image.src=cover.cover_image_url;large.src=cover.cover_image_url;
- const title=document.getElementById("printCoverTitle"),meta=document.getElementById("printCoverMeta");
- if(title)title.textContent=cover.title||"Evoford News";
- if(meta){const date=cover.published_at?new Date(cover.published_at):null;meta.textContent="N.º "+(cover.issue_number||"—")+(date&&!Number.isNaN(date.getTime())?" · "+date.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}):"")+" · Primera página";}
- root.hidden=false;}).catch(error=>console.warn("Evoford print cover preview:",error));
+ .then(response=>{if(!response.ok)throw new Error("Cover preview unavailable ("+response.status+")");return response.json();})
+ .then(async data=>{const cover=data.edition;if(!cover||!/^https:/i.test(cover.pdf_url||""))throw new Error("La edición publicada no tiene un PDF de portada disponible.");
+  await renderCover(cover.pdf_url);
+  const title=document.getElementById("printCoverTitle"),meta=document.getElementById("printCoverMeta");
+  if(title)title.textContent=cover.title||"Evoford News";
+  if(meta){const date=cover.published_at?new Date(cover.published_at):null;meta.textContent="N.º "+(cover.issue_number||"—")+(date&&!Number.isNaN(date.getTime())?" · "+date.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}):"")+" · Primera página";}
+  root.hidden=false;
+ }).catch(error=>{console.warn("Evoford print cover preview:",error);root.hidden=true;});
  document.getElementById("printCoverOpen")?.addEventListener("click",()=>{if(dialog.showModal)dialog.showModal();});
  document.getElementById("printCoverClose")?.addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
