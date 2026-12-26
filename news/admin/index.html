@@ -199,6 +199,10 @@
       <p id="stripeReconcileMessage" class="message" role="status"></p>
       <div id="editionDistributionStats" class="overview-grid"><p class="muted">Cargando distribución…</p></div>
       <p id="editionDistributionMessage" class="message" role="status"></p>
+      <div class="edition-command-toolbar" style="margin:12px 0">
+        <button type="button" class="secondary danger" id="purgeFailedDeliveryEmailsBtn">Purgar correos fallidos</button>
+        <span id="purgeFailedDeliveryEmailsStatus" class="muted" role="status" aria-live="polite">Elimina únicamente registros fallidos; conserva los enviados, suscriptores y ediciones.</span>
+      </div>
       <div class="edition-safety-note">
         <div><strong>Distribución protegida</strong><p class="muted">La distribución general sigue desactivada. Las pruebas se envían únicamente al correo administrador y no activan envíos a suscriptores.</p></div>
         <div class="edition-test-groups">
