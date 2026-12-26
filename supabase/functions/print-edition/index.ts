@@ -119,6 +119,32 @@ Deno.serve(async (req: Request) => {
   const adminEmails = ["eepinedacarrasco@gmail.com", "speepineda@gmail.com"];
   const isAdmin = adminEmails.includes(email);
 
+  if (action === "purge_failed_delivery_emails") {
+    if (!isAdmin) return json({ error: "No tienes permiso para purgar el historial de correos." }, 403);
+    const { data: failedRows, error: countError } = await db.from("edition_delivery_queue")
+      .select("id").eq("status", "failed");
+    if (countError) {
+      console.error("Failed email purge count failed:", countError.message);
+      return json({ error: "No se pudo consultar el historial. No se ha borrado nada." }, 500);
+    }
+    const expected = (failedRows || []).length;
+    if (expected === 0) return json({ removed: 0, remaining: 0, verified: true });
+    const { data: deletedRows, error: deleteError } = await db.from("edition_delivery_queue")
+      .delete().eq("status", "failed").select("id");
+    if (deleteError) {
+      console.error("Failed email purge failed:", deleteError.message);
+      return json({ error: "No se pudieron eliminar los registros fallidos: " + deleteError.message }, 500);
+    }
+    const removed = (deletedRows || []).length;
+    const { count: remaining, error: verifyError } = await db.from("edition_delivery_queue")
+      .select("id", { count: "exact", head: true }).eq("status", "failed");
+    if (verifyError || (remaining || 0) !== 0 || removed !== expected) {
+      console.error("Failed email purge verification failed:", verifyError?.message, { expected, removed, remaining });
+      return json({ error: "La purga no pudo verificarse completamente.", removed, remaining }, 500);
+    }
+    return json({ removed, remaining: 0, verified: true });
+  }
+
   if (action === "cleanup_old_edition_pdfs") {
     if (!isAdmin) return json({ error: "No tienes permiso para limpiar archivos." }, 403);
 
