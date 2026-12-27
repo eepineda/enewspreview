@@ -4,7 +4,7 @@
   // Register/update the service worker on every News route.
   if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/news/sw.js", { scope: "/news/", updateViaCache: "none" })
+      navigator.serviceWorker.register(new URL("../sw.js", document.currentScript.src).href, { scope: new URL("../", document.currentScript.src).pathname, updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(error => console.warn("Evoford News service worker update failed.", error));
     }, { once: true });
