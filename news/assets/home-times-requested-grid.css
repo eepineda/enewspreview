@@ -203,18 +203,22 @@
   }
 }
 @media screen and (min-width:761px) and (max-width:1100px) {
-  html body.evo-home-editorial main.wrap {width:calc(100% - 40px)!important;max-width:1000px!important}
+  /* Mantener las tres columnas también en portátiles y ventanas con zoom. */
+  html body.evo-home-editorial main.wrap {width:calc(100% - 36px)!important;max-width:1100px!important}
   html body.evo-home-editorial .frontpage-grid {
-    grid-template-columns:minmax(190px,.9fr) minmax(0,1.55fr)!important;gap:18px!important;
+    grid-template-columns:minmax(145px,.86fr) minmax(0,1.5fr) minmax(205px,1fr)!important;
+    gap:14px!important;
   }
-  html body.evo-home-editorial .frontpage-grid > .frontpage-left {grid-column:1!important;grid-row:1!important}
-  html body.evo-home-editorial .frontpage-grid > .frontpage-center {grid-column:2!important;grid-row:1!important;padding-right:0!important;border-right:0!important}
+  html body.evo-home-editorial .frontpage-grid > .frontpage-left {grid-column:1!important;grid-row:1!important;padding-right:10px!important}
+  html body.evo-home-editorial .frontpage-grid > .frontpage-center {grid-column:2!important;grid-row:1!important;padding-right:10px!important}
   html body.evo-home-editorial .frontpage-grid > .frontpage-aside {
-    grid-column:1/-1!important;grid-row:2!important;margin-top:18px!important;
-    padding-top:14px!important;border-top:1px solid #c9cdd2!important;
+    grid-column:3!important;grid-row:1!important;margin-top:0!important;
+    padding-top:0!important;border-top:0!important;
   }
-  html body.evo-home-editorial #latestBriefs {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
-  html body.evo-home-editorial #latestBriefs > a.brief-link {grid-template-columns:minmax(0,1fr) 110px!important}
+  html body.evo-home-editorial #latestBriefs {display:block!important}
+  html body.evo-home-editorial #latestBriefs > a.brief-link {grid-template-columns:minmax(0,1fr) 88px!important;gap:8px!important}
+  html body.evo-home-editorial #latestBriefs .brief-copy b {font-size:15px!important}
+  html body.evo-home-editorial #latestBriefs .brief-copy p {display:none!important}
 }
 @media screen and (max-width:760px) {
   html body.evo-home-editorial main.wrap {width:calc(100% - 28px)!important}
