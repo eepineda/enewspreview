@@ -108,6 +108,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
 </style>
   <link rel="stylesheet" href="assets/home-newspaper.css?v=20261217-menu-titlecase13">
   <link rel="stylesheet" href="assets/home-times-layout.css?v=20261227-times-columns1">
+  <link rel="stylesheet" href="assets/home-times-frontpage.css?v=20261227-times-grid1">
 
 <style id="evo-home-menu-final-override">
 /* Homepage horizontal section menu: one line, lowercase, neutral grey. */
@@ -538,23 +539,9 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
     <button type="button" id="dismissInstallBtn" class="install-dismiss" aria-label="Cerrar aviso">×</button>
   </section>
   <!-- Market ticker temporarily disabled for security reputation testing. Restore this section if detections do not change. -->
-<section class="country-desk" aria-label="Europa y América Latina">
-  <div class="section-head"><h2>Europa y América Latina</h2><span>NOTICIAS EUROPEAS CON IMPACTO EN AMÉRICA LATINA</span></div>
-  <p class="country-desk-intro" data-es="Decisiones, acontecimientos y oportunidades en Europa que afectan a los países latinoamericanos y a sus comunidades." data-en="European decisions, developments and opportunities that affect Latin American countries and their communities.">Decisiones, acontecimientos y oportunidades en Europa que afectan a los países latinoamericanos y a sus comunidades.</p>
-  <nav class="country-links" aria-label="Cobertura europea">
-    <a href="#country-eu"><span aria-hidden="true">🇪🇺</span> Unión Europea</a>
-    <a href="#country-uk"><span aria-hidden="true">🇬🇧</span> Reino Unido</a>
-    <a href="#country-es"><span aria-hidden="true">🇪🇸</span> España</a>
-  </nav>
-  <div id="countryCoverage" class="country-grid"><p class="muted">Cargando cobertura…</p></div>
-</section>
 
-<section class="reader-tools" id="readerTools" aria-label="Herramientas de lectura">
-  <div class="reader-tools-heading"><div><span class="kicker">EVOFORD NEWS</span><h2>Encuentra y guarda noticias</h2></div><button type="button" id="showSavedStories" class="reader-secondary" aria-expanded="false">♡ Mis favoritos <span id="savedStoriesCount">0</span></button></div>
-  <div class="reader-search-row"><label class="reader-search"><span aria-hidden="true">⌕</span><input id="newsSearchInput" type="search" placeholder="Buscar noticias, temas, autores o países…" autocomplete="off"></label><select id="newsCategoryFilter" aria-label="Filtrar por sección"><option value="">Todas las secciones</option></select><select id="newsCountryFilter" aria-label="Filtrar por país"><option value="">Todos los países</option></select></div>
-  <div id="newsSearchResults" class="reader-results" aria-live="polite" hidden></div>
-  <div id="savedStoriesPanel" class="saved-stories-panel" hidden><div class="reader-panel-heading"><strong>Mis noticias guardadas</strong><button type="button" id="closeSavedStories" aria-label="Cerrar favoritos">×</button></div><div id="savedStoriesList"></div></div>
-</section>
+
+
   <section class="frontpage" aria-label="En portada">
     <div class="frontpage-top"><span class="kicker">EN PORTADA</span><span class="live-mark"><i></i> ACTUALIDAD</span></div>
     <div class="frontpage-grid">
@@ -594,6 +581,23 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
       <a href="/news/#section-opinion-analisis">Opinión y análisis <span>→</span></a>
     </div>
   </section>
+
+<section class="country-desk" aria-label="Europa y América Latina">
+  <div class="section-head"><h2>Europa y América Latina</h2><span>NOTICIAS EUROPEAS CON IMPACTO EN AMÉRICA LATINA</span></div>
+  <p class="country-desk-intro" data-es="Decisiones, acontecimientos y oportunidades en Europa que afectan a los países latinoamericanos y a sus comunidades." data-en="European decisions, developments and opportunities that affect Latin American countries and their communities.">Decisiones, acontecimientos y oportunidades en Europa que afectan a los países latinoamericanos y a sus comunidades.</p>
+  <nav class="country-links" aria-label="Cobertura europea">
+    <a href="#country-eu"><span aria-hidden="true">🇪🇺</span> Unión Europea</a>
+    <a href="#country-uk"><span aria-hidden="true">🇬🇧</span> Reino Unido</a>
+    <a href="#country-es"><span aria-hidden="true">🇪🇸</span> España</a>
+  </nav>
+  <div id="countryCoverage" class="country-grid"><p class="muted">Cargando cobertura…</p></div>
+</section>
+<section class="reader-tools" id="readerTools" aria-label="Herramientas de lectura">
+  <div class="reader-tools-heading"><div><span class="kicker">EVOFORD NEWS</span><h2>Encuentra y guarda noticias</h2></div><button type="button" id="showSavedStories" class="reader-secondary" aria-expanded="false">♡ Mis favoritos <span id="savedStoriesCount">0</span></button></div>
+  <div class="reader-search-row"><label class="reader-search"><span aria-hidden="true">⌕</span><input id="newsSearchInput" type="search" placeholder="Buscar noticias, temas, autores o países…" autocomplete="off"></label><select id="newsCategoryFilter" aria-label="Filtrar por sección"><option value="">Todas las secciones</option></select><select id="newsCountryFilter" aria-label="Filtrar por país"><option value="">Todos los países</option></select></div>
+  <div id="newsSearchResults" class="reader-results" aria-live="polite" hidden></div>
+  <div id="savedStoriesPanel" class="saved-stories-panel" hidden><div class="reader-panel-heading"><strong>Mis noticias guardadas</strong><button type="button" id="closeSavedStories" aria-label="Cerrar favoritos">×</button></div><div id="savedStoriesList"></div></div>
+</section>
 </main>
 
 
