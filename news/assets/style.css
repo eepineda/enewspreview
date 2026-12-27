@@ -677,3 +677,171 @@ footer a:not(.footer-brand){color:#e6c98b;border-bottom-color:rgba(230,201,139,.
 
 /* Hide the per-article print control; keep browser printing available from its own menu. */
 .print-article-btn{display:none!important}
+
+
+/* Academy entry embedded in the Technology editorial section */
+.technology-academy-promo{display:grid;grid-template-columns:minmax(130px,.32fr) minmax(0,1fr) auto;align-items:center;gap:22px;margin:24px 0 4px;padding:24px 26px;background:linear-gradient(115deg,#102b4e,#173e5f);color:#fff;border-left:4px solid #b78a45}
+.technology-academy-mark{font:800 10px/1.5 Arial,sans-serif;letter-spacing:.16em;color:#e8c98d}
+.technology-academy-copy h3{margin:0 0 7px;font:700 clamp(20px,2.4vw,27px)/1.12 Georgia,serif;color:#fff}
+.technology-academy-copy p{margin:0;max-width:680px;color:#d7e1eb;font:13px/1.6 Arial,sans-serif}
+.technology-academy-promo>a{display:inline-flex;align-items:center;gap:12px;padding:12px 15px;background:#fff;color:#102b4e;text-decoration:none;font:800 10px Arial,sans-serif;letter-spacing:.07em;white-space:nowrap}
+.technology-academy-promo>a:hover{background:#f1e5d1}
+@media(max-width:760px){.technology-academy-promo{grid-template-columns:1fr;gap:10px;margin:18px 0 0;padding:20px}.technology-academy-promo>a{justify-self:start}.technology-academy-mark{font-size:9px}}
+@media print{.technology-academy-promo{break-inside:avoid;background:#102b4e!important}}
+
+
+/* Lectura editorial: justificación y separación constante de párrafos en todos los artículos. */
+body.article-page #articleView .article-body{text-align:justify;text-justify:inter-word;}
+body.article-page #articleView .article-body p{margin:0 0 1.15em!important;line-height:1.8!important;text-align:justify!important;}
+body.article-page #articleView .article-body h2{margin:1.8em 0 .65em!important;line-height:1.25!important;text-align:left!important;}
+body.article-page #articleView .article-body h3{margin:1.45em 0 .55em!important;line-height:1.3!important;text-align:left!important;}
+body.article-page #articleView .article-body ul,body.article-page #articleView .article-body ol{margin:.5em 0 1.25em 1.5em!important;line-height:1.75!important;}
+body.article-page #articleView .article-body blockquote{margin:1.4em 0!important;padding:.25em 1em!important;border-left:3px solid #a52d3a!important;color:#444!important;}
+@media(max-width:640px){body.article-page #articleView .article-body p{line-height:1.7!important;margin-bottom:1em!important;}}
+
+
+/* Editorial submenu labels: lowercase the full label, then uppercase only its first character.
+   "CAPITALIZE" alone does not lowercase text that is already stored in uppercase. */
+html body .startup-nav a,
+html body .politics-nav a,
+html body .aula-nav a,
+html body .academy-local-nav a,
+html body .directory-nav a,
+html body nav[class*="subnav"] a,
+html body .sub-menu a,
+html body .submenu a {
+  display: inline-block !important;
+  text-transform: lowercase !important;
+}
+html body .startup-nav a::first-letter,
+html body .politics-nav a::first-letter,
+html body .aula-nav a::first-letter,
+html body .academy-local-nav a::first-letter,
+html body .directory-nav a::first-letter,
+html body nav[class*="subnav"] a::first-letter,
+html body .sub-menu a::first-letter,
+html body .submenu a::first-letter {
+  text-transform: uppercase !important;
+}
+
+
+/* Menus site-wide: sentence case (lowercase full label, uppercase first character). */
+html body nav a,
+html body .nav a,
+html body .ecosystem-nav-inner a,
+html body .app-bottom-nav a,
+html body .startup-nav a,
+html body .politics-nav a,
+html body .aula-nav a,
+html body .academy-local-nav a,
+html body .directory-nav a,
+html body nav[class*="subnav"] a,
+html body .sub-menu a,
+html body .submenu a {
+  display: inline-block !important;
+  text-transform: lowercase !important;
+}
+html body nav a::first-letter,
+html body .nav a::first-letter,
+html body .ecosystem-nav-inner a::first-letter,
+html body .app-bottom-nav a::first-letter,
+html body .startup-nav a::first-letter,
+html body .politics-nav a::first-letter,
+html body .aula-nav a::first-letter,
+html body .academy-local-nav a::first-letter,
+html body .directory-nav a::first-letter,
+html body nav[class*="subnav"] a::first-letter,
+html body .sub-menu a::first-letter,
+html body .submenu a::first-letter {
+  text-transform: uppercase !important;
+}
+
+
+/* Evoford Academy promo: softer editorial navy and clearer text contrast */
+.technology-academy-promo{
+  background:linear-gradient(115deg,#193653,#244966);
+  border-left:3px solid #b78a45;
+}
+.technology-academy-copy h3{color:#f7f4ed}
+.technology-academy-copy p{color:#e2eaf0}
+.technology-academy-promo>a{color:#193653}
+@media print{
+  .technology-academy-promo{background:#193653!important}
+}
+
+
+/* Unified justified reading layout — Spanish and English article editions. */
+body.article-page #articleView,
+body.article-page #articleView .dek,
+body.article-page #articleView .article-body,
+body.article-page #articleView .article-body p,
+body.article-page #articleView .article-body li,
+body.article-page #articleView .comments-panel p,
+body.article-page #articleView .source-credit,
+body:not(.article-page) main,
+body:not(.article-page) main .dek,
+body:not(.article-page) main .article-body,
+body:not(.article-page) main .article-body p,
+body:not(.article-page) main .article-body li,
+body:not(.article-page) main .comments-panel p {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+body.article-page #articleView h1,
+body.article-page #articleView .kicker,
+body.article-page #articleView .lead-meta,
+body:not(.article-page) main h1,
+body:not(.article-page) main h2,
+body:not(.article-page) main h3,
+body:not(.article-page) main .kicker,
+body:not(.article-page) main .meta,
+body:not(.article-page) main .comments-panel .section-label {
+  text-align: left !important;
+}
+
+
+/* Global editorial alignment: justify long-form reading text across EVOFORD NEWS,
+   in both Spanish and English. Headlines, navigation, controls and short metadata
+   remain left-aligned for legibility. */
+body :is(
+  p,
+  li,
+  blockquote,
+  dd,
+  figcaption,
+  .dek,
+  .summary,
+  .excerpt,
+  .description,
+  .article-summary,
+  .story-summary,
+  .card-description,
+  .editorial-note,
+  .intro-copy,
+  .section-intro,
+  .feature-copy p,
+  .startup-copy p,
+  .briefing-card p,
+  .country-story p,
+  .opinion p,
+  .article-body,
+  .article-body p,
+  .article-body li,
+  .article-content,
+  .article-content p,
+  .article-content li,
+  .content-body,
+  .content-body p,
+  .content-body li
+) {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: none !important;
+  overflow-wrap: break-word;
+}
+
+/* Keep compact interface text and editorial hierarchy aligned naturally. */
+body :is(h1,h2,h3,h4,h5,h6,nav a,button,label,.kicker,.meta,.date,.lead-meta,.section-label,.eyebrow) {
+  text-align: initial;
+}
