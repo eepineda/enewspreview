@@ -135,3 +135,26 @@ html body.evo-home-editorial .frontpage{border:0!important;border-radius:0!impor
  html body.evo-home-editorial #publishedArticles.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body.evo-home-editorial #publishedArticles .story img{height:110px!important}
 }
+
+
+/* v3 — the JS renders two feature-card children inside #featuredStory.
+   Flatten both wrappers so the cards and aside become direct grid items. */
+html body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(205px,.78fr) minmax(400px,1.55fr) minmax(245px,.82fr)!important;gap:18px!important;align-items:start!important}
+html body.evo-home-editorial #featuredStory{display:contents!important}
+html body.evo-home-editorial #featuredStory.feature-pair-shell .feature-pair{display:contents!important}
+html body.evo-home-editorial #featuredStory .feature-card{min-width:0!important}
+html body.evo-home-editorial #featuredStory .feature-card:not(.feature-card-lead){grid-column:1!important;grid-row:1!important}
+html body.evo-home-editorial #featuredStory .feature-card-lead{grid-column:2!important;grid-row:1!important}
+html body.evo-home-editorial .frontpage-aside{grid-column:3!important;grid-row:1!important}
+@media(max-width:980px){
+ html body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(170px,.75fr) minmax(0,1.4fr)!important}
+ html body.evo-home-editorial #featuredStory .feature-card:not(.feature-card-lead){grid-column:1!important;grid-row:1!important}
+ html body.evo-home-editorial #featuredStory .feature-card-lead{grid-column:2!important;grid-row:1!important}
+ html body.evo-home-editorial .frontpage-aside{grid-column:1/-1!important;grid-row:2!important}
+}
+@media(max-width:650px){
+ html body.evo-home-editorial .frontpage-grid{display:flex!important;flex-direction:column!important}
+ html body.evo-home-editorial #featuredStory .feature-card{width:100%!important}
+ html body.evo-home-editorial #featuredStory .feature-card:not(.feature-card-lead){padding:12px 0!important;border-right:0!important;border-top:1px solid #ddd!important}
+ html body.evo-home-editorial .frontpage-aside{width:100%!important}
+}
