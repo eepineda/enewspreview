@@ -342,3 +342,172 @@ footer{border-top:3px solid #b3212d!important}
     color:#465568!important;
   }
 }
+
+
+/* EVOFORD NEWS — definitive broadsheet front-page grid.
+   Keep lead stories, latest briefs and their thumbnails inside a balanced 3-column desk. */
+@media (min-width: 1101px) {
+  html body { overflow-x: clip; }
+  html body main.wrap,
+  html body .wrap {
+    width: min(1400px, calc(100% - 64px)) !important;
+    max-width: 1400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  html body .frontpage {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  html body .frontpage-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.9fr) minmax(350px, .95fr) !important;
+    align-items: start !important;
+    gap: 26px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body #featuredStory,
+  html body .feature-pair-shell,
+  html body .feature-pair {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body .feature-card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 18px 18px 0 !important;
+    border: 0 !important;
+    border-right: 1px solid #d8d5ce !important;
+    overflow: hidden !important;
+  }
+  html body .feature-card:last-child {
+    padding-right: 0 !important;
+    border-right: 0 !important;
+  }
+  html body .feature-card-image {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  html body .feature-card-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+  }
+  html body .feature-card .feature-copy {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .feature-card .feature-copy h1,
+  html body .feature-card .feature-copy h2 {
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+  }
+  html body .frontpage-aside {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 0 0 22px !important;
+    border-left: 1px solid #d8d5ce !important;
+    overflow: hidden !important;
+  }
+  html body #latestBriefs {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body .brief-link {
+    display: grid !important;
+    grid-template-columns: 30px minmax(0, 1fr) minmax(112px, 36%) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 14px 0 !important;
+    overflow: hidden !important;
+  }
+  html body .brief-link .number,
+  html body .brief-link .brief-copy {
+    min-width: 0 !important;
+  }
+  html body .brief-link .brief-copy b {
+    display: block !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+  }
+  html body .brief-link .brief-thumb {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    overflow: hidden !important;
+  }
+  html body .brief-link .brief-thumb img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  html body .frontpage-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body .frontpage-aside {
+    border-left: 0 !important;
+    border-top: 1px solid #d8d5ce !important;
+    padding: 18px 0 0 !important;
+  }
+  html body .brief-link {
+    display: grid !important;
+    grid-template-columns: 30px minmax(0, 1fr) 150px !important;
+  }
+}
+@media (max-width: 760px) {
+  html body .frontpage-grid,
+  html body .feature-pair {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body .feature-card {
+    border-right: 0 !important;
+    border-bottom: 1px solid #d8d5ce !important;
+    padding: 0 0 18px !important;
+  }
+  html body .brief-link {
+    display: grid !important;
+    grid-template-columns: 26px minmax(0, 1fr) 104px !important;
+    gap: 9px !important;
+  }
+  html body .brief-link .brief-thumb {
+    width: 104px !important;
+    aspect-ratio: 4 / 3 !important;
+  }
+}
