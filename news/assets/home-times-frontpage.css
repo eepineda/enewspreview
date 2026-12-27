@@ -362,3 +362,59 @@ body.evo-home-editorial .reader-tools {
   body.evo-home-editorial .frontpage-aside { grid-column:1 !important; grid-row:auto !important; }
   body.evo-home-editorial .frontpage-aside #latestBriefs { display:block !important; }
 }
+
+/* Hotfix: keep the latest-news rail inside its third column. */
+@media (min-width: 981px) {
+  body.evo-home-editorial .frontpage-grid {
+    grid-template-columns:minmax(0,0.92fr) minmax(0,1.55fr) minmax(250px,1.08fr) !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+  }
+  body.evo-home-editorial .frontpage-aside,
+  body.evo-home-editorial #latestBriefs {
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-link {
+    display:grid !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+    grid-template-columns:minmax(0,1fr) 112px !important;
+    gap:10px !important;
+    align-items:start !important;
+    overflow:hidden !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-copy {
+    width:auto !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    overflow-wrap:anywhere !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-thumb {
+    display:block !important;
+    width:112px !important;
+    min-width:112px !important;
+    max-width:112px !important;
+    height:82px !important;
+    aspect-ratio:auto !important;
+    overflow:hidden !important;
+    position:relative !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-thumb img,
+  body.evo-home-editorial .frontpage-aside .brief-thumb .story-art {
+    display:block !important;
+    position:static !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:cover !important;
+  }
+}
