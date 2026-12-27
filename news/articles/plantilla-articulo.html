@@ -5,7 +5,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="theme-color" content="#102b4e">
 <meta name="description" content="Artículo publicado en Evoford News.">
-<title>Artículo | Evoford News</title><link rel="stylesheet" href="../assets/style.css?v=20261115-no-print">
+<title>Artículo | Evoford News</title><link rel="stylesheet" href="../assets/style.css?v=20261226-paragraph-spacing1">
 <link rel="stylesheet" href="../assets/modern-pages.css?v=1">
 <style>
 .ecosystem-bar{display:none!important;min-height:34px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#071b2b;color:#fff;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.08em}
@@ -24,10 +24,10 @@
 #articleView h1{max-width:820px;margin:0 0 22px;color:#102b4e;font-size:clamp(36px,5.5vw,62px)!important;line-height:1.06!important;letter-spacing:-.045em!important;text-wrap:balance}
 #articleView .dek{max-width:760px;margin:0 0 23px;padding:17px 22px 18px;border-left:3px solid #a9232d;background:linear-gradient(110deg,#f4f6f8,#fafbfc);color:#344456;font:500 clamp(18px,2vw,21px)/1.62 Georgia,"Times New Roman",serif;letter-spacing:-.012em}
 #articleView .lead-meta{display:flex;flex-wrap:wrap;gap:5px 9px;margin:0 0 25px;color:#75808c;font:700 10px/1.6 Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
-#articleView>img{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:3px;margin:28px 0 30px!important}
+#articleView>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#eeece6;border-radius:3px;margin:28px 0 30px!important}
 #articleView>hr{max-width:760px;margin:30px auto!important;border:0!important;border-top:1px solid #e0e5ea!important}
 #articleView .article-body{max-width:710px;margin:0 auto;color:#273342}
-#articleView .article-body p{margin:0 0 1.35em;font:400 clamp(17px,1.25vw,18.5px)/1.9 Georgia,"Times New Roman",serif;letter-spacing:.003em;white-space:normal;text-wrap:pretty}
+#articleView .article-body p{margin:0 0 1.75em!important;padding:0!important;font:400 clamp(17px,1.25vw,18.5px)/1.9 Georgia,"Times New Roman",serif;letter-spacing:.003em;white-space:normal;text-wrap:pretty}#articleView .article-body p+p{margin-top:.25em!important}#articleView .article-body p:last-child{margin-bottom:0!important}
 #articleView .article-body p.article-opening{color:#172b40;font-size:clamp(18px,1.35vw,20px);line-height:1.82}
 #articleView .article-body p.article-opening:first-letter{float:left;margin:.08em .12em 0 0;color:#a9232d;font:700 3.1em/.78 Georgia,"Times New Roman",serif}
 #articleView .article-body p.article-subheading{margin:2.2em 0 .85em;padding:13px 0 0;border-top:1px solid #dce1e6;color:#102b4e;font:700 22px/1.3 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
@@ -42,14 +42,29 @@
 @media print{#articleView{max-width:none!important;padding:0!important}#articleView .dek{background:#fff;border-left:3px solid #555;padding:8px 12px}#articleView .article-body p{font-size:11pt;line-height:1.55}#articleView .article-body p.article-opening:first-letter{float:none;font:inherit;color:inherit}}
 </style>
 <link rel="stylesheet" href="../assets/news-core.css?v=20261114-print2">
-<link rel="stylesheet" href="../assets/editorial-premium.css?v=20261114-premium1">
+<link rel="stylesheet" href="../assets/editorial-premium.css?v=20261226-justification2">
 <script src="../assets/news-core.js?v=20261114-print2"></script>
-</head>
+<style id="evo-unified-article-design-20261226">
+/* Shared visual contract for dynamic and database-backed article pages. */
+html,body{background:#f4f3ef!important}
+#articleView{width:min(810px,calc(100% - 32px))!important;max-width:810px!important;margin:18px auto 42px!important;padding:clamp(28px,4.2vw,48px)!important;background:#f8f7f3!important;border:1px solid #e7e5df!important;border-radius:14px!important;box-shadow:0 8px 28px rgba(16,43,78,.045)!important}
+#articleView h1{font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important;font-size:clamp(36px,5.2vw,54px)!important;line-height:1.08!important;letter-spacing:-.045em!important;color:#102b4e!important}
+#articleView .dek{max-width:100%!important;background:transparent!important;border-left:3px solid #102b4e!important;color:#526171!important;font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(17px,1.8vw,20px)!important;line-height:1.62!important}
+#articleView .article-body{max-width:710px!important}
+#articleView .article-body p{text-align:justify!important;text-justify:inter-word!important;font-family:Georgia,"Times New Roman",serif!important}
+#articleView>img{max-width:100%;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center;background:#eeece6;border-radius:3px}
+@media(max-width:600px){
+ #articleView{width:calc(100% - 20px)!important;margin:12px auto 28px!important;padding:24px 18px!important;border-radius:10px!important}
+ #articleView h1{font-size:clamp(32px,9vw,43px)!important;line-height:1.1!important}
+ #articleView .dek{font-size:17px!important}
+}
+</style>
+<style id="evo-justified-reading-20261226">body.article-page #articleView .dek,body.article-page #articleView .article-body,body.article-page #articleView .article-body p,body.article-page #articleView .article-body li,body.article-page #articleView .comments-panel p{text-align:justify!important;text-justify:inter-word!important;-webkit-hyphens:none!important;hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important}body.article-page #articleView .article-body p:not(.article-subheading):not(.article-related){margin:0 0 1.55em!important;padding:0!important}body.article-page #articleView .article-body p+p{margin-top:.15em!important}body.article-page #articleView .article-body p.article-subheading{margin:2em 0 .8em!important}body.article-page #articleView .article-body p.article-related{margin:1.5em 0!important}body.article-page #articleView h1,body.article-page #articleView h2,body.article-page #articleView h3,body.article-page #articleView .kicker,body.article-page #articleView .lead-meta{text-align:left!important}</style>\n</head>
 <body class="article-page">
-<header class="masthead"><div class="topline"><span id="articleLocation">Londres · Reino Unido</span><span id="articleDescriptor">INFORMACIÓN · OPINIÓN · ANÁLISIS</span></div><a class="brand" href="../">EVOFORD <em>NEWS</em></a><nav class="nav"><a id="navHome" href="../">Portada</a><a id="navInternational" href="../a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLWludGVybmFjaW9uYWw">Internacional</a><a id="navPolitics" href="../a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLXBvbGl0aWNh">Política</a><a id="navEconomy" href="../a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLWVjb25vbWlh">Economía</a><a id="navSecurity" href="../a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLXNlZ3VyaWRhZA">Seguridad</a><a id="navTechnology" href="../a.html?i=c3RhcnR1cHMuaHRtbA">Startups e innovación</a><a id="navAcademy" href="../a.html?i=YXVsYS1pbm5vdmFjaW9uLmh0bWw">Aula de Innovación</a><a id="navOpinion" href="../a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLW9waW5pb24tYW5hbGlzaXM">Opinión</a></nav></header>
+<header class="masthead"><div class="topline"><span id="articleLocation">Londres · Reino Unido</span><span id="articleDescriptor">INFORMACIÓN · OPINIÓN · ANÁLISIS</span></div><a class="brand" href="../">EVOFORD <em>NEWS</em></a><nav class="nav"><a id="navInternational" href="../#section-internacional">Internacional</a><a id="navPolitics" href="../#section-politica">Política</a><a id="navEconomy" href="../#section-economia">Economía</a><a id="navSecurity" href="../#section-seguridad">Seguridad</a><a id="navTechnology" href="../startups.html">Startups e innovación</a><a id="navAcademy" href="../aula-innovacion.html">Aula de Innovación</a><a id="navOpinion" href="../#section-opinion-analisis">Opinión</a></nav></header>
 <div class="ad-slot ad-slot-banner" data-ad-slot="banner" hidden aria-label="Publicidad" style="width:min(814px,calc(100% - 36px));max-width:814px;margin:18px auto;padding:0;box-sizing:border-box"></div>
 <main id="articleView" class="wrap" style="max-width:850px;padding-top:40px;padding-bottom:70px"><p class="muted">Cargando artículo…</p></main>
-<footer><a class="footer-brand" href="../">EVOFORD NEWS</a><span id="articleFooter">Noticias · Opinión · Análisis</span><span>© <span id="year"></span> Evoford</span><a href="../a.html?i=c29icmUtZXZvZm9yZC5odG1s">Sobre / About Evoford News</a></footer>
+<footer><a class="footer-brand" href="../">EVOFORD NEWS</a><span id="articleFooter">Noticias · Opinión · Análisis</span><span>© <span id="year"></span> Evoford</span><a id="legalFooterLink" href="../legal.html">Información legal</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://poywsdigujbarvnzbfnz.supabase.co";
@@ -82,9 +97,6 @@ async function loadArticle(){
    ({data:a,error}=await client.from("articles").select("*").eq("slug",slug).eq("status","published").maybeSingle());
  }
  if(error||!a){root.innerHTML="<h1>Artículo no disponible</h1><p>La publicación no existe o no está disponible.</p><a class='read-link' href='../'>Volver a portada →</a>";return;}
- let shortToken="";
- const hex=String(a.id||"").replace(/-/g,"").toLowerCase();
- if(/^[0-9a-f]{32}$/.test(hex)){const bytes=new Uint8Array(hex.match(/../g).map(pair=>parseInt(pair,16)));let binary="";bytes.forEach(byte=>binary+=String.fromCharCode(byte));shortToken=btoa(binary).replace(/[+]/g,"-").replace(/[/]/g,"_").replace(/=+$/,"");const lang=new URLSearchParams(location.search).get("lang")||"es";location.replace("../a.html?i="+shortToken+"&lang="+encodeURIComponent(lang));return;}
  const languageParam=new URLSearchParams(location.search).get("lang");
  const storedLanguage=(()=>{try{return localStorage.getItem("evoford-news-language")==="en"?"en":"es"}catch(_e){return "es"}})();
  const requestedLanguage=languageParam==="en"?"en":languageParam==="es"?"es":storedLanguage;
@@ -121,8 +133,10 @@ async function loadArticle(){
      if(!allowed.has(tag))return children;
      if(tag==="A"){
        const href=node.getAttribute("href")||"";
-       if(!/^https?:\/\//i.test(href))return children;
-       return "<a href='"+esc(href)+"' target='_blank' rel='noopener noreferrer'>"+children+"</a>";
+       const safeHref=/^https?:\/\//i.test(href)||/^(?:\/|\.\/|\.\.\/|#)/.test(href);
+       if(!safeHref)return children;
+       const external=/^https?:\/\//i.test(href);
+       return "<a href='"+esc(href)+"'"+(external?" target='_blank' rel='noopener noreferrer'":"")+">"+children+"</a>";
      }
      if(tag==="BR"||tag==="HR")return "<"+tag.toLowerCase()+">";
      return "<"+tag.toLowerCase()+">"+children+"</"+tag.toLowerCase()+">";
@@ -138,7 +152,7 @@ async function loadArticle(){
  }
  const paragraphs=renderArticleBody(body)+"<div class='ad-slot ad-slot-article' data-ad-slot='article' hidden aria-label='Publicidad'></div>";
  const sourceCredit=sourceUrl&&/^https:\/\//i.test(sourceUrl)?"<p class='source-credit'>"+(requestedLanguage==="en"?"Original source: ":"Fuente original: ")+"<a href='"+esc(sourceUrl)+"' target='_blank' rel='noopener noreferrer'>"+esc(sourceTitle||"Consultar medio original")+" ↗</a></p>":"";
- root.innerHTML="<div class='article-actions'><div class='language-switch'><a href='?slug="+encodeURIComponent(a.slug)+"&lang=es' aria-label='Español'>ES</a><a href='?slug="+encodeURIComponent(a.slug)+"&lang=en' aria-label='English'>EN</a></div></div><div class='kicker'>"+esc(a.category||"INTERNACIONAL")+"</div><h1 style='font:800 clamp(38px,6vw,64px)/1.05 Playfair Display,Georgia,serif;letter-spacing:-.04em'>"+esc(title)+"</h1><p class='dek'>"+esc(summary||"")+"</p><div class='lead-meta'>POR "+esc(a.author||"EVOFORD NEWS")+( [a.country,a.region].filter((v,i,arr)=>v&&arr.findIndex(x=>String(x).trim().toLowerCase()===String(v).trim().toLowerCase())===i).length ? " · "+esc([a.country,a.region].filter((v,i,arr)=>v&&arr.findIndex(x=>String(x).trim().toLowerCase()===String(v).trim().toLowerCase())===i).join(" · ")) : "" )+"</div><div class='ad-slot ad-slot-sidebar' data-ad-slot='sidebar' hidden aria-label='Publicidad'></div>"+(a.image_url&&/^https:\/\//i.test(a.image_url)?"<img src='"+esc(a.image_url)+"' alt='' style='width:100%;height:auto;margin:28px 0'>":"")+"<hr style='border:0;border-top:1px solid #d9dee5;margin:28px 0'>"+languageNotice+paragraphs+sourceCredit+"<section class='share-panel' aria-label='Compartir artículo'><div class='share-heading'>COMPARTIR ESTE ARTÍCULO</div><div class='share-buttons'><a class='share-button whatsapp' id='shareWhatsapp' target='_blank' rel='noopener noreferrer' aria-label='Compartir por WhatsApp' title='WhatsApp'>wa</a><a class='share-button facebook' id='shareFacebook' target='_blank' rel='noopener noreferrer' aria-label='Compartir en Facebook' title='Facebook'>f</a><a class='share-button x-social' id='shareX' target='_blank' rel='noopener noreferrer' aria-label='Compartir en X' title='X'>𝕏</a><a class='share-button telegram' id='shareTelegram' target='_blank' rel='noopener noreferrer' aria-label='Compartir por Telegram' title='Telegram'>➤</a><button class='share-button copy-share' id='copyArticleLink' type='button' aria-label='Copiar enlace' title='Copiar enlace'>↗</button></div><p class='share-feedback' id='shareFeedback' aria-live='polite'></p></section><section class='comments-panel' id='commentsPanel'><div class='comments-title'><div class='kicker'>PARTICIPACIÓN</div><h2>Comentarios</h2><p>Publica tu opinión con respeto. Los comentarios se publican al instante si superan los filtros automáticos contra lenguaje ofensivo y spam.</p></div><div id='commentLogin' class='comment-login'><p>Inicia sesión para participar en la conversación.</p><div class='login-providers'><button type='button' id='googleLogin' class='provider-button google-login'>Continuar con Google</button></div><p id='loginFeedback' class='comment-feedback' aria-live='polite'></p></div><div id='commentSignedIn' class='comment-signed-in' hidden><span id='commentUserLabel'></span><button type='button' id='commentSignOut' class='signout-button'>Cerrar sesión</button></div><form id='commentForm' class='comment-form' hidden><label for='commentBody'>Comentario</label><textarea id='commentBody' name='comment' maxlength='2000' required minlength='3' rows='4' placeholder='Escribe tu comentario…'></textarea><button type='submit' class='comment-submit'>Enviar comentario</button><p id='commentFeedback' class='comment-feedback' aria-live='polite'></p></form><div id='approvedComments' class='approved-comments'><p class='muted'>Cargando comentarios…</p></div></section><p><a class='read-link' href='../'>← Volver a Evoford News</a></p>";
+ root.innerHTML="<div class='article-actions'><div class='language-switch'><a href='?slug="+encodeURIComponent(a.slug)+"&lang=es' aria-label='Español'>ES</a><a href='?slug="+encodeURIComponent(a.slug)+"&lang=en' aria-label='English'>EN</a></div></div><div class='kicker'>"+esc(a.category||"INTERNACIONAL")+"</div><h1 style='font:800 clamp(38px,6vw,64px)/1.05 Playfair Display,Georgia,serif;letter-spacing:-.04em'>"+esc(title)+"</h1><p class='dek'>"+esc(summary||"")+"</p><div class='lead-meta'>POR "+esc(a.author||"EVOFORD NEWS")+( [a.country,a.region].filter((v,i,arr)=>v&&arr.findIndex(x=>String(x).trim().toLowerCase()===String(v).trim().toLowerCase())===i).length ? " · "+esc([a.country,a.region].filter((v,i,arr)=>v&&arr.findIndex(x=>String(x).trim().toLowerCase()===String(v).trim().toLowerCase())===i).join(" · ")) : "" )+"</div><div class='ad-slot ad-slot-sidebar' data-ad-slot='sidebar' hidden aria-label='Publicidad'></div>"+(a.image_url&&/^https:\/\//i.test(a.image_url)?"<img src='"+esc(a.image_url)+"' alt='' style='width:100%;height:auto;margin:28px 0'>":"")+"<hr style='border:0;border-top:1px solid #d9dee5;margin:28px 0'>"+languageNotice+paragraphs+sourceCredit+"<section class='share-panel' aria-label='Compartir artículo'><div class='share-heading'>COMPARTIR ESTE ARTÍCULO</div><div class='share-buttons'><a class='share-button whatsapp' id='shareWhatsapp' target='_blank' rel='noopener noreferrer' aria-label='Compartir por WhatsApp' title='WhatsApp'>wa</a><a class='share-button facebook' id='shareFacebook' target='_blank' rel='noopener noreferrer' aria-label='Compartir en Facebook' title='Facebook'>f</a><a class='share-button x-social' id='shareX' target='_blank' rel='noopener noreferrer' aria-label='Compartir en X' title='X'>𝕏</a><a class='share-button telegram' id='shareTelegram' target='_blank' rel='noopener noreferrer' aria-label='Compartir por Telegram' title='Telegram'>➤</a><button class='share-button copy-share' id='copyArticleLink' type='button' aria-label='Copiar enlace' title='Copiar enlace'>↗</button></div><p class='share-feedback' id='shareFeedback' aria-live='polite'></p></section><section class='comments-panel' id='commentsPanel'><div class='comments-title'><div class='kicker'>PARTICIPACIÓN</div><h2>Comentarios</h2><p>Publica tu opinión con respeto. Los comentarios se publican al instante si superan los filtros automáticos contra lenguaje ofensivo y spam.</p></div><div id='commentLogin' class='comment-login'><p>Inicia sesión para participar en la conversación.</p><form id='emailLoginForm' class='email-login-form'><label for='commentEmail'>Correo electrónico</label><input id='commentEmail' name='email' type='email' autocomplete='email' required placeholder='tu@correo.com'><button type='submit' id='emailLoginButton' class='provider-button'>Enviar enlace de verificación</button></form><p id='loginFeedback' class='comment-feedback' aria-live='polite'></p></div><div id='commentSignedIn' class='comment-signed-in' hidden><span id='commentUserLabel'></span><button type='button' id='commentSignOut' class='signout-button'>Cerrar sesión</button></div><form id='commentForm' class='comment-form' hidden><label for='commentBody'>Comentario</label><textarea id='commentBody' name='comment' maxlength='2000' required minlength='3' rows='4' placeholder='Escribe tu comentario…'></textarea><button type='submit' class='comment-submit'>Enviar comentario</button><p id='commentFeedback' class='comment-feedback' aria-live='polite'></p></form><div id='approvedComments' class='approved-comments'><p class='muted'>Cargando comentarios…</p></div></section><p><a class='read-link' href='../'>← Volver a Evoford News</a></p>";
  document.dispatchEvent(new Event("evo:article-ready"));
  
  const ui=requestedLanguage==="en"?{location:"LONDON · UNITED KINGDOM",descriptor:"NEWS · OPINION · ANALYSIS",home:"Home",international:"International",politics:"Politics",economy:"Economy",security:"Security",technology:"Startups & innovation",academy:"Innovation Academy",opinion:"Opinion",print:"Print article",share:"SHARE THIS ARTICLE",participation:"PARTICIPATION",comments:"Comments",intro:"Share your view respectfully. Comments are published immediately if they pass automated filters for abusive language and spam.",login:"Sign in to join the conversation.",google:"Continue with Google",signout:"Sign out",comment:"Comment",placeholder:"Write your comment…",submit:"Post comment",footer:"News · Opinion · Analysis",back:"← Back to Evoford News",copy:"Link copied.",copyFail:"Could not copy automatically. Copy the browser address.",noComments:"No comments yet. You can start the conversation.",loadFail:"Comments could not be loaded.",connected:"Signed in as ",connecting:"Connecting to Google…",loginFail:"Could not sign in. Check the provider configuration.",loading:"Loading comments…"}:{location:"LONDRES · REINO UNIDO",descriptor:"INFORMACIÓN · OPINIÓN · ANÁLISIS",home:"Portada",international:"Internacional",politics:"Política",economy:"Economía",security:"Seguridad",technology:"Startups e innovación",academy:"Aula de Innovación",opinion:"Opinión",print:"Imprimir artículo",share:"COMPARTIR ESTE ARTÍCULO",participation:"PARTICIPACIÓN",comments:"Comentarios",intro:"Publica tu opinión con respeto. Los comentarios se publican al instante si superan los filtros automáticos contra lenguaje ofensivo y spam.",login:"Inicia sesión para participar en la conversación.",google:"Continuar con Google",signout:"Cerrar sesión",comment:"Comentario",placeholder:"Escribe tu comentario…",submit:"Enviar comentario",footer:"Noticias · Opinión · Análisis",back:"← Volver a Evoford News",copy:"Enlace copiado.",copyFail:"No se pudo copiar automáticamente. Copia la dirección del navegador.",noComments:"Todavía no hay comentarios. Puedes iniciar la conversación.",loadFail:"No se pudieron cargar los comentarios.",connected:"Conectado como ",connecting:"Conectando con Google…",loginFail:"No se pudo iniciar sesión. Comprueba la configuración del proveedor.",loading:"Cargando comentarios…"};
@@ -149,19 +163,20 @@ async function loadArticle(){
  const meta=document.querySelector(".lead-meta");
  if(meta)meta.textContent=(requestedLanguage==="en"?"BY ":"POR ")+(a.author||"EVOFORD NEWS")+([a.country,a.region].filter(Boolean).length?" · "+[a.country,a.region].filter(Boolean).join(" · "):"");
  const languageLinks=root.querySelectorAll(".language-switch a");
- languageLinks.forEach(link=>{const lang=link.textContent.trim()==="EN"?"en":"es";link.href="../a.html?i="+encodeURIComponent(shortToken)+"&lang="+lang;if(lang===requestedLanguage)link.setAttribute("aria-current","true");else link.removeAttribute("aria-current");});
+ languageLinks.forEach(link=>{const lang=link.textContent.trim()==="EN"?"en":"es";link.href="https://evoford.com/news/articulos/"+encodeURIComponent(a.slug||"")+"?lang="+lang;if(lang===requestedLanguage)link.setAttribute("aria-current","true");else link.removeAttribute("aria-current");});
 
  put("articleLocation",ui.location);put("articleDescriptor",ui.descriptor);put("navHome",ui.home);put("navInternational",ui.international);put("navPolitics",ui.politics);put("navEconomy",ui.economy);put("navSecurity",ui.security);put("navTechnology",ui.technology);put("navAcademy",ui.academy);put("navOpinion",ui.opinion);put("printArticleLabel",ui.print);put("articleFooter",ui.footer);
+ const legalFooterLink=document.getElementById("legalFooterLink");if(legalFooterLink)legalFooterLink.textContent=requestedLanguage==="en"?"Legal information":"Información legal";
  const printLabel=document.getElementById("printArticleBtn");if(printLabel)printLabel.textContent=ui.print+" ↗";
  const share=document.querySelector(".share-heading");if(share)share.textContent=ui.share;
- const labels=[[".comments-title .kicker",ui.participation],[".comments-title h2",ui.comments],[".comments-title p",ui.intro],["#commentLogin>p:first-child",ui.login],["#googleLogin",ui.google],["#commentSignOut",ui.signout],["#commentForm label",ui.comment],["#commentForm button[type=submit]",ui.submit]];
+ const labels=[[".comments-title .kicker",ui.participation],[".comments-title h2",ui.comments],[".comments-title p",ui.intro],["#commentLogin>p:first-child",ui.login],["#emailLoginButton",requestedLanguage==="en"?"Send verification link":"Enviar enlace de verificación"],["#commentSignOut",ui.signout],["#commentForm label",ui.comment],["#commentForm button[type=submit]",ui.submit]];
  labels.forEach(([selector,value])=>{const el=document.querySelector(selector);if(el)el.textContent=value;});
- const input=document.getElementById("commentBody");if(input)input.placeholder=ui.placeholder;
+ const input=document.getElementById("commentBody");if(input)input.placeholder=ui.placeholder;const emailInput=document.getElementById("commentEmail");if(emailInput)emailInput.placeholder=requestedLanguage==="en"?"you@example.com":"tu@correo.com";
  const back=root.querySelector("p>a.read-link");if(back)back.textContent=ui.back;
  document.documentElement.lang=requestedLanguage;
  document.title=title+" | Evoford News";
  // Enlaces sociales y copia del enlace permanente
- const pageUrl=new URL("../a.html?i="+encodeURIComponent(shortToken)+"&lang="+encodeURIComponent(requestedLanguage),location.href).href;
+ const pageUrl=location.origin+location.pathname;
  const shareText=title+" | Evoford News";
  const setShare=(id,url)=>{const el=document.getElementById(id);if(el)el.href=url;};
  setShare("shareWhatsapp","https://wa.me/?text="+encodeURIComponent(shareText+" "+pageUrl));
@@ -179,27 +194,35 @@ async function loadArticle(){
  const commentForm=document.getElementById("commentForm");
  const loginFeedback=document.getElementById("loginFeedback");
  const profileName=user=>user.user_metadata?.full_name||user.user_metadata?.name||user.user_metadata?.user_name||user.email?.split("@")[0]||"Usuario";
+ const hasVerifiedEmail=user=>!!user?.email&&!user?.is_anonymous&&(!!user?.email_confirmed_at||!!user?.confirmed_at);
  const refreshCommentAuth=async()=>{
    const {data}=await client.auth.getSession();
    const user=data?.session?.user;
-   if(user){loginBox.hidden=true;signedInBox.hidden=false;commentForm.hidden=false;document.getElementById("commentUserLabel").textContent=ui.connected+profileName(user);}
+   if(user&&hasVerifiedEmail(user)){loginBox.hidden=true;signedInBox.hidden=false;commentForm.hidden=false;document.getElementById("commentUserLabel").textContent=ui.connected+profileName(user);}
    else{loginBox.hidden=false;signedInBox.hidden=true;commentForm.hidden=true;}
  };
- const oauthLogin=async()=>{
-   loginFeedback.textContent=ui.connecting;
-   const {error:oauthError}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
-   if(oauthError)loginFeedback.textContent=ui.loginFail;
- };
- document.getElementById("googleLogin").addEventListener("click",oauthLogin);
+ const emailLoginForm=document.getElementById("emailLoginForm");
+ if(emailLoginForm)emailLoginForm.addEventListener("submit",async event=>{
+   event.preventDefault();
+   const email=document.getElementById("commentEmail").value.trim().toLowerCase();
+   const button=document.getElementById("emailLoginButton");
+   if(!email)return;
+   button.disabled=true;
+   loginFeedback.textContent=requestedLanguage==="en"?"Sending verification link…":"Enviando enlace de verificación…";
+   const {error:emailError}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.href}});
+   button.disabled=false;
+   if(emailError){loginFeedback.textContent=emailError.message||ui.loginFail;return;}
+   loginFeedback.textContent=requestedLanguage==="en"?"Check your inbox and click the secure sign-in link.":"Revisa tu correo y pulsa el enlace seguro para iniciar sesión.";
+ });
  document.getElementById("commentSignOut").addEventListener("click",async()=>{await client.auth.signOut();await refreshCommentAuth();});
  await refreshCommentAuth();
  client.auth.onAuthStateChange(()=>{refreshCommentAuth();});
- if(commentForm)commentForm.addEventListener("submit",async event=>{event.preventDefault();const feedback=document.getElementById("commentFeedback");const submit=commentForm.querySelector("button[type='submit']");const commentBody=document.getElementById("commentBody").value.trim();const {data:sessionData}=await client.auth.getSession();const user=sessionData?.session?.user;if(!user){feedback.textContent=ui.login;await refreshCommentAuth();return;}if(commentBody.length<3)return;submit.disabled=true;feedback.textContent=requestedLanguage==="en"?"Sending…":"Enviando…";const {error:sendError}=await client.from("article_comments").insert({article_id:a.id,user_id:user.id,author_name:profileName(user),body:commentBody,status:"approved"});submit.disabled=false;if(sendError){feedback.textContent=sendError.message||"No se pudo enviar. Inténtalo de nuevo más tarde.";console.error(sendError.message);}else{commentForm.reset();feedback.textContent=requestedLanguage==="en"?"Comment posted. Thank you.":"Comentario publicado. Gracias por participar."; }});
+ if(commentForm)commentForm.addEventListener("submit",async event=>{event.preventDefault();const feedback=document.getElementById("commentFeedback");const submit=commentForm.querySelector("button[type='submit']");const commentBody=document.getElementById("commentBody").value.trim();const {data:sessionData}=await client.auth.getSession();const user=sessionData?.session?.user;if(!user||!hasVerifiedEmail(user)){feedback.textContent=requestedLanguage==="en"?"Verify your email before commenting.":"Verifica tu correo antes de comentar.";await refreshCommentAuth();return;}if(commentBody.length<3)return;submit.disabled=true;feedback.textContent=requestedLanguage==="en"?"Sending…":"Enviando…";const {error:sendError}=await client.from("article_comments").insert({article_id:a.id,user_id:user.id,author_name:profileName(user),body:commentBody,status:"approved"});submit.disabled=false;if(sendError){feedback.textContent=sendError.message||"No se pudo enviar. Inténtalo de nuevo más tarde.";console.error(sendError.message);}else{commentForm.reset();feedback.textContent=requestedLanguage==="en"?"Comment posted. Thank you.":"Comentario publicado. Gracias por participar."; }});
  // Printing is delegated at document level so it remains available even if
  // optional article widgets (sharing/comments) fail to initialise.
 }
 loadArticle();
 </script>
-<script src="../assets/ads.js?v=20261116-popup5"></script>
+<script src="../assets/ads.js?v=20261202-urlguard1"></script>
 
 </body></html>

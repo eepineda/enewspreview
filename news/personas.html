@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b4e">
+  <script>(()=>{if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("evo-pwa")})();</script>
+  <meta name="description" content="Conoce las historias, trayectorias y aportaciones de profesionales de nuestra comunidad.">
+  <title>Personas y talento | Evoford News</title>
+  <link rel="icon" href="/news/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=20261218-profiles">
+  <link rel="stylesheet" href="assets/news-core.css?v=1">
+  <link rel="stylesheet" href="assets/editorial-premium.css?v=20261115-opinion2">
+  <link rel="stylesheet" href="assets/modern-home.css?v=8">
+  <link rel="stylesheet" href="assets/app-shell.css?v=20261122-pwalayout60">
+  <link rel="stylesheet" href="assets/desktop-navigation.css?v=20261217-navgrey6">
+  <link rel="stylesheet" href="assets/app-navigation.css?v=20261202-mobile-nav3">
+  <link rel="stylesheet" href="assets/cream-editorial.css?v=5">
+  <link rel="stylesheet" href="assets/profiles.css?v=7">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/profiles.js?v=3"></script>
+</head>
+<body class="profiles-page">
+  <div class="ecosystem-nav"><div class="ecosystem-nav-inner">
+    <a class="ecosystem-mark" href="../index.html">EVOFORD <span>ECOSYSTEM</span></a>
+    <nav aria-label="Evoford ecosystem"><a href="../evosustain.html">EvoSustain</a><a href="aula-innovacion.html">Academy</a><a href="/news/">News</a></nav>
+  </div></div>
+  <header class="masthead">
+    <div class="topline"><span data-es="LONDRES · REINO UNIDO" data-en="LONDON · UNITED KINGDOM">LONDRES · REINO UNIDO</span><span class="profile-language" aria-label="Seleccionar idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><button type="button" data-language="en" aria-pressed="false">EN</button></span></div>
+    <a class="brand" href="/news/">EVOFORD <em>NEWS</em></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="/news/#section-internacional" data-es="Internacional" data-en="International">Internacional</a>
+      <a href="/news/#section-politica" data-es="Política" data-en="Politics">Política</a>
+      <a href="/news/#section-economia" data-es="Economía" data-en="Economy">Economía</a>
+      <a href="/news/#section-seguridad" data-es="Seguridad" data-en="Security">Seguridad</a>
+      <a href="startups.html" data-es="Startups e innovación" data-en="Startups & innovation">Startups e innovación</a>
+      <a href="briefing.html">Evoford Briefing</a>
+      <a href="/news/#section-opinion-analisis" data-es="Opinión" data-en="Opinion">Opinión</a>
+      <a href="directory.html" data-es="Directorio" data-en="Directory">Directorio</a>
+      <a href="personas.html" aria-current="page" data-es="Personas y talento" data-en="People & talent">Personas y talento</a>
+      <a href="participa.html" data-es="Participa" data-en="Participate">Participa</a>
+    </nav>
+  </header>
+
+  <main class="profiles-wrap">
+    <section class="profiles-hero">
+      <div class="profiles-hero-copy">
+        <p class="profiles-kicker" data-es="PERSONAS · TRAYECTORIAS · COMUNIDAD" data-en="PEOPLE · CAREERS · COMMUNITY">PERSONAS · TRAYECTORIAS · COMUNIDAD</p>
+        <h1 data-es="Historias que inspiran.<br>Talento que conecta." data-en="Stories that inspire.<br>Talent that connects.">Historias que inspiran.<br>Talento que conecta.</h1>
+        <p data-es="Un espacio abierto para que cualquier persona de nuestra comunidad comparta quién es, a qué se dedica y cómo quiere darse a conocer." data-en="An open space where anyone in our community can introduce themselves, share what they do and choose how they want to be known.">Conoce a profesionales, emprendedores, académicos y líderes comunitarios cuyas experiencias y aportaciones enriquecen nuestra sociedad.</p>
+        <a class="profiles-cta" href="#proponer" data-es="Añadir mi perfil" data-en="Add my profile">Añadir mi perfil <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="profiles-hero-note"><span>01 / EVOFORD PEOPLE</span><p data-es="Un directorio abierto a personas de todos los ámbitos, con o sin trayectoria profesional formal." data-en="An open directory for people from every background, with or without a formal professional career.">Una mirada cercana a las personas que construyen, aportan y abren camino.</p></div>
+    </section>
+
+    <section class="profiles-directory" aria-labelledby="profilesHeading">
+      <div class="profiles-section-head"><div><p class="profiles-kicker" data-es="EL ARCHIVO DE PERSONAS" data-en="THE PEOPLE ARCHIVE">EL ARCHIVO DE PERSONAS</p><h2 id="profilesHeading" data-es="Conoce sus historias" data-en="Discover their stories">Conoce sus historias</h2></div><span id="profileCount" class="profile-count" aria-live="polite"></span></div>
+      <article class="profile-publication-example" aria-label="Ejemplo ilustrativo de publicación">
+        <div class="example-label">EJEMPLO ILUSTRATIVO · ASÍ SE VERÁ UN PERFIL PUBLICADO</div>
+        <div class="example-publication">
+          <div class="example-avatar" aria-hidden="true">MP</div>
+          <div class="example-publication-copy">
+            <p class="profile-card-sector">EDUCACIÓN Y COMUNIDAD</p>
+            <h3>María Pérez</h3>
+            <p class="profile-card-title">Educadora y promotora cultural</p>
+            <p class="profile-card-summary">Residente en Londres. Comparte su experiencia en educación, iniciativas comunitarias y proyectos que conectan a la comunidad.</p>
+            <span class="profile-card-more">VER PERFIL COMPLETO ↗</span>
+          </div>
+        </div>
+      </article>
+      <div id="profilesGrid" class="profiles-grid" aria-live="polite"><div class="profiles-loading" data-es="Cargando perfiles…" data-en="Loading profiles…">Cargando perfiles…</div></div>
+      <p id="profilesError" class="profiles-error" hidden></p>
+    </section>
+
+    <section class="profiles-invite profiles-invite-link" id="proponer">
+      <div class="invite-copy">
+        <p class="profiles-kicker">DIRECTORIO ABIERTO</p>
+        <h2>¿Quieres compartir tu historia?</h2>
+        <p>El registro de perfiles se realiza en un formulario independiente, sencillo y en español.</p>
+        <p class="invite-small">Puedes participar con o sin profesión, titulación o fotografía.</p>
+      </div>
+      <a class="profiles-cta" href="personas-registro.html" data-es="Añadir mi perfil" data-en="Add my profile">Añadir mi perfil <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <dialog id="profileDialog" class="profile-dialog"><button type="button" class="dialog-close" aria-label="Cerrar">×</button><div id="profileDetail"></div></dialog>
+  <footer class="profiles-footer"><span>EVOFORD NEWS · PERSONAS Y TALENTO</span><a href="/news/" data-es="Volver a portada" data-en="Back to home">Volver a portada</a></footer>
+</body>
+</html>

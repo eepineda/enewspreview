@@ -49,3 +49,183 @@ footer{margin-top:34px;background:#fff}
  .item{padding:15px}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+
+/* Article manager · compact navigation for large archives */
+.article-management{position:sticky;top:8px;z-index:30;margin:16px 0 12px;padding:12px;background:rgba(248,250,252,.97);border:1px solid var(--admin-line);border-radius:12px;box-shadow:0 8px 22px #18365312;backdrop-filter:blur(10px)}
+.article-quick-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.article-quick{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;background:#edf2f7;color:#36516b;border:1px solid #dce5ed;border-radius:999px;font-size:12px;font-weight:700}
+.article-quick small{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#fff;color:#52677b;font-size:10px}
+.article-quick.active{background:#12365a;color:#fff;border-color:#12365a}
+.article-quick.active small{background:#fff;color:#12365a}
+.article-filters{grid-template-columns:minmax(200px,1.7fr) minmax(145px,.8fr) minmax(145px,.8fr) minmax(115px,.5fr) minmax(145px,.8fr) auto;gap:9px;margin:0;padding:0;border:0;background:transparent}
+.article-filters label{min-width:0}
+.article-filters input,.article-filters select{padding:9px 10px;font-size:13px}
+.article-filters .muted{white-space:normal;align-self:center;margin:0;font-size:11px}
+.article-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin:10px 0;background:#fff;border:1px solid var(--admin-line);border-radius:10px}
+.article-page-summary{font-size:12px;color:var(--admin-muted)}
+.article-page-summary strong{color:var(--admin-ink);font-variant-numeric:tabular-nums}
+.article-page-actions{display:flex;align-items:center;gap:6px}
+.article-page-actions button{padding:8px 11px;font-size:12px}
+.article-page-actions button:disabled{opacity:.4;cursor:not-allowed}
+.article-page-jump{display:flex;align-items:center;gap:6px;margin:0 5px;font-size:11px;color:var(--admin-muted);white-space:nowrap}
+.article-page-jump input{width:62px;padding:7px;text-align:center}
+#articleList .item{scroll-margin-top:170px}
+@media(max-width:900px){.article-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.article-filters .filter-search{grid-column:span 2}.article-filters .muted{grid-column:span 3}}
+@media(max-width:600px){.article-management{top:4px;padding:9px}.article-quick-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.article-quick{flex:0 0 auto}.article-filters{grid-template-columns:1fr 1fr}.article-filters .filter-search{grid-column:1/-1}.article-filters .muted{grid-column:1/-1}.article-pagination{align-items:flex-start}.article-page-actions{width:100%;justify-content:space-between}.article-page-jump{margin:0}.article-page-actions button{padding:8px 9px}}
+
+
+/* EVOFORD NEWS · resumen editorial más claro y accionable */
+#overviewTab>.section-head{
+  position:relative;overflow:hidden;align-items:center;margin:0 0 18px;padding:25px 28px;
+  border:1px solid #dce6ef;border-radius:16px;
+  background:radial-gradient(circle at 92% 10%,#dceafa 0,transparent 34%),linear-gradient(120deg,#fff 0%,#f4f8fc 100%);
+  box-shadow:0 10px 28px #1836530b
+}
+#overviewTab>.section-head:after{
+  content:"";position:absolute;right:0;bottom:0;width:7px;height:100%;
+  background:linear-gradient(180deg,#c70000 0 28%,#f0c94b 28% 58%,#12365a 58% 100%)
+}
+#overviewTab>.section-head h2{font-size:clamp(25px,3vw,32px);margin:4px 0 7px}
+#overviewTab>.section-head .eyebrow{color:#b42332}
+#overviewTab>.section-head .muted{margin:0;max-width:560px;line-height:1.5}
+#overviewTab>.section-head button{box-shadow:0 5px 14px #12365a22}
+.overview-controls{padding:0 2px}
+.overview-controls label{color:#38536d}
+.overview-controls select{border-radius:9px}
+.overview-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0 22px}
+.overview-kpi{
+  position:relative;isolation:isolate;overflow:hidden;min-height:130px;
+  padding:19px 20px 17px 22px;border:1px solid #e0e7ef;border-top:0;
+  border-left:4px solid var(--kpi-color,#315f83);border-radius:13px;
+  background:linear-gradient(145deg,#fff 0%,var(--kpi-tint,#f7f9fc) 145%);
+  box-shadow:0 5px 18px #1836530a;transition:transform .16s,box-shadow .16s
+}
+.overview-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px #18365312}
+.overview-kpi:after{content:"";position:absolute;z-index:-1;right:-20px;top:-28px;width:92px;height:92px;border-radius:50%;background:var(--kpi-tint,#edf3f8)}
+.overview-kpi span{font-size:12px;color:#52677d;line-height:1.35}
+.overview-kpi strong{font:700 34px Georgia,serif;color:var(--kpi-color,#183b5b);font-variant-numeric:tabular-nums}
+.overview-kpi small{font-size:11px;color:#69798a;line-height:1.4}
+.overview-kpi.tone-success{--kpi-color:#16734b;--kpi-tint:#e8f6ef}
+.overview-kpi.tone-info{--kpi-color:#245b87;--kpi-tint:#eaf2fa}
+.overview-kpi.tone-warning{--kpi-color:#a86608;--kpi-tint:#fff4df}
+.overview-kpi.tone-danger{--kpi-color:#b42332;--kpi-tint:#fdecef}
+.overview-panel{padding:22px;background:linear-gradient(160deg,#fff,#fbfcfe)}
+.overview-panel>.eyebrow{color:#b42332}
+.overview-panel h3{font-size:20px;color:#173958}
+.overview-status-group{padding:13px 0}
+.overview-status-group>strong{font-size:13px}
+.overview-status-group span{align-items:center;padding:3px 0}
+.overview-status-group span b{display:inline-grid;place-items:center;min-width:27px;height:24px;padding:0 7px;border-radius:999px;background:#edf2f7;color:#31506b;font-variant-numeric:tabular-nums}
+.overview-status-group span:has(b){ }
+.overview-status-group span b{background:#edf2f7}
+.overview-day{margin:12px 0}
+.overview-bar{height:10px;background:#edf2f7;border-radius:99px}
+.overview-bar i{background:linear-gradient(90deg,#1d4c76,#4e8bb8)}
+.overview-legend span:nth-child(2):before{background:#d49a32}
+.overview-legend span:nth-child(3):before{background:#b94a56}
+.overview-rank{margin:14px 0}
+.overview-rank .overview-bar i{background:linear-gradient(90deg,#245b87,#6c9fc4)}
+.overview-operation-row{padding:14px 0}
+@media(max-width:900px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ #overviewTab>.section-head{align-items:flex-start;padding:20px 19px}
+ #overviewTab>.section-head button{width:100%}
+ .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .overview-kpi{min-height:112px;padding:14px 12px 13px 15px}
+ .overview-kpi strong{font-size:28px}
+ .overview-kpi span{font-size:11px}
+}
+
+/* Ensure the page-size control remains directly interactive above the sticky toolbar. */
+.article-management .article-filters select#articlePageSize{position:relative;z-index:32;pointer-events:auto;appearance:auto;-webkit-appearance:menulist;cursor:pointer;}
+
+
+/* EVOFORD Academy · vista de gestión de alumnos */
+#coursesTab> .panel:has(#academyStudentList){
+  margin-top:28px!important;padding:26px;border:1px solid #dce6ef;border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#fbfdff 100%);box-shadow:0 14px 34px #1739570c
+}
+#coursesTab> .panel:has(#academyStudentList)>.section-head{align-items:center;margin-bottom:20px}
+#coursesTab> .panel:has(#academyStudentList)>.section-head h3{font-size:22px;color:#173958;margin:4px 0 6px}
+#coursesTab> .panel:has(#academyStudentList)>.section-head .muted{max-width:620px;line-height:1.55}
+#coursesTab> .panel:has(#academyStudentList)>.article-filters{
+ display:grid;grid-template-columns:minmax(220px,1.4fr) minmax(160px,.65fr) auto;align-items:end;
+ gap:12px;padding:15px 16px;margin:18px 0 14px;background:#f5f8fc;border:1px solid #e4ebf2;border-radius:13px
+}
+#academyStudentCount{font-size:12px;font-weight:700;color:#50677e;padding-bottom:9px}
+#academyStudentList{display:grid;gap:12px}
+#academyStudentList .item{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:22px;align-items:center;
+ padding:20px 22px;border:1px solid #e0e8f0;border-radius:14px;background:#fff;
+ box-shadow:0 4px 16px #18365308;transition:border-color .18s,box-shadow .18s
+}
+#academyStudentList .item:hover{border-color:#b9cddd;box-shadow:0 9px 24px #18365310}
+#academyStudentList .item h3{font:700 21px Georgia,serif;margin:4px 0 5px;color:#173958}
+#academyStudentList .item .eyebrow{font-size:10px;letter-spacing:.13em;color:#52728d}
+#academyStudentList .item p{margin:5px 0;font-size:13px}
+#academyStudentList .item a{font-weight:600;color:#245b87;text-decoration:none}
+#academyStudentList .item a:hover{text-decoration:underline}
+#academyStudentList .item>div:first-child{min-width:0}
+#academyStudentList .item-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px}
+#academyStudentList .item-actions label{font-size:11px;font-weight:700}
+#academyStudentList .item-actions select{width:100%;margin-top:6px}
+#academyStudentList .item-actions button{height:44px;white-space:nowrap}
+#academyStudentList .progress-track{height:7px!important;max-width:460px!important;margin-top:10px}
+#academyStudentList .progress-track span{border-radius:99px}
+.academy-progress-dialog[hidden]{display:none}
+.academy-progress-dialog{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
+.academy-progress-backdrop{position:absolute;inset:0;background:#0d2238a8;backdrop-filter:blur(5px)}
+.academy-progress-window{position:relative;width:min(100%,590px);max-height:min(82vh,760px);overflow:auto;padding:30px;border:1px solid #e0e8f0;border-radius:20px;background:#fff;box-shadow:0 25px 80px #071b3040}
+.academy-progress-window h3{font:700 25px Georgia,serif;color:#173958;margin:5px 40px 4px 0}
+.academy-progress-close{position:absolute;right:18px;top:16px;width:36px;height:36px;padding:0;border-radius:50%;font-size:24px;background:#edf2f7;color:#28445f}
+.academy-progress-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 13px}
+.academy-progress-kpis>div{padding:16px;border:1px solid #e3eaf1;border-radius:12px;background:#f7f9fc}
+.academy-progress-kpis strong{display:block;font:700 30px Georgia,serif;color:#17456b}
+.academy-progress-kpis span{font-size:12px;color:#62758a}
+.academy-progress-track{height:9px;background:#e8eef4;border-radius:99px;overflow:hidden}
+.academy-progress-track span{display:block;height:100%;background:linear-gradient(90deg,#1c527e,#5a91b7);border-radius:99px}
+.academy-progress-lessons{margin-top:22px}
+.academy-progress-lessons h4{font-size:13px;color:#36536e;margin-bottom:10px}
+.academy-lesson-row{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #edf1f5;font-size:13px}
+.academy-lesson-row span{display:flex;align-items:center;gap:9px;color:#263e54}
+.academy-lesson-row i{width:8px;height:8px;border-radius:50%;background:#23936a;box-shadow:0 0 0 3px #e6f5ee}
+.academy-lesson-row time{color:#718195;font-size:12px;white-space:nowrap}
+.academy-progress-window .actions{justify-content:flex-end;margin-top:20px}
+body.academy-dialog-open{overflow:hidden}
+@media(max-width:720px){
+ #coursesTab> .panel:has(#academyStudentList){padding:17px}
+ #coursesTab> .panel:has(#academyStudentList)>.article-filters{grid-template-columns:1fr}
+ #academyStudentCount{padding:0}
+ #academyStudentList .item{grid-template-columns:1fr;gap:15px;padding:17px}
+ #academyStudentList .item-actions{grid-template-columns:minmax(0,1fr) auto}
+ .academy-progress-window{padding:23px 18px}
+}
+
+/* Academy admissions workspace */
+#coursesTab .course-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+#coursesTab .course-stat{display:flex;align-items:center;gap:10px;text-align:left;min-height:58px;padding:12px 14px;border:1px solid #dce5ee;border-top:3px solid #2b638f;border-radius:11px;background:#fff;color:#42566b;cursor:pointer}
+#coursesTab .course-stat strong{font:700 23px Georgia,serif;color:#12365a}#coursesTab .course-stat span{font-size:12px}
+#coursesTab .course-stat:hover,#coursesTab .course-stat.is-active{border-color:#7da4c3;background:#f1f7fc;box-shadow:0 4px 14px #163e5c12}
+#coursesTab .course-bulk-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 15px;margin:12px 0;border:1px solid #e0e8f0;border-radius:12px;background:#f7f9fc}
+#coursesTab .course-bulk-toolbar>div{display:flex;gap:8px;flex-wrap:wrap}#coursesTab .course-bulk-toolbar button{font-size:12px;padding:9px 12px}#coursesTab .course-bulk-toolbar button:disabled{opacity:.45;cursor:not-allowed}
+#coursesTab .course-select-all,#coursesTab .course-row-select{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:#42566b}
+#coursesTab .course-select-all input,#coursesTab .course-row-select input{width:16px;height:16px;accent-color:#245b87}
+#coursesTab .course-enquiry-card{grid-template-columns:minmax(0,1fr) minmax(230px,270px);gap:22px;padding:19px 20px;border-radius:14px}
+#coursesTab .course-enquiry-card.is-selected{border-color:#6b9fc6;background:#f8fbfe}
+#coursesTab .course-card-top{display:flex;align-items:center;gap:10px}#coursesTab .course-card-top .eyebrow{margin:0}
+#coursesTab .course-enquiry-main h3{margin:7px 0;font:700 21px Georgia,serif;color:#173958}
+#coursesTab .course-enquiry-main p{margin:5px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#coursesTab .course-location{display:inline-block;padding:5px 9px;border-radius:7px;background:#f0f5f9;color:#45617b}#coursesTab .course-message{color:#65778a}
+#coursesTab .course-enquiry-manage{display:grid;gap:10px;padding:14px;border:1px solid #e3eaf1;border-radius:11px;background:#f8fafc}
+#coursesTab .course-enquiry-manage>label{font-size:11px;font-weight:700;color:#38516a}#coursesTab .course-enquiry-manage textarea{margin-top:5px;background:#fff}#coursesTab .course-enquiry-manage button{width:100%}
+#coursesTab .course-enquiry-manage .course-danger-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:9px;border-top:1px solid #dfe7ee}
+#coursesTab .course-enquiry-manage .course-danger-actions button{width:auto;flex:1;font-size:11px;padding:8px}
+#coursesTab .article-filters:has(#coursePageSize){grid-template-columns:minmax(220px,1.4fr) minmax(150px,.7fr) minmax(145px,.65fr) auto}
+#coursesTab #courseCount{align-self:end;padding-bottom:8px;white-space:nowrap}
+#coursesTab .admin-pagination{display:flex;justify-content:center;align-items:center;gap:14px;padding:18px}
+@media(max-width:760px){#coursesTab .course-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#coursesTab .course-enquiry-card{grid-template-columns:1fr;padding:15px}#coursesTab .article-filters:has(#coursePageSize){grid-template-columns:1fr}#coursesTab #courseCount{white-space:normal;padding:0}#coursesTab .course-bulk-toolbar{align-items:flex-start;flex-direction:column}#coursesTab .course-enquiry-manage .course-danger-actions button{flex:1}}
+
+.academy-project-review-panel{margin-top:24px}.academy-project-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,380px);gap:24px;padding:22px;margin:14px 0}.academy-project-submission h3{margin:6px 0}.academy-project-submission details{margin-top:16px;padding:13px;border:1px solid var(--line,#dce5ed);border-radius:10px}.academy-project-submission summary{cursor:pointer;font-weight:700}.academy-project-submission details h4{margin:14px 0 5px}.academy-project-submission details p{white-space:normal;overflow-wrap:anywhere}.academy-project-review{display:grid;gap:12px;padding:16px;border:1px solid var(--line,#dce5ed);border-radius:12px;background:#f7f9fc}.academy-project-review>label,.academy-rubric label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#344e68}.academy-project-review select,.academy-project-review textarea{width:100%;padding:9px;border:1px solid #ccd8e4;border-radius:8px;background:#fff;color:#17324f}.academy-rubric{display:grid;gap:9px;padding:12px;background:#fff;border:1px solid #e1e8ef;border-radius:10px}.academy-rubric>strong{font-size:12px;color:#163b5b}.academy-rubric label{grid-template-columns:minmax(0,1fr) 118px;align-items:center}.academy-project-total{margin:0;padding:10px 12px;border-radius:9px;background:#eaf2f8;color:#173c5b}.academy-project-total strong{font-size:18px}.academy-project-review button{border:0;border-radius:9px;padding:12px;background:#12345a;color:white;font-weight:800;cursor:pointer}.academy-project-review button:disabled{opacity:.55}@media(max-width:850px){.academy-project-card{grid-template-columns:1fr}}
+/* Audience workspace */
+.audience-filters{display:grid;grid-template-columns:minmax(220px,2fr) minmax(160px,1fr);gap:14px;margin:16px 0}.audience-filters label{display:grid;gap:6px;font-weight:600}.audience-filters input,.audience-filters select{width:100%;min-width:0}@media(max-width:620px){.audience-filters{grid-template-columns:1fr}}

@@ -159,3 +159,75 @@
 @media(max-width:380px){.rss-source-summary{gap:8px}.rss-source-stat{padding:12px}.rss-source-stat strong{font-size:21px}}
 
 .briefing-guidance{margin:18px 0;padding:18px 20px;background:#f7f9fc;border-left:3px solid #102b4e}.briefing-guidance p{margin:8px 0 0;line-height:1.55}.briefing-guidance strong{color:#102b4e}
+
+.rich-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 7px;padding:8px;background:#f5f7fa;border:1px solid var(--line);border-radius:4px}
+.rich-toolbar button{min-width:36px;padding:7px 10px;background:#fff;color:var(--navy);border:1px solid #cbd5df;border-radius:3px;font-size:12px}
+.rich-toolbar button:hover{background:#eaf0f7}
+.rich-toolbar button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+
+.article-comment-admin{align-items:flex-start;gap:18px}.article-comment-admin__content{min-width:0;flex:1}.article-comment-admin__body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:12px 0}.article-comment-admin .item-actions{flex-shrink:0}.article-comment-admin button.danger{background:#9b2635;color:#fff;border:1px solid #9b2635}.article-comment-admin button.danger:disabled{opacity:.55;cursor:wait}@media(max-width:640px){.article-comment-admin{display:block}.article-comment-admin .item-actions{margin-top:12px}}
+
+
+/* Artículo: edición cómoda y texto justificado, sin alterar el contenido guardado. */
+#articleForm textarea[id="content"],#articleForm textarea[id="contentEn"],#articleForm textarea[id="contentEs"]{text-align:justify;text-justify:inter-word;line-height:1.8;min-height:260px;padding:16px;font-family:Georgia,"Times New Roman",serif;font-size:15px;}
+.editor-format-help{display:block;margin:8px 0 14px;color:#667085;font-size:12px;line-height:1.55;font-weight:400;}
+
+/* Complete, responsive article formatting toolbar */
+.rich-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0 12px;padding:10px;background:#f5f7fa;border:1px solid #e1e7ef;border-radius:10px}
+.rich-toolbar button{min-height:42px;padding:8px 13px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#173451;font-weight:600;cursor:pointer}
+.rich-toolbar button:hover,.rich-toolbar button:focus-visible{background:#eaf1f8;border-color:#7892ad;outline:2px solid transparent}
+@media(max-width:600px){.rich-toolbar{gap:6px;padding:8px}.rich-toolbar button{min-height:40px;padding:7px 10px;font-size:13px}}
+
+
+/* Directorio: panel de gestión, filtros y paginación */
+.directory-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.directory-stat{display:grid;gap:5px;padding:15px 16px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px}
+.directory-stat strong{font:700 27px Georgia,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.directory-stat span{font-size:11px;color:var(--muted);font-weight:600}
+.directory-manager-block{margin:18px 0 26px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.directory-block-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.directory-block-heading h3{margin:3px 0 5px;font:700 21px Georgia,serif;color:var(--navy)}
+.directory-block-heading p{margin:0}
+.directory-count{flex:none;padding:6px 10px;background:#edf2f8;border-radius:30px;color:var(--navy);font-size:11px;font-weight:700}
+.directory-filters{display:grid;grid-template-columns:minmax(220px,1fr) minmax(170px,.45fr);gap:12px;align-items:end;margin:14px 0;padding:14px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px}
+.directory-filters--listings{grid-template-columns:minmax(220px,1.3fr) repeat(3,minmax(140px,.6fr))}
+.directory-filters label{margin:0;color:var(--muted);font-size:11px}
+.directory-filters input,.directory-filters select{display:block;margin-top:6px;min-width:0}
+.directory-record{align-items:flex-start;border-radius:8px}
+.directory-record-main{min-width:0;flex:1}
+.directory-record h3{margin:4px 0 7px}
+.directory-record p{margin:5px 0;line-height:1.45;overflow-wrap:anywhere}
+.directory-record-description{max-width:850px;color:#475467!important}
+.directory-record-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.directory-record-top time{font-size:11px;color:var(--muted)}
+.directory-status,.directory-sponsored,.directory-ordinary{display:inline-flex;align-items:center;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.02em}
+.directory-status--published{background:#e5f5ed;color:#17633c}
+.directory-status--draft{background:#edf2f8;color:#344b63}
+.directory-status--pending,.directory-status--received{background:#fff4dc;color:#855600}
+.directory-status--rejected{background:#fde8e8;color:#9b2222}
+.directory-status--converted{background:#e7eef8;color:#254a73}
+.directory-sponsored{background:#fcebdc;color:#91450c}
+.directory-ordinary{background:#f1f3f5;color:#586474}
+.directory-pagination{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0 2px}
+.directory-pagination span{font-size:12px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.directory-pagination button{min-width:100px}
+@media(max-width:850px){.directory-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.directory-filters--listings{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.directory-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.directory-stat{padding:12px}.directory-manager-block{padding:13px}.directory-block-heading{flex-direction:column}.directory-filters,.directory-filters--listings{grid-template-columns:1fr}.directory-record{display:block}.directory-record>.item-actions{justify-content:flex-start;margin-top:12px}.directory-pagination{gap:8px}.directory-pagination button{min-width:84px;padding:10px}.directory-pagination span{font-size:11px}}
+
+/* Opinion author social profile editor */
+#opinionAuthorForm .field:has(.social-public-toggle){padding:14px 16px 12px;border:1px solid #dce3e8;border-radius:12px;background:#f8fafb;min-width:0}
+#opinionAuthorForm .field:has(.social-public-toggle)>label:first-child{display:block;font-weight:700;margin-bottom:8px;color:#263b50}
+#opinionAuthorForm .field:has(.social-public-toggle)>input[type="text"]{width:100%;min-height:44px;border:1px solid #cbd5df;border-radius:8px;padding:10px 12px;background:#fff;font:inherit;box-sizing:border-box}
+#opinionAuthorForm .social-public-toggle{display:flex;align-items:center;gap:9px;margin:11px 0 0;font-size:14px;font-weight:600;color:#415466;cursor:pointer}
+#opinionAuthorForm .social-public-toggle input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;min-width:18px;margin:0;accent-color:#1e5b86}
+#opinionAuthorForm .field:has(.social-public-toggle)>input:focus-visible{outline:2px solid #397da8;outline-offset:2px}
+#opinionAuthorMessage{display:block;margin-top:12px;font-weight:600}
+@media(max-width:640px){#opinionAuthorForm .field:has(.social-public-toggle){padding:12px}}
+
+/* Compact, aligned social visibility controls in author editor */
+#opinionAuthorForm .field:has(.social-public-toggle){display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:12px 14px;background:#f7f9fb;border:1px solid #dce3e8;border-radius:10px;min-width:0}
+#opinionAuthorForm .field:has(.social-public-toggle)>label:first-child{margin:0 0 2px;font-weight:700}
+#opinionAuthorForm .field:has(.social-public-toggle)>input[type=text]{width:100%;max-width:100%;box-sizing:border-box;min-height:40px}
+#opinionAuthorForm .field .social-public-toggle{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;margin:2px 0 0;padding:0;font-size:13px;line-height:1.3;font-weight:500;white-space:normal}
+#opinionAuthorForm .field .social-public-toggle input[type=checkbox]{display:inline-block!important;appearance:auto!important;-webkit-appearance:checkbox!important;width:15px!important;height:15px!important;min-width:15px!important;max-width:15px!important;margin:0!important;padding:0!important;flex:0 0 15px!important;accent-color:#17466d}

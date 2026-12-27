@@ -13,13 +13,13 @@
       home: "Portada", international: "Internacional", politics: "Política",
       economy: "Economía", security: "Seguridad", startups: "Startups e innovación",
       opinion: "Opinión y análisis", directory: "Directorio",
-      submit: "Envía tu noticia", menu: "Menú", language: "Idioma"
+      submit: "Participa", menu: "Menú", language: "Idioma"
     },
     en: {
       home: "Home", international: "International", politics: "Politics",
       economy: "Economy", security: "Security", startups: "Startups & innovation",
       opinion: "Opinion & analysis", directory: "Directory",
-      submit: "Submit a story", menu: "Menu", language: "Language"
+      submit: "Participate", menu: "Menu", language: "Language"
     }
   });
 
@@ -29,7 +29,7 @@
       if (SUPPORTED.includes(saved)) return saved;
     } catch (_) {}
     const documentLanguage = (document.documentElement.lang || "").slice(0, 2).toLowerCase();
-    return SUPPORTED.includes(documentLanguage) ? documentLanguage : "es";
+    return SUPPORTED.includes(documentLanguage) ? documentLanguage : "en";
   }
 
   let language = readLanguage();

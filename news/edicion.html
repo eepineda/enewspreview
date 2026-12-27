@@ -4,19 +4,43 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5JJ2FSP3');</script>
 <!-- End Google Tag Manager -->
-<script>document.documentElement.classList.add('evo-maintenance-checking')</script><style>.evo-maintenance-checking body{visibility:hidden}</style><script src="/maintenance.js"></script>
+<script defer src="/maintenance.js?v=20261122-firstpaint4"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="editorial-preauth-lock">
+/* El panel es privado por defecto. Solo se revela tras validar la sesión y el rol de administrador. */
+body:not(.edition-authenticated) .toolbar,
+body:not(.edition-authenticated) #editorialSectionNav,
+body:not(.edition-authenticated) #editorialActionBars,
+body:not(.edition-authenticated) .edition-workspace-nav,
+body:not(.edition-authenticated) .edition-stage-panel,
+body:not(.edition-authenticated) .edition-stage-actions,
+body:not(.edition-authenticated) #editionReviewPanel,
+body:not(.edition-authenticated) #printAdvertiserManager,
+body:not(.edition-authenticated) #socialHub,
+body:not(.edition-authenticated) #editionCampaignPanel,
+body:not(.edition-authenticated) #coverPreviewPanel,
+body:not(.edition-authenticated) #newspaper,
+body:not(.edition-authenticated) #editionPublishWorkspaceStatus {
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+</style>
 <meta name="theme-color" content="#102b4e"><meta name="description" content="Edición impresa de Evoford News">
 <title>Edición impresa | Evoford News</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/edition.css?v=17">
-<link rel="stylesheet" href="assets/edition-editorial.css?v=5">
+<link rel="stylesheet" href="assets/edition.css?v=18">
+<link rel="stylesheet" href="assets/edition-editorial.css?v=10">
 <link rel="stylesheet" href="assets/edition-print.css?v=4">
-<link rel="stylesheet" href="assets/edition-print-final.css?v=12">
+<link rel="stylesheet" href="assets/edition-print-final.css?v=16">
+<link rel="stylesheet" href="assets/edition-dossier.css?v=20261226-premium-art1">
+<link rel="stylesheet" href="assets/edition-letter.css?v=11">
+<link rel="stylesheet" href="assets/edition-toolbar.css?v=20261213-workspace-refresh2">
+<link rel="stylesheet" href="assets/edition-workspace-navigation.css?v=20261226-review-panel-modern1">
  <link id="paperA4" rel="stylesheet" href="assets/edition-paper-a4.css?v=1" media="print">
  <link id="paperA3" rel="stylesheet" href="assets/edition-paper-a3.css?v=1" media="not all">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>/* Canonical compact URL: direct visits and short-link redirects stay on the same public code. */(function(){try{var q=new URLSearchParams(location.search),t=q.get("__short"),p=location.pathname.split("/").pop()||"index.html",h=location.hash;var map={"index.html":{"":"aW5kZXguaHRtbA","#section-internacional":"aW5kZXguaHRtbCNzZWN0aW9uLWludGVybmFjaW9uYWw","#section-politica":"aW5kZXguaHRtbCNzZWN0aW9uLXBvbGl0aWNh","#section-economia":"aW5kZXguaHRtbCNzZWN0aW9uLWVjb25vbWlh","#section-seguridad":"aW5kZXguaHRtbCNzZWN0aW9uLXNlZ3VyaWRhZA","#section-opinion-analisis":"aW5kZXguaHRtbCNzZWN0aW9uLW9waW5pb24tYW5hbGlzaXM"},"startups.html":{"":"c3RhcnR1cHMuaHRtbA"},"briefing.html":{"":"YnJpZWZpbmcuaHRtbA"},"politica.html":{"":"cG9saXRpY2EuaHRtbA"},"directory.html":{"":"ZGlyZWN0b3J5Lmh0bWw"},"enviar.html":{"":"ZW52aWFyLmh0bWw"},"edicion.html":{"":"ZWRpY2lvbi5odG1s"},"aula-innovacion.html":{"":"YXVsYS1pbm5vdmFjaW9uLmh0bWw"},"sobre-evoford.html":{"":"c29icmUtZXZvZm9yZC5odG1s"},"publicidad.html":{"":"cHVibGljaWRhZC5odG1s"}};var code=t||(map[p]&&map[p][h]);if(!code)return;var lang=q.get("lang");history.replaceState(null,"","/news/a.html?i="+encodeURIComponent(code)+(lang?"&lang="+encodeURIComponent(lang):""));}catch(e){}})();</script>
+<!-- Direct, readable URLs: no automatic short-link rewriting. -->
 </head>
 <body class="print-edition">
 <!-- Google Tag Manager (noscript) -->
@@ -27,60 +51,65 @@
  <a href="./" class="back" id="backLink">← Volver a Evoford News</a>
  <nav class="tools" aria-label="Herramientas de edición">
   <label for="paperSize"><span id="formatLabel">Formato</span><select id="paperSize"><option value="A4">A4 · Estándar</option><option value="A3">A3 · Periódico</option></select></label>
-  <button id="languageToggle" type="button" aria-label="Change edition language">English</button>
-  <button id="refreshBtn" class="secondary-tool" type="button">Actualizar edición</button>
-  <button id="printBtn" type="button">Imprimir / Guardar PDF</button>
-  <button id="pngBtn" type="button">Exportar PNG</button>
+    <button id="languageToggle" type="button" aria-label="Change edition language">English</button>
+  <button id="printAdvertiserToggle" class="secondary-tool" type="button" aria-expanded="true" aria-controls="printAdvertiserManager">Directorio y anuncios</button>
+  <a class="secondary-tool" href="ediciones.html" target="_blank" rel="noopener">Ver ediciones para lectores</a>
+  <button id="refreshBtn" class="secondary-tool" type="button">Actualizar contenidos</button>
+  <button id="publishEditionBtn" class="secondary-tool" type="button">Guardar borrador</button>
+  <button id="previewCoverBtn" class="secondary-tool" type="button">Previsualizar portada</button>
+  <button id="printBtn" type="button">Descargar PDF</button>
+  <button id="pngBtn" type="button">Descargar PNG</button>
   <button id="campaignBtn" class="secondary-tool" type="button">Redes sociales</button>
  </nav>
 </header>
-<section id="socialHub" class="social-hub" aria-label="Herramientas de redes sociales"><div class="social-hub__intro"><p>EVOFORD NEWS · DISTRIBUCIÓN DIGITAL</p><h2>Redes sociales</h2><span>Elige qué quieres compartir: una noticia individual o la edición completa.</span></div><nav class="social-hub__tabs" aria-label="Tipo de publicación"><button type="button" id="socialTabCover" class="is-active" aria-selected="true">Portada de una noticia</button><button type="button" id="socialTabEdition" aria-selected="false">Promoción de la edición</button></nav><section id="socialGraphicPanel" style="max-width:1180px;margin:20px auto;padding:22px;background:#fff;border:1px solid #d8e0e8;border-radius:12px;color:#17283c;box-sizing:border-box">
+
+
+<nav id="editorialSectionNav" aria-label="Secciones del espacio editorial" style="display:flex;gap:8px;flex-wrap:wrap;max-width:1180px;margin:16px auto;padding:12px;background:#fff;border:1px solid #dce3ea;border-radius:12px"><button type="button" data-editorial-tab="prepare" id="editorialTabPrepare">1. Preparar</button><button type="button" data-editorial-tab="review" id="editorialTabReview">2. Revisar y publicar</button><button type="button" data-editorial-tab="layout" id="editorialTabLayout">3. Exportar</button><button type="button" data-editorial-tab="social" id="editorialTabSocial">4. Promoción</button></nav>
+<section id="editorialActionBars" style="max-width:1180px;margin:0 auto"></section>
+<section id="editionReviewPanel" style="max-width:1180px;margin:18px auto;padding:20px;background:#fff;border:1px solid #d9e1e8;border-radius:12px;color:#17283c"><h2 id="editionReviewTitle" style="margin:0 0 6px;color:#102b4e">Ediciones pendientes de aprobación</h2><p id="editionReviewDescription" style="margin:0 0 14px;color:#64748b;font-size:13px">Revisa los PDF originales. La aprobación publicará esos mismos archivos y activará la cola de suscriptores.</p><div id="editionReviewList" aria-live="polite" style="display:grid;gap:10px"><p>Cargando ediciones pendientes…</p></div><button id="reloadEditionReviews" type="button" style="margin-top:12px;padding:9px 13px;border:1px solid #cbd5df;border-radius:7px;background:#fff;color:#102b4e;font-weight:700">Actualizar revisiones</button></section>
+<section id="printAdvertiserManager" aria-label="Directorio y anuncios para esta edición" style="display:block;max-width:1180px;margin:18px auto;padding:20px;background:#fff;border:1px solid #d9e1e8;border-radius:12px;color:#17283c">
+ <div class="print-workspace-heading"><div><p class="print-workspace-kicker">EVOFORD NEWS · WORKSPACE EDITORIAL</p><h2>Preparar y publicar la edición</h2><p>Completa los datos, organiza los anuncios y revisa la vista previa. La publicación habilita la edición para los lectores; no envía correos por sí sola.</p></div><button id="reloadPrintAdvertisers" class="print-workspace-refresh" type="button">↻ Actualizar directorio</button></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0">
+  <label style="display:grid;gap:6px;font-weight:700;font-size:13px">Título de la edición<input id="editionTitleInput" maxlength="180" value="EVOFORD | La Edición Semanal" style="padding:11px;border:1px solid #d5dce4;border-radius:7px;font:inherit;font-weight:400"></label>
+  <label style="display:grid;gap:6px;font-weight:700;font-size:13px">Tipo de edición<select id="editionTypeInput" style="padding:11px;border:1px solid #d5dce4;border-radius:7px;font:inherit;font-weight:400"><option value="weekly">Semanal</option><option value="special">Especial</option></select></label>
+  <label style="display:grid;gap:6px;font-weight:700;font-size:13px">Descripción breve<input id="editionDescriptionInput" maxlength="300" placeholder="Resumen de esta edición (opcional)" style="padding:11px;border:1px solid #d5dce4;border-radius:7px;font:inherit;font-weight:400"></label>
+ </div>
+ <div class="print-workflow-steps" aria-label="Proceso de publicación">
+  <div><span>01</span><strong>Selecciona</strong><small>Elige entidades y ubicaciones publicitarias.</small></div>
+  <div><span>02</span><strong>Revisa</strong><small>Comprueba la composición y los PDF por idioma.</small></div>
+  <div><span>03</span><strong>Publica</strong><small>Confirma la edición disponible para lectores.</small></div>
+ </div>
+ <p class="print-workspace-guidance"><strong>Antes de desplegar:</strong> guarda primero para revisión y comprueba el PDF. Al desplegar, la edición será visible para lectores y se activará la distribución automática.</p>
+ <p style="margin:0 0 12px"><a href="#newspaper" style="color:#102b4e;font-size:13px;font-weight:800;text-decoration:underline">Ver vista previa de la revista ↓</a></p>
+ <div style="display:flex;justify-content:flex-start;margin:12px 0 18px"><button id="prepareSaveDraftBtn" type="button" style="padding:11px 20px;border:0;border-radius:8px;background:#102b4e;color:#fff;font:700 14px Arial,sans-serif;cursor:pointer">Guardar borrador para revisión</button></div><div id="printAdvertiserChoices" style="display:block;width:100%;margin-top:18px;box-sizing:border-box"></div>
+ <p id="printAdvertiserStatus" class="print-workspace-status" role="status">Solo visible para administradores autorizados.</p>
+</section>
+<section id="socialHub" class="social-hub" aria-label="Herramientas de redes sociales" hidden style="display:none"><div class="social-hub__intro"><p>EVOFORD NEWS · DISTRIBUCIÓN DIGITAL</p><h2>Redes sociales</h2><span>Crea una portada gráfica para compartir una noticia individual.</span></div><nav class="social-hub__tabs" aria-label="Tipo de publicación"><button type="button" id="socialTabCover" class="is-active" aria-selected="true">Portada de una noticia</button></nav><section id="socialGraphicPanel" style="max-width:1180px;margin:20px auto;padding:22px;background:#fff;border:1px solid #d8e0e8;border-radius:12px;color:#17283c;box-sizing:border-box">
 <div style="max-width:850px;margin:0 auto"><p id="sgEyebrow" style="margin:0;color:#9a4d3c;font-size:11px;font-weight:800;letter-spacing:.18em">ESTUDIO EDITORIAL · EVOFORD NEWS</p><h2 id="sgHeading" style="margin:7px 0;color:#142c43;font-family:Georgia,serif;font-size:30px;font-weight:600">Crear portada para redes</h2><p id="sgIntro" style="margin:0;color:#64748b;line-height:1.5">Diseño de revista en formato vertical. Añade una fotografía y un titular; el diseño se compone automáticamente.</p>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);gap:24px;margin-top:22px;align-items:start">
 <div style="display:grid;gap:14px">
 <label style="display:grid;gap:6px;font-weight:700;font-size:14px"><span id="sgArticleLabel">Artículo o noticia</span><select id="sgArticle" style="padding:12px;border:1px solid #d7dee5;border-radius:7px;background:#fff;font:inherit;font-weight:400"><option value="">Cargando noticias publicadas…</option></select></label>
 <label style="display:grid;gap:6px;font-weight:700;font-size:14px"><span id="sgTitleLabel">Titular</span><input id="sgTitle" maxlength="150" placeholder="Escribe el titular de la portada" style="padding:12px;border:1px solid #d7dee5;border-radius:7px;font:inherit;font-weight:400"></label>
 <label style="display:grid;gap:6px;font-weight:700;font-size:14px"><span id="sgSubtitleLabel">Frase complementaria</span> <span id="sgOptional" style="font-weight:400;color:#7b8794">(opcional)</span><input id="sgSubtitle" maxlength="180" placeholder="Una frase breve para completar la historia" style="padding:12px;border:1px solid #d7dee5;border-radius:7px;font:inherit;font-weight:400"></label>
-<label style="display:grid;gap:6px;font-weight:700;font-size:14px"><span id="sgCaptionLabel">Texto para Facebook e Instagram</span><textarea id="sgCaption" rows="4" maxlength="2200" style="padding:12px;border:1px solid #d7dee5;border-radius:7px;font:inherit;font-weight:400;resize:vertical" placeholder="Texto que acompañará la imagen al publicarla"></textarea></label>
+<label style="display:grid;gap:6px;font-weight:700;font-size:14px"><span id="sgCaptionLanguageLabel">Idioma de la publicación</span><select id="sgCaptionLanguage" style="padding:10px;border:1px solid #d7dee5;border-radius:7px;background:#fff;font:inherit;font-weight:400"><option value="auto">Automático (idioma de la noticia)</option><option value="es">Español</option><option value="en">English</option></select></label>\n<label style="display:grid;gap:6px;font-weight:700;font-size:14px"><span id="sgCaptionLabel">Texto para Facebook e Instagram</span><textarea id="sgCaption" rows="4" maxlength="2200" style="padding:12px;border:1px solid #d7dee5;border-radius:7px;font:inherit;font-weight:400;resize:vertical" placeholder="Texto que acompañará la imagen al publicarla"></textarea></label>\n<div style="display:grid;gap:6px;font-size:13px"><strong id="sgDirectoryLabel">Directorio de menciones · selecciona las cuentas pertinentes</strong><div id="sgAccountDirectory" aria-label="Directorio de cuentas sociales"></div></div>
 <button id="sgCreate" type="button" style="padding:13px 18px;background:#142c43;color:white;border:0;border-radius:6px;font-weight:700;cursor:pointer">Crear imagen</button>
 <p id="sgStatus" role="status" style="margin:0;color:#64748b;font-size:13px;min-height:20px"></p>
 </div>
 <div><p id="sgPreviewLabel" style="margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#64748b">VISTA PREVIA · 4:5</p><div style="max-width:300px;margin:auto;padding:8px;background:#edf0f2;border-radius:8px"><canvas id="sgCanvas" width="1080" height="1350" style="display:block;width:100%;height:auto;background:#f5f2eb"></canvas></div><button id="sgDownload" type="button" disabled style="display:block;width:100%;max-width:300px;margin:12px auto 0;padding:12px;background:#9a4d3c;color:white;border:0;border-radius:6px;font-weight:700;opacity:.5;cursor:not-allowed">Descargar PNG</button><button id="sgPublish" type="button" disabled style="display:block;width:100%;max-width:300px;margin:9px auto 0;padding:13px;background:#142c43;color:#fff;border:0;border-radius:6px;font-weight:700;opacity:.5;cursor:not-allowed">Publicar en Facebook e Instagram</button><p id="sgResolution" style="margin:8px 0 0;text-align:center;color:#7b8794;font-size:11px">Alta resolución · 1080 × 1350 px</p></div>
-</div></div></section><section id="editionCampaignPanel" class="campaign-studio" hidden aria-label="Promoción independiente de la edición impresa">
-  <header class="campaign-studio__header">
-    <div><p class="campaign-eyebrow">EVOFORD NEWS · DISTRIBUCIÓN EDITORIAL</p><h2>Promoción de la edición</h2><p id="campaignIntro">Prepara una publicación para Facebook e Instagram a partir de la edición impresa.</p></div>
-    <button id="campaignCloseBtn" type="button" class="secondary-tool">Cerrar</button>
-  </header>
-  <div class="campaign-studio__toolbar">
-    <label for="campaignDrafts">Campañas guardadas</label>
-    <select id="campaignDrafts"><option value="">Nueva campaña</option></select>
-    <button id="campaignLoadBtn" type="button" class="secondary-tool">Cargar campaña</button>
-    <span class="campaign-studio__hint">Los borradores anteriores se conservan.</span>
-  </div>
-  <div class="campaign-studio__grid">
-    <div class="campaign-studio__editor">
-      <div class="campaign-step"><span>01</span><div><strong>Mensaje de publicación</strong><small>Un único texto para las dos redes sociales.</small></div></div>
-      <label for="campaignTitle">Título interno de la campaña</label>
-      <input id="campaignTitle" maxlength="180" value="Nueva edición de EVOFORD NEWS">
-      <label for="campaignCaption">Texto para Facebook e Instagram</label>
-      <textarea id="campaignCaption" rows="7" maxlength="2200">📰 Ya está disponible la nueva edición de EVOFORD NEWS. Información, opinión y análisis para entender la actualidad.
-
-#EvofordNews #Actualidad #Noticias</textarea>
-      <div class="campaign-step campaign-step--second"><span>02</span><div><strong>Revisión y publicación</strong><small>Primero guarda el borrador. Publicar requiere aprobación expresa.</small></div></div>
-      <div class="campaign-studio__actions">
-        <button id="campaignSaveBtn" type="button">Preparar y guardar borrador</button>
-        <button id="campaignPublishBtn" type="button" disabled>Aprobar y publicar</button>
-      </div>
-      <p id="campaignStatus" class="campaign-status" role="status" aria-live="polite">Al abrir este panel podrás preparar la campaña.</p>
-    </div>
-    <aside class="campaign-studio__preview">
-      <div class="campaign-step"><span>03</span><div><strong>Vista previa de la edición</strong><small id="campaignPreviewTitle">Páginas que se enviarán</small></div></div>
-      <div id="campaignPreview" aria-label="Vista previa de todas las páginas"></div>
-      <p id="campaignPageCount" class="campaign-page-count">Aún no se han generado las páginas.</p>
-      <p id="campaignPreviewNote" class="campaign-preview-note">Se genera desde la edición maquetada actual. Instagram admite hasta 10 páginas por carrusel.</p>
-    </aside>
-  </div>
-</section></section>
+</div></div></section></section>
+<section id="coverPreviewPanel" hidden style="max-width:1180px;margin:18px auto;padding:18px;background:#eef1f4;border:1px solid #cbd5df;border-radius:12px;color:#17283c;box-sizing:border-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div><p style="margin:0;color:#9a4d3c;font-size:11px;font-weight:800;letter-spacing:.14em">CONTROL DE PORTADA · ANTES DE EXPORTAR</p><h2 style="margin:4px 0;font:700 22px Georgia,serif">Vista completa de la edición</h2><p style="margin:0;color:#5d6874;font-size:13px">Documento PDF completo generado por el mismo motor de exportación. Revisa todas las páginas antes de guardar o imprimir.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="refreshCoverPreviewBtn" type="button" class="secondary-tool">Actualizar vista previa</button><button id="closeCoverPreviewBtn" type="button" class="secondary-tool">Cerrar</button></div></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:18px;align-items:start">
+  <div style="background:#dce2e8;padding:12px;border-radius:8px;text-align:center"><p id="coverPreviewStatus" role="status" style="margin:0 0 10px;color:#536170;font-size:12px">Pulsa «Actualizar vista previa» para generar todas las páginas de la edición.</p><div id="coverPreviewPages" style="display:grid;gap:18px;justify-items:center;width:100%"></div></div>
+  <aside style="background:white;border:1px solid #d8dee5;border-radius:8px;padding:14px"><h3 style="margin:0 0 12px;font:700 16px Georgia,serif">Contenido de la edición</h3><ol style="margin:0;padding-left:20px;display:grid;gap:12px;font-size:13px;line-height:1.4">
+   <li><strong>Cabecera y fecha</strong><br><span style="color:#65717d">Fecha, nombre EVOFORD NEWS, lema y secciones.</span></li>
+   <li><strong>Franja publicitaria</strong><br><span style="color:#65717d">Anuncio seleccionado o espacio reservado.</span></li>
+   <li><strong>Noticia principal</strong><br><span style="color:#65717d">Categoría, titular, resumen y fotografía en dos columnas.</span></li>
+   <li><strong>Noticias secundarias</strong><br><span style="color:#65717d">Tres tarjetas con imagen, categoría, titular y resumen.</span></li>
+   <li><strong>Pie y folio</strong><br><span style="color:#65717d">Identificación de la revista y número de página.</span></li>
+  </ol><p style="margin:14px 0 0;padding-top:12px;border-top:1px solid #e2e6ea;color:#65717d;font-size:12px">Se muestran todas las páginas del PDF, no una maqueta web. Si cambias noticias, anuncios, idioma o formato, actualiza la vista antes de exportar.</p></aside>
+ </div>
+</section>
 <main class="newspaper" id="newspaper">
  <div class="paper-topline"><span id="editionDate">EDICIÓN DIGITAL</span><span>INFORMACIÓN · OPINIÓN · ANÁLISIS</span><span id="editionNumber">EVOFORD NEWS</span></div>
  <header class="paper-masthead"><div class="paper-kicker">EL PERIÓDICO GLOBAL · INFORMACIÓN CON CONTEXTO</div><div class="paper-brand">EVOFORD <span>NEWS</span></div><div class="paper-motto">Noticias para entender el mundo</div></header>
@@ -104,10 +133,85 @@ window.addEventListener("unhandledrejection",function(event){
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'"></script>
-<script src="/news/assets/edition-print-v13.js?v=14"></script>
-<script src="/news/assets/edition-png.js?v=5"></script>
-<script src="/news/assets/edition.js?v=32"></script>
-<script src="/news/assets/edition-campaign.js?v=13"></script>
-<script src="/news/assets/social-graphic.js?v=14"></script>
-<script src="/news/assets/social-hub.js?v=2"></script>
+<script src="/news/assets/edition-print-v14.js?v=20261220-true-justification-v7"></script>
+<script src="/news/assets/edition-png.js?v=7"></script>
+<script src="/news/assets/news-core.js?v=20261211-langbridge2"></script>
+<script src="/news/assets/edition.js?v=20261226-delete-review-capture1"></script>
+<script src="/news/assets/edition-advertisers.js?v=25-syntax-fix"></script>
+<script src="/news/assets/social-graphic.js?v=23"></script>
+<script src="/news/assets/social-hub.js?v=3"></script>
+<script src="/news/assets/edition-dossier.js?v=20261226-premium-bilingual2"></script>
+<script src="/news/assets/edition-letter.js?v=14"></script>
+<script src="/news/assets/edition-workspace-navigation.js?v=20261215-staged2"></script>
+<script>
+/* Limpia el texto residual literal \n que algunos navegadores muestran antes del contenido. */
+(function(){
+ function removeStray(){
+  var nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,drop=[];
+  while((n=nodes.nextNode())){if(n.nodeValue && n.nodeValue.trim()==="\\n")drop.push(n);}
+  drop.forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",removeStray);else removeStray();
+})();
+</script>
+<script>
+(function(){
+ var workspace=new URLSearchParams(location.search).get("workspace");
+ if(!workspace)return;
+ document.body.setAttribute("data-admin-workspace",workspace);
+ var style=document.createElement("style");
+ style.textContent=workspace==="publish"
+ ? "#socialHub,#editionCampaignPanel,#campaignBtn,#letterStudio{display:none!important}"
+ : workspace==="print"
+ ? "#printAdvertiserManager,#socialHub,#editionCampaignPanel,#campaignBtn,#printAdvertiserToggle,#refreshBtn,#printBtn,#pngBtn,#dossierRoot,#letterStudio{display:none!important}"
+ : "#printAdvertiserManager,#newspaper,#paperSize,#languageToggle,#printAdvertiserToggle,#refreshBtn,#printBtn,#pngBtn{display:none!important}";
+ document.head.appendChild(style);
+})();
+</script>
+
+<script>
+(function(){
+ function initEditorialSections(){
+  var nav=document.getElementById("editorialSectionNav");if(!nav||nav.dataset.ready)return;nav.dataset.ready="1";
+  var ids={prepare:["printAdvertiserManager"],review:["editionReviewPanel"],layout:["coverPreviewPanel","newspaper"],social:["socialHub","editionCampaignPanel"]};
+  var bars=document.getElementById("editorialActionBars");
+  var groups={prepare:["refreshBtn","printAdvertiserToggle","publishEditionBtn"],review:["reloadEditionReviews"],layout:["previewCoverBtn","printBtn","pngBtn"],social:["campaignBtn"]};
+  var oldReviewButton=document.getElementById("submitEditionReviewBtn");if(oldReviewButton)oldReviewButton.remove();
+  var buttons={};
+  Object.keys(groups).forEach(function(key){
+   var bar=document.createElement("div");bar.dataset.actionBar=key;bar.style.cssText="display:none;gap:8px;flex-wrap:wrap;max-width:1180px;margin:0 auto 14px;padding:12px;background:#fff;border:1px solid #dce3ea;border-radius:10px";
+   groups[key].forEach(function(id){var el=document.getElementById(id);if(el){buttons[id]=el;bar.appendChild(el);}});
+   bars.appendChild(bar);
+  });
+  var panels={};
+  Object.keys(ids).forEach(function(key){ids[key].forEach(function(id){var el=document.getElementById(id);if(el){panels[id]=el;el.dataset.editorialSection=key;}});});
+  function show(key){
+   Object.keys(panels).forEach(function(id){var el=panels[id];el.hidden=el.dataset.editorialSection!==key;if(id==="socialHub")el.style.display=key==="social"?"":"none";});
+   Array.from(bars.children).forEach(function(bar){bar.style.display=bar.dataset.actionBar===key?"flex":"none";});
+   nav.querySelectorAll("[data-editorial-tab]").forEach(function(btn){var active=btn.dataset.editorialTab===key;btn.setAttribute("aria-current",active?"page":"false");btn.style.cssText="padding:11px 15px;border:1px solid "+(active?"#102b4e":"#d7e0e8")+";border-radius:8px;background:"+(active?"#102b4e":"#f7f9fb")+";color:"+(active?"#fff":"#243b53")+";font-weight:700;cursor:pointer";});
+   try{sessionStorage.setItem("evoford-editorial-section",key);}catch(e){}
+  }
+  nav.addEventListener("click",function(e){var b=e.target.closest("[data-editorial-tab]");if(b)show(b.dataset.editorialTab);});
+  var initial="prepare";try{var saved=sessionStorage.getItem("evoford-editorial-section");if(ids[saved])initial=saved;}catch(e){}
+  show(initial);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initEditorialSections);else initEditorialSections();
+})();
+</script>
+<style>
+/* En el gestor incrustado se muestran solo las acciones de la etapa activa.
+   El selector de papel permanece disponible; los controles repetidos del toolbar superior se ocultan. */
+body[data-admin-workspace] .toolbar .back,
+body[data-admin-workspace] .toolbar .tools > button,
+body[data-admin-workspace] .toolbar .tools > a{display:none!important}
+body[data-admin-workspace] .toolbar{display:flex;justify-content:flex-end;max-width:1180px;margin:12px auto 0;padding:8px 12px;background:#fff;border:1px solid #dce3ea;border-radius:10px}
+body[data-admin-workspace] .toolbar .tools{display:flex;gap:8px;align-items:center}
+body[data-admin-workspace] #editorialActionBars button{min-height:40px;padding:10px 14px;border-radius:8px;font-weight:700}
+body[data-admin-workspace] #editorialSectionNav button{min-height:40px}
+#editorialSectionNav button{font:600 13px Arial,sans-serif}
+#editorialActionBars button{margin:0!important}
+body.print-edition #editorialActionBars .tools{display:flex}
+@media(max-width:650px){#editorialSectionNav{margin:10px!important;padding:9px!important}#editorialSectionNav button{flex:1 1 45%;font-size:12px}#editorialActionBars{padding:9px!important}}
+</style>
+
 </body></html>

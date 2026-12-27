@@ -187,3 +187,88 @@ body.print-edition{background:#e7e9ec;color:var(--ei-ink)}
 .social-hub #socialGraphicPanel{padding:20px!important}
 .social-hub #editionCampaignPanel{padding:20px!important}
 @media(max-width:650px){.social-hub{margin:12px 8px;padding:14px}.social-hub__tabs{display:grid;grid-template-columns:1fr 1fr}.social-hub__tabs button{padding:10px 8px}.social-hub #socialGraphicPanel,.social-hub #editionCampaignPanel{padding:14px!important}}
+
+
+/* Social cover studio: isolate the editor and preview in bounded grid tracks */
+.social-hub #socialGraphicPanel,
+.social-hub #socialGraphicPanel *{box-sizing:border-box}
+.social-hub #socialGraphicPanel>div{width:100%;max-width:850px;min-width:0;margin-inline:auto}
+.social-hub #socialGraphicPanel>div>div{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(250px,300px)!important;
+  align-items:start!important;
+  gap:24px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.social-hub #socialGraphicPanel>div>div>div{min-width:0!important;width:100%;max-width:100%}
+.social-hub #socialGraphicPanel label{min-width:0}
+.social-hub #socialGraphicPanel input,
+.social-hub #socialGraphicPanel select,
+.social-hub #socialGraphicPanel textarea{display:block;width:100%;max-width:100%;min-width:0}
+.social-hub #socialGraphicPanel #sgCreate{display:block;width:100%;max-width:100%;min-width:0}
+.social-hub #socialGraphicPanel>div>div>div:last-child{width:100%;max-width:300px;justify-self:end}
+.social-hub #socialGraphicPanel #sgCanvas{width:100%;max-width:100%;height:auto}
+.social-hub #socialGraphicPanel #sgDownload,
+.social-hub #socialGraphicPanel #sgPublish{width:100%;max-width:300px}
+@media(max-width:760px){
+  .social-hub #socialGraphicPanel>div>div{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+  .social-hub #socialGraphicPanel>div>div>div:last-child{max-width:320px;justify-self:center}
+}
+
+
+/* Selección visual de páginas para la promoción de la edición */
+.campaign-studio__selection-actions{margin:0 0 8px}
+.campaign-studio__selection-actions button{min-height:36px;padding:8px 12px;border:1px solid #cbd5df;border-radius:7px;background:#fff;color:#183653;font:700 12px Arial,sans-serif;cursor:pointer}
+.campaign-studio__selection-actions button:disabled{opacity:.45;cursor:not-allowed}
+.campaign-studio__preview #campaignPreview{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.campaign-page-choice{position:relative;margin:0;min-width:0;padding:7px;border:2px solid #cbd5df;border-radius:9px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s,opacity .15s}
+.campaign-page-choice img{display:block;width:100%;height:auto;border:1px solid #e1e6eb;background:#fff;box-shadow:0 1px 3px #0001}
+.campaign-page-choice figcaption{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 2px 2px;color:#536477;font:700 11px Arial,sans-serif}
+.campaign-page-check{display:grid;place-items:center;width:18px;height:18px;border:1px solid #9aa9b8;border-radius:50%;color:transparent;background:#fff;font-size:11px}
+.campaign-page-choice.is-selected{border-color:#12365a;box-shadow:0 0 0 2px #12365a18}
+.campaign-page-choice.is-selected .campaign-page-check{border-color:#12365a;background:#12365a;color:#fff}
+.campaign-page-choice:not(.is-selected){opacity:.62}
+.campaign-page-choice:focus-visible{outline:3px solid #d7a928;outline-offset:2px}
+
+
+/* Promotion carousel: choose the editorial feature as page two. */
+.campaign-studio__editor .campaign-feature-label{
+  display:grid;
+  gap:7px;
+  margin:0 0 10px;
+  color:#24384d;
+  font:700 13px/1.4 Arial,sans-serif;
+}
+.campaign-studio__editor .campaign-feature-label select{
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:11px 12px;
+  border:1px solid #cbd5df;
+  border-radius:8px;
+  background:#fff;
+  color:#17212b;
+  font:14px/1.4 Arial,sans-serif;
+}
+.campaign-studio__editor .campaign-feature-label small{
+  color:#718092;
+  font:12px/1.5 Arial,sans-serif;
+}
+/* Keep the preview-generation action visible; hide only the redundant
+   select-all/clear controls because this campaign always contains two pages. */
+.campaign-studio__selection-actions{display:flex!important}
+.campaign-studio__selection-actions #campaignSelectAllBtn,
+.campaign-studio__selection-actions #campaignSelectNoneBtn{display:none!important}
+.campaign-studio__preview #campaignPreview{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.campaign-page-choice{cursor:default;opacity:1}
+.campaign-page-choice.is-selected{border-color:#12365a}
+
+body.print-edition .campaign-feature-label #featureArticleSelect{
+  width:100%;
+  max-width:none;
+  min-width:0;
+  box-sizing:border-box;
+}

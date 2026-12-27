@@ -8,10 +8,11 @@ const corsHeaders = {
   "Content-Type": "application/json; charset=utf-8",
 };
 
-const ADMIN_EMAIL = "eepinedacarrasco@gmail.com";
+const ADMIN_EMAILS = new Set(["eepinedacarrasco@gmail.com", "speepineda@gmail.com"]);
 const MAX_SOURCES = 50;
 const UPSERT_BATCH_SIZE = 100;
 const MAX_FEED_BYTES = 2_000_000;
+const MAX_ARTICLE_AGE_MS = 5 * 24 * 60 * 60 * 1000;
 
 function response(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: corsHeaders });
@@ -42,6 +43,22 @@ function cleanHtml(value: string): string {
     .slice(0, 4000);
 }
 
+
+function detectRssLanguage(title: string, summary: string, declared = "") {
+  const tag = String(declared || "").trim().toLowerCase().replace("_", "-");
+  if (/^es(?:-|$)/.test(tag)) return { language: "es", confidence: 0.99 };
+  if (/^en(?:-|$)/.test(tag)) return { language: "en", confidence: 0.99 };
+  const words = (title + " " + summary).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").match(/[a-z]+/g) || [];
+  const es = new Set(["el","la","los","las","de","del","en","por","para","con","que","una","un","sobre","segun","desde","entre","tambien","pero","como","este","esta","fue","son","han","sus","mas","al"]);
+  const en = new Set(["the","of","to","in","for","with","on","by","from","that","this","these","a","an","and","or","is","are","was","were","has","have","their","after","before","about","also","but","as","at"]);
+  let esScore = 0, enScore = 0;
+  for (const word of words) { if (es.has(word)) esScore++; if (en.has(word)) enScore++; }
+  const total = esScore + enScore, difference = Math.abs(esScore - enScore);
+  if (total < 3 || difference < 2) return { language: null, confidence: 0 };
+  const confidence = Math.min(0.94, 0.55 + difference / (total + 2) * 0.4);
+  return confidence >= 0.68 ? { language: esScore > enScore ? "es" : "en", confidence } : { language: null, confidence };
+}
+
 function normalizeDate(value: unknown): string | null {
   const raw = text(value);
   if (!raw) return null;
@@ -49,7 +66,7 @@ function normalizeDate(value: unknown): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
-function normalizeItem(item: Record<string, unknown>) {
+function normalizeItem(item: Record<string, unknown>, feedLanguage = "") {
   const linkValue = item.link;
   let link = "";
   if (typeof linkValue === "string") link = linkValue;
@@ -65,11 +82,15 @@ function normalizeItem(item: Record<string, unknown>) {
   const guid = text(item.guid ?? item.id) || link || title;
   const description = text(item["content:encoded"] ?? item.content ?? item.description ?? item.summary);
   const date = normalizeDate(item.pubDate ?? item.published ?? item.updated ?? item["dc:date"]);
+  const declaredLanguage = text(item.language ?? item.lang ?? item["@_xml:lang"] ?? item["@_lang"] ?? feedLanguage);
+  const languageResult = detectRssLanguage(title, cleanHtml(description), declaredLanguage);
   return {
     title: title.slice(0, 500),
     article_url: link.slice(0, 2000),
     feed_guid: guid.slice(0, 2000),
     summary: cleanHtml(description),
+    source_language: languageResult.language,
+    classification_confidence: languageResult.confidence,
     published_at: date,
     raw_payload: item,
   };
@@ -107,7 +128,7 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: userData, error: userError } = await authClient.auth.getUser();
-    if (userError || userData.user?.email?.toLowerCase() !== ADMIN_EMAIL) {
+    if (userError || !ADMIN_EMAILS.has((userData.user?.email || "").trim().toLowerCase())) {
       return response({ error: "Not authorized." }, 403);
     }
   }
@@ -162,11 +183,26 @@ Deno.serve(async (req) => {
         throw new Error("Feed exceeds the 2 MB safety limit.");
       }
       const parsed = parser.parse(xml) as Record<string, unknown>;
+      const feedRoot = (parsed.rss as Record<string, unknown> | undefined)?.channel ?? parsed.feed as Record<string, unknown> | undefined;
+      const feedLanguage = feedRoot && typeof feedRoot === "object" ? text((feedRoot as Record<string, unknown>).language ?? (feedRoot as Record<string, unknown>)["@_xml:lang"] ?? (feedRoot as Record<string, unknown>)["@_lang"]) : "";
       const items = extractItems(parsed);
 
+      // Keep at most five pending items per source in the editorial queue.
+      const cutoffIso = new Date(Date.now() - MAX_ARTICLE_AGE_MS).toISOString();
+      const { count: pendingCount, error: pendingCountError } = await admin
+        .from("imported_items")
+        .select("id", { count: "exact", head: true })
+        .eq("source_id", String(source.id))
+        .eq("status", "pending")
+        .gte("published_at", cutoffIso);
+      if (pendingCountError) throw pendingCountError;
+
+      const availableSlots = Math.max(0, 5 - (pendingCount || 0));
       const rows: Array<Record<string, unknown>> = [];
-      for (const rawItem of items) {
-        const item = normalizeItem(rawItem);
+      const candidates: Array<{ item: ReturnType<typeof normalizeItem>; index: number }> = [];
+
+      for (let index = 0; index < items.length; index++) {
+        const item = normalizeItem(items[index], feedLanguage);
         if (!item.title || !item.article_url || !item.feed_guid) {
           result.skipped++;
           continue;
@@ -184,12 +220,35 @@ Deno.serve(async (req) => {
           continue;
         }
 
+        const publishedTime = item.published_at ? Date.parse(item.published_at) : NaN;
+        const ageMs = Date.now() - publishedTime;
+        if (!Number.isFinite(publishedTime) || ageMs > MAX_ARTICLE_AGE_MS || ageMs < -24 * 60 * 60 * 1000) {
+          result.skipped++;
+          continue;
+        }
+
+        candidates.push({ item, index });
+      }
+
+      // Only dated entries from the last five days are eligible; newest first.
+      candidates.sort((a, b) => {
+        const aDate = a.item.published_at ? Date.parse(a.item.published_at) : -Infinity;
+        const bDate = b.item.published_at ? Date.parse(b.item.published_at) : -Infinity;
+        return bDate - aDate || a.index - b.index;
+      });
+
+      const selected = candidates.slice(0, availableSlots);
+      result.skipped += candidates.length - selected.length;
+
+      for (const { item } of selected) {
         rows.push({
           source_id: String(source.id),
           feed_guid: item.feed_guid,
           title: item.title,
           article_url: item.article_url,
           summary: item.summary,
+          source_language: item.source_language,
+          classification_confidence: item.classification_confidence,
           published_at: item.published_at,
           raw_payload: item.raw_payload,
           status: "pending",
@@ -198,8 +257,7 @@ Deno.serve(async (req) => {
       }
 
       if (rows.length) {
-        // article_url has a UNIQUE constraint in the live database.
-        // Chunk requests to keep payloads bounded without dropping older feed entries.
+        // article_url is unique; the per-source pending cap prevents queue growth.
         for (let offset = 0; offset < rows.length; offset += UPSERT_BATCH_SIZE) {
           const batch = rows.slice(offset, offset + UPSERT_BATCH_SIZE);
           const { data: inserted, error: insertError } = await admin

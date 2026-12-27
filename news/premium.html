@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="EVOFORD NEWS: noticias abiertas para la comunidad dominicana en Reino Unido, España, Europa y República Dominicana. Descubre La Edición Semanal.">
+<title>EVOFORD NEWS | La Edición Semanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=074a00a">
+<link rel="stylesheet" href="assets/editorial-subscription-redesign.css?v=20261217-4">
+<script>
+/* Respect the reader's saved language; otherwise follow the browser language. */
+(function(){
+ try{
+  const saved=localStorage.getItem("evoford-news-language");
+  if(saved==="es"||saved==="en"){document.documentElement.lang=saved;return;}
+ }catch(_){}
+ const preferences=Array.isArray(navigator.languages)&&navigator.languages.length
+  ?navigator.languages:[navigator.language||"es"];
+ const preferred=preferences.map(value=>String(value||"").toLowerCase().split("-")[0]);
+ document.documentElement.lang=preferred.includes("en")?"en":"es";
+})();
+</script>
+<script src="assets/news-core.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--p-navy:#102b4e;--p-ink:#17212b;--p-red:#a9232d;--p-muted:#66717d;--p-line:#dce1e6;--p-paper:#fbfaf7;--p-gold:#b58b52}
+*{box-sizing:border-box}body{margin:0;background:var(--p-paper);color:var(--p-ink);font-family:"DM Sans",Arial,sans-serif}.premium-top{background:#102b4e;color:#fff}.premium-top-inner{max-width:1240px;margin:auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.premium-top a{color:#fff;text-decoration:none}.premium-language{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid #d5dce4;border-radius:999px;background:#fff}.premium-language button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:30px;border:1px solid transparent;background:transparent;color:var(--p-navy);border-radius:999px;padding:5px 8px;font-weight:700;line-height:1;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}.premium-language button[aria-pressed="true"],.premium-language button.is-active{background:var(--p-navy);border-color:var(--p-navy);color:#fff;box-shadow:0 1px 3px rgba(16,43,78,.2)}.premium-language button:focus-visible{outline:2px solid var(--p-red);outline-offset:2px}.premium-language button .premium-flag{display:block;font-size:15px;line-height:1}.premium-masthead{max-width:1240px;margin:auto;padding:22px 28px 0}.premium-brand{display:block;text-align:center;text-decoration:none;color:var(--p-navy);font:700 clamp(34px,5vw,58px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.045em}.premium-brand span{color:var(--p-red);font-style:italic}.premium-nav{display:flex;justify-content:center;gap:24px;padding:15px 0;border-top:1px solid var(--p-line);border-bottom:3px solid var(--p-navy);margin-top:18px;flex-wrap:wrap}.premium-nav a{color:#263748;text-decoration:none;font-size:12px;font-weight:700}.premium-wrap{max-width:1160px;margin:auto;padding:0 28px}.premium-hero{padding:64px 0 48px;text-align:center;border-bottom:1px solid var(--p-line)}.premium-eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:var(--p-red)}.premium-hero h1{max-width:900px;margin:17px auto 16px;font:600 clamp(40px,6vw,70px)/1.04 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:var(--p-navy)}.premium-hero p{max-width:760px;margin:0 auto;color:#596674;font-size:17px;line-height:1.7}.premium-hero-note{margin-top:24px;font-size:11px;letter-spacing:.12em;color:#687482;text-transform:uppercase}.premium-section{padding:48px 0}.premium-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--p-line);padding-bottom:15px;margin-bottom:24px}.premium-section-head h2{font:600 31px "Playfair Display",Georgia,serif;color:var(--p-navy);margin:0}.premium-section-head p{max-width:520px;margin:0;color:var(--p-muted);font-size:13px;line-height:1.6}.premium-model{display:grid;grid-template-columns:1fr 1fr;gap:18px}.premium-card{background:#fff;border:1px solid #d8dee4;padding:28px;box-shadow:0 8px 25px rgba(16,43,78,.035)}.premium-card.featured{border:2px solid var(--p-navy);box-shadow:0 16px 38px rgba(16,43,78,.09)}.premium-card-label{font-size:10px;letter-spacing:.16em;color:var(--p-red);font-weight:700;text-transform:uppercase}.premium-card h3{font:600 29px "Playfair Display",Georgia,serif;color:var(--p-navy);margin:10px 0}.premium-card p{font-size:13px;line-height:1.7;color:var(--p-muted)}.premium-card ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}.premium-card li{font-size:13px;line-height:1.55;color:#455361;padding-left:22px;position:relative}.premium-card li:before{content:"✓";position:absolute;left:0;color:#42765e;font-weight:700}.premium-price{margin:20px 0 5px;font:600 27px "Playfair Display",Georgia,serif;color:var(--p-navy)}.premium-price-note{font-size:11px;color:var(--p-muted)}.premium-issue{display:grid;grid-template-columns:.92fr 1.08fr;background:#102b4e;color:#fff;overflow:hidden}.premium-issue-art{min-height:350px;background:linear-gradient(145deg,rgba(16,43,78,.08),rgba(16,43,78,.65)),url("https://images.unsplash.com/photo-1504716670758-3b2e7c5e5c6b?auto=format&fit=crop&w=1200&q=85") center/cover}.premium-issue-copy{padding:38px}.premium-issue-copy .premium-eyebrow{color:#e3bd8b}.premium-issue h2{font:600 clamp(29px,4vw,42px)/1.1 "Playfair Display",Georgia,serif;margin:13px 0}.premium-issue p{font-size:14px;line-height:1.75;color:#d7e0e9}.premium-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.premium-list article{padding:20px;background:#fff;border:1px solid var(--p-line)}.premium-list h3{font:600 20px "Playfair Display",Georgia,serif;color:var(--p-navy);margin:0 0 7px}.premium-list p{font-size:12px;line-height:1.6;color:var(--p-muted);margin:0}
+#readerEditions{display:grid;gap:12px}
+.reader-edition-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px;background:#fffdf9;border:1px solid var(--p-line);border-left:3px solid var(--p-navy)}
+.reader-edition-meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:7px;color:var(--p-muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.reader-edition-item h3{margin:0 0 6px;color:var(--p-navy);font:600 21px "Playfair Display",Georgia,serif}
+.reader-edition-item p{margin:0;color:var(--p-muted);font-size:12px;line-height:1.6}
+.reader-edition-open{display:inline-block;padding:11px 15px;background:var(--p-navy);color:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}
+.reader-edition-open:hover{background:#1b416c}
+.reader-edition-item .reader-edition-open{justify-self:end}.reader-edition-item .reader-edition-open:first-of-type{background:#fff;color:var(--p-navy);border:1px solid var(--p-navy)}.reader-edition-item .reader-edition-open:first-of-type:hover{background:#f0f3f6}
+@media(max-width:560px){.reader-edition-item{grid-template-columns:1fr;gap:12px}.reader-edition-open{text-align:center;width:100%}}
+.premium-faq{max-width:850px;margin:auto}.premium-faq details{border-bottom:1px solid var(--p-line);padding:17px 0}.premium-faq summary{cursor:pointer;font:600 18px "Playfair Display",Georgia,serif;color:var(--p-navy)}.premium-faq details p{font-size:13px;line-height:1.7;color:var(--p-muted);max-width:740px}.premium-bottom-cta{margin:20px 0 55px;padding:32px;background:#f0eee8;text-align:center;border-top:3px solid var(--p-red)}.premium-bottom-cta h2{font:600 30px "Playfair Display",Georgia,serif;color:var(--p-navy);margin:0 0 9px}.premium-bottom-cta p{font-size:13px;color:var(--p-muted);margin:0}.premium-footer{background:#091f39;color:#dce4ec;padding:28px max(28px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px}.premium-footer a{color:#fff;text-decoration:none}.premium-footer-brand{font:600 19px "Playfair Display",Georgia,serif}.premium-cta{display:inline-block;margin-top:22px;padding:13px 20px;background:#fff;color:var(--p-navy);border:1px solid #fff;text-decoration:none;font-size:12px;font-weight:700}.premium-plan-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.premium-plan-option{padding:17px;background:#f7f8fa;border:1px solid var(--p-line)}.premium-plan-option .premium-price{margin:0 0 4px}.premium-plan-option .premium-price small{font:500 13px "DM Sans",Arial,sans-serif}.premium-checkout{cursor:pointer}.premium-note{margin:18px auto 0;max-width:850px;text-align:center;color:#697581;font-size:11px;line-height:1.65}
+@media(max-width:760px){.premium-model,.premium-issue,.premium-plan-options{grid-template-columns:1fr}.premium-issue-art{min-height:230px}.premium-section-head{display:block}.premium-section-head p{margin-top:10px}.premium-list{grid-template-columns:1fr}}
+@media(max-width:580px){.premium-top-inner{padding:10px 16px}.premium-masthead{padding:18px 16px 0}.premium-nav{gap:13px}.premium-nav a{font-size:11px}.premium-wrap{padding:0 17px}.premium-hero{padding:45px 0 35px}.premium-hero p{font-size:15px}.premium-section{padding:35px 0}.premium-card{padding:23px 20px}.premium-issue-copy{padding:27px 22px}.premium-section-head h2{font-size:27px}.premium-bottom-cta{padding:25px 18px}.premium-footer{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Simple bilingual subscription checkout */
+.premium-checkout-flow{margin:26px 0 10px;padding:30px;background:#f1ecdf;border:1px solid #d8d0c2;border-top:4px solid var(--p-navy)}
+.premium-checkout-flow[hidden]{display:none}
+.premium-flow-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.premium-flow-step{font-size:11px;font-weight:700;letter-spacing:.04em;color:#66717d;padding:8px 12px;border:1px solid #d3cbbb;background:#fffdf8}
+.premium-flow-step.active{background:var(--p-navy);color:#fff;border-color:var(--p-navy)}
+.premium-order{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:#fffdf8;border:1px solid #d8d0c2;padding:22px}
+.premium-order h3{font:600 24px "Playfair Display",Georgia,serif;color:var(--p-navy);margin:0 0 6px}
+.premium-order p{font-size:13px;line-height:1.6;color:var(--p-muted);margin:0}
+.premium-order-price{font:600 27px "Playfair Display",Georgia,serif;color:var(--p-navy);white-space:nowrap}
+.premium-flow-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.premium-flow-actions button{cursor:pointer;font:700 12px "DM Sans",Arial,sans-serif;padding:13px 20px;border:1px solid var(--p-navy);background:var(--p-navy);color:white}
+.premium-flow-actions button.secondary{background:transparent;color:var(--p-navy)}
+.premium-flow-hint{font-size:12px;color:var(--p-muted);line-height:1.6;margin:14px 0 0}
+.premium-cta:disabled,.premium-flow-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){.premium-checkout-flow{padding:20px 15px}.premium-order{grid-template-columns:1fr}.premium-order-price{font-size:24px}}
+
+
+.monthly-launch-offer{position:relative;background:#f8f1e5;border:1px solid #d7c9b4;padding:16px}
+.launch-ribbon{display:inline-block;background:#a52d3a;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;padding:6px 9px;margin:0 0 12px}
+.launch-old-price{font-size:.68em;color:#7c8188;text-decoration:line-through;font-weight:500;margin-right:5px}
+.monthly-launch-offer .premium-price strong{color:#a52d3a;font-weight:800}
+
+
+/* Progressive subscription journey: one focused step at a time */
+[hidden]{display:none!important}
+.premium-entry-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:30px auto 0}
+.premium-entry-actions button{min-height:48px;padding:14px 22px;font:700 12px "DM Sans",Arial,sans-serif;letter-spacing:.035em;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.premium-entry-primary{background:var(--p-navy);border:1px solid var(--p-navy);color:#fff}
+.premium-entry-primary:hover{background:#1b416c}
+.premium-entry-secondary{background:#fffdf8;border:1px solid #c9c2b6;color:var(--p-navy)}
+.premium-entry-link{border:0;background:transparent;color:var(--p-navy);text-decoration:underline;text-underline-offset:4px}
+#plans,#reader-account,#subscription-review,#weekly-edition,#edition-details,#premium-faq-section{scroll-margin-top:24px}
+#reader-account .premium-card{box-shadow:0 18px 50px rgba(16,43,78,.08)}
+#plans .premium-model{grid-template-columns:1fr;max-width:760px;margin:auto}
+#plans .premium-model>.premium-card:first-child{display:none}
+#plans .premium-card.featured{border:1px solid #d8dee4;border-top:4px solid var(--p-navy)}
+#plans .premium-plan-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+#plans .premium-note{max-width:700px}
+.premium-checkout-flow{max-width:760px;margin:0 auto;background:#f5f1e7;border:1px solid #ddd4c5;border-top:4px solid var(--p-navy);box-shadow:0 18px 48px rgba(16,43,78,.07)}
+.premium-flow-steps{justify-content:center}
+.premium-flow-step{border-radius:2px}
+.premium-order{border-color:#e3dccf}
+.premium-order-price{color:var(--p-red)}
+@media(max-width:600px){
+ .premium-entry-actions{display:grid;grid-template-columns:1fr;width:100%;max-width:390px}
+ .premium-entry-actions button{width:100%}
+ #plans .premium-plan-options{grid-template-columns:1fr}
+}
+
+
+.premium-nav a{padding:9px 13px;border:1px solid transparent}
+.premium-nav a:hover{border-color:#d9d2c6;background:#f7f2e8}
+.premium-nav a[href="#plans"]{color:#a52d3a;font-weight:800}
+
+/* Checkout summary: compact, aligned and readable on desktop and mobile */
+#subscription-review .premium-checkout-flow{max-width:760px;margin:0 auto;padding:clamp(18px,3vw,30px)}
+#subscription-review .premium-section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1fr);align-items:end;gap:18px}
+#subscription-review .premium-section-head h2{max-width:360px;line-height:1.12}
+#subscription-review .premium-order{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;padding:22px}
+#subscription-review .premium-order>div{min-width:0;width:100%}
+#subscription-review .premium-order h3{font-size:23px;line-height:1.25;overflow-wrap:anywhere}
+#subscription-review .premium-order p{max-width:560px}
+#subscription-review .premium-order-price{white-space:normal;font-size:clamp(21px,3vw,28px);line-height:1.25;overflow-wrap:anywhere}
+#subscription-review .premium-flow-actions{align-items:center}
+#subscription-review .premium-flow-actions button{min-height:46px}
+#subscription-review .premium-flow-hint{max-width:680px}
+@media(max-width:640px){
+ #subscription-review .premium-section-head{grid-template-columns:1fr;gap:9px}
+ #subscription-review .premium-section-head h2{max-width:none}
+ #subscription-review .premium-order{padding:18px}
+ #subscription-review .premium-order h3{font-size:21px}
+ #subscription-review .premium-flow-actions{display:grid;grid-template-columns:1fr}
+ #subscription-review .premium-flow-actions button{width:100%}
+}
+
+/* Minimal reader account */
+.reader-account-section{max-width:900px;margin:0 auto;padding-top:42px;padding-bottom:64px}
+.reader-account-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.reader-account-heading h2{font:600 clamp(30px,4vw,42px)/1.1 "Playfair Display",Georgia,serif;color:var(--p-navy);margin:7px 0 0}
+.reader-account-heading p{max-width:340px;margin:0;color:var(--p-muted);font-size:13px;line-height:1.6}
+.reader-eyebrow{display:block;color:#8a744f;font-size:9px;font-weight:800;letter-spacing:.14em}
+.reader-account-card{max-width:760px;margin:auto;background:#fff;border:1px solid var(--p-line);border-radius:14px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 36px rgba(16,43,78,.06)}
+.reader-signed-out{max-width:440px;margin:auto}.reader-signed-out label{display:block;font-size:12px;font-weight:700}.reader-signed-out input{width:100%;margin:9px 0 13px;padding:13px 14px;border:1px solid #cbd3dc;border-radius:8px;font:inherit}
+.reader-action{min-height:40px;padding:10px 16px;border-radius:999px;font:700 11px "DM Sans",Arial,sans-serif;cursor:pointer;border:1px solid var(--p-navy)}
+.reader-primary{background:var(--p-navy);color:#fff}.reader-secondary{background:#fff;color:var(--p-navy)}.reader-quiet{background:#fff;color:#66717d;border-color:#dce1e6}
+.reader-profile-top,.reader-settings-row,.reader-editions-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.reader-profile-top{padding-bottom:20px;border-bottom:1px solid #edf0f2}.reader-profile-top strong{display:block;margin-top:6px;font-size:15px;color:var(--p-navy)}
+.reader-settings-row{padding:19px 0;border-bottom:1px solid #edf0f2}.reader-settings-row strong,.reader-editions-heading strong{display:block;color:var(--p-navy);font-size:14px}.reader-settings-row small,.reader-editions-heading small{display:block;color:var(--p-muted);font-size:11px;line-height:1.5;margin-top:4px}
+#readerLanguage{min-width:130px;padding:10px 12px;border:1px solid #d6dce2;border-radius:8px;background:#fff;color:var(--p-navy);font:600 12px "DM Sans",Arial,sans-serif}
+.reader-editions-heading{padding:20px 0 14px}.reader-editions-list{display:grid;gap:10px}.reader-edition-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px;border:1px solid #e4e8ec;border-radius:10px;background:#fffdf9}.reader-edition-item h3{font-size:18px!important;margin:7px 0 4px!important}.reader-edition-open{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 15px;border-radius:999px;background:var(--p-navy);color:#fff;text-decoration:none;font-size:11px;font-weight:700}
+#readerMessage{min-height:18px;margin:16px 0 0;color:var(--p-muted);font-size:12px;line-height:1.5}
+@media(max-width:600px){.reader-account-heading{display:block}.reader-account-heading p{margin-top:10px}.reader-profile-top,.reader-settings-row,.reader-editions-heading{align-items:flex-start}.reader-settings-row{flex-wrap:wrap}.reader-edition-item{align-items:flex-start;flex-direction:column}.reader-edition-open{width:100%}}
+
+/* Final brand and flag alignment: mirror the EVOFORD NEWS homepage. */
+header.premium-masthead > a.premium-brand{
+  display:inline-flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:8px;
+  width:auto;
+  max-width:100%;
+  margin:14px auto 18px;
+  color:#102b4e !important;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:clamp(37px,5vw,54px);
+  font-weight:900;
+  letter-spacing:-.065em;
+  line-height:1;
+  text-transform:none;
+}
+header.premium-masthead > a.premium-brand > span.premium-brand-name{
+  color:#102b4e !important;
+  font-style:normal !important;
+}
+header.premium-masthead > a.premium-brand > span.premium-brand-news{
+  color:#a52d3a !important;
+  font-size:.72em;
+  font-style:normal !important;
+  letter-spacing:.025em;
+}
+.premium-top-inner .premium-language{align-self:center;justify-self:end;gap:8px}
+.premium-top-inner .premium-language button{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  min-width:38px;
+  padding:0;
+  border:1px solid #dce1e6;
+  border-radius:50%;
+  background:#fff;
+  color:#102b4e;
+  line-height:1;
+}
+.premium-top-inner .premium-language button[aria-pressed="true"]{
+  border-color:#102b4e;
+  background:#102b4e;
+  color:#fff;
+}
+.premium-top-inner .premium-flag{display:block;font-size:19px;line-height:1}
+@media(max-width:560px){
+  header.premium-masthead > a.premium-brand{font-size:39px}
+  .premium-top-inner .premium-language button{width:36px;height:36px;min-width:36px}
+}
+
+</style>
+<style id="simple-subscription-layout">
+/* Compact subscription landing inspired by straightforward magazine plan pages */
+body{background:#f8f6f3}
+.premium-masthead{padding-top:18px}
+.premium-nav{border-bottom:1px solid var(--p-line);margin-top:12px;padding:12px 0}
+.premium-wrap{max-width:1080px}
+.premium-hero[hidden]{display:none!important}
+#plans{display:block!important;max-width:1000px;margin:0 auto;padding:38px 0 48px}
+.simple-plans-intro{text-align:center;margin:0 auto 28px}
+.simple-plans-intro h1{margin:9px 0 8px;color:var(--p-navy);font:600 clamp(30px,4vw,42px)/1.1 "Playfair Display",Georgia,serif}
+.simple-plans-intro p{margin:0;color:#596674;font-size:14px}
+.simple-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:790px;margin:0 auto;align-items:stretch}
+.simple-plan-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #d9d5cf;padding:28px 30px 26px;min-height:420px}
+.simple-plan-card.recommended{border:1px solid var(--p-red);padding-top:39px}
+.simple-plan-ribbon{position:absolute;left:0;right:0;top:0;background:var(--p-red);color:#fff;text-align:center;padding:6px 8px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.simple-plan-name{text-align:center;color:#111;font:700 25px/1.15 "Playfair Display",Georgia,serif}
+.simple-plan-price{display:flex;align-items:baseline;justify-content:center;gap:5px;margin:12px 0 4px;color:var(--p-red)}
+.simple-plan-price strong{font:700 31px/1 "Playfair Display",Georgia,serif}
+.simple-plan-price span{font-size:13px;font-weight:600}
+.simple-plan-note{min-height:34px;text-align:center;color:#60666d;font-size:11px;line-height:1.5}
+.simple-plan-card ul{list-style:none;padding:0;margin:20px 0 25px;display:grid;gap:11px}
+.simple-plan-card li{position:relative;padding-left:19px;color:#313b45;font-size:12px;line-height:1.5}
+.simple-plan-card li:before{content:"✓";position:absolute;left:0;color:#42765e;font-weight:800}
+.simple-plan-card .premium-cta{display:block;width:100%;margin-top:auto;min-height:46px;background:#c90000;border:1px solid #c90000;color:#fff;font:800 12px "DM Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.simple-plan-card .premium-cta:hover{background:#a90000}
+.simple-plans-footnote{max-width:790px;margin:20px auto 0;text-align:center;color:#72777d;font-size:11px;line-height:1.6}
+#reader-account{max-width:790px;margin:0 auto}
+#subscription-review{max-width:790px;margin:0 auto}
+@media(max-width:650px){
+ .premium-masthead{padding-left:17px;padding-right:17px}
+ .premium-nav{gap:10px}
+ .premium-wrap{padding-left:16px;padding-right:16px}
+ #plans{padding-top:28px}
+ .simple-plan-grid{grid-template-columns:1fr;max-width:420px;gap:14px}
+ .simple-plan-card{min-height:0;padding:24px 22px}
+ .simple-plan-card.recommended{padding-top:39px}
+ .simple-plan-card ul{margin:17px 0 20px}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/news/favicon.svg?v=2">
+<link rel="shortcut icon" href="/news/favicon.svg?v=2">
+
+<style>
+/* EVOFORD PREMIUM — refreshed reader-first layout */
+:root{--p-navy:#102b4e;--p-ink:#182536;--p-red:#a52d3a;--p-muted:#627184;--p-line:#e1e7ee;--p-paper:#f5f7fa;--p-gold:#d5b47d}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--p-paper);color:var(--p-ink);font-family:"DM Sans",Arial,sans-serif}
+.premium-top{background:#0b2039}
+.premium-top-inner{max-width:1180px;padding:12px 24px;font-size:10px;letter-spacing:.12em}
+.premium-language button{border-radius:999px;padding:7px 11px}
+.premium-masthead{max-width:1180px;padding:26px 24px 0}
+.premium-brand{font-size:clamp(34px,5vw,52px);letter-spacing:-.055em}
+.premium-brand span{color:var(--p-red)}
+.premium-nav{margin-top:22px;padding:10px 0;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line);gap:8px}
+.premium-nav a{border-radius:999px;padding:10px 16px;font-size:12px}
+.premium-nav a:hover,.premium-nav a:focus-visible{background:#eaf0f6;border-color:#d7e0ea}
+.premium-nav a[href="#plans"]{background:#f8edf0;color:var(--p-red)}
+.premium-wrap{max-width:1120px;padding:0 24px}
+.premium-hero{position:relative;isolation:isolate;overflow:hidden;margin:28px 0 8px;padding:clamp(42px,7vw,82px) clamp(22px,6vw,72px);border:0;border-radius:22px;background:linear-gradient(120deg,#102b4e 0%,#173e68 68%,#245276 100%);text-align:left;box-shadow:0 20px 55px rgba(16,43,78,.14)}
+.premium-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-130px;top:-145px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.premium-hero .premium-eyebrow{color:#e7c58f;font-size:10px;letter-spacing:.18em}
+.premium-hero h1{max-width:760px;margin:18px 0;color:#fff;font-size:clamp(36px,5.4vw,62px);line-height:1.06;letter-spacing:-.04em}
+.premium-hero p{max-width:690px;margin:0;color:#e0e8f0;font-size:clamp(15px,1.6vw,17px);line-height:1.75}
+.premium-hero-note{margin-top:24px;color:#c8d6e4;font-size:10px;letter-spacing:.13em}
+.premium-entry-actions{justify-content:flex-start;margin:30px 0 0;gap:10px}
+.premium-entry-actions button{min-height:46px;border-radius:999px;padding:13px 19px;font-size:12px}
+.premium-entry-primary{background:#fff;border-color:#fff;color:var(--p-navy)}
+.premium-entry-primary:hover{background:#f1e8da;border-color:#f1e8da;transform:translateY(-1px)}
+.premium-entry-secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.48);color:#fff}
+.premium-entry-secondary:hover{background:rgba(255,255,255,.16)}
+.premium-entry-link{color:#fff;text-decoration-color:#b9c9d9}
+.premium-section{padding:44px 0}
+.premium-section-head{align-items:end;border:0;margin-bottom:22px;padding:0}
+.premium-section-head h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.025em}
+.premium-section-head p{font-size:13px;line-height:1.7}
+.premium-model{gap:18px;align-items:stretch}
+.premium-card{border:1px solid #e0e6ed;border-radius:18px;padding:clamp(22px,3vw,32px);box-shadow:0 8px 28px rgba(16,43,78,.045)}
+.premium-card.featured{border:1px solid #d6e0eb;border-top:4px solid var(--p-navy);box-shadow:0 14px 38px rgba(16,43,78,.09)}
+.premium-card-label{letter-spacing:.13em}
+.premium-card h3{font-size:clamp(24px,3vw,30px)}
+.premium-card p,.premium-card li{font-size:13px;line-height:1.7}
+.premium-card ul{gap:11px}
+.premium-price{font-size:30px;letter-spacing:-.03em}
+.premium-plan-options{gap:12px}
+.premium-plan-option{border-radius:13px;padding:19px;background:#f7f9fc;border-color:#e0e6ed}
+.monthly-launch-offer{background:#fff8ed;border-color:#ead9bd}
+.launch-ribbon{border-radius:999px;padding:7px 10px}
+.premium-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:15px;padding:12px 18px;border-radius:999px;background:var(--p-navy);border:1px solid var(--p-navy);color:#fff;font-size:12px}
+.premium-cta:hover{background:#1b416c;color:#fff}
+.premium-note{max-width:760px;font-size:11px;line-height:1.75}
+.premium-issue{grid-template-columns:.9fr 1.1fr;border-radius:20px;box-shadow:0 16px 40px rgba(16,43,78,.1)}
+.premium-issue-art{min-height:390px}
+.premium-issue-copy{padding:clamp(26px,4vw,44px)}
+.premium-issue-copy p{font-size:14px;line-height:1.8}
+.premium-list{gap:14px}
+.premium-list article{padding:23px;border:1px solid #e0e6ed;border-radius:15px;box-shadow:0 5px 20px rgba(16,43,78,.035)}
+.premium-list h3{font-size:21px}
+.premium-list p{font-size:13px;line-height:1.7}
+#reader-account .premium-card{border-radius:18px}
+#reader-account label{display:block;font-size:12px;font-weight:700;color:var(--p-navy)}
+#readerEmail{min-height:48px;border-radius:10px!important;background:#fff}
+#reader-account .premium-cta{margin:8px 8px 0 0}
+#readerEditions{margin-top:18px}
+.reader-edition-item{border-radius:12px;border-left-width:4px;padding:18px}
+.reader-edition-open{border-radius:999px;padding:12px 18px}
+.premium-checkout-flow{border-radius:18px;padding:clamp(20px,3vw,32px);background:#f4f7fb;border:1px solid #dfe7f0;border-top:4px solid var(--p-navy);box-shadow:0 12px 34px rgba(16,43,78,.07)}
+.premium-flow-step{border-radius:999px;padding:9px 13px}
+.premium-order{border-radius:14px;border-color:#e0e6ed;padding:22px}
+.premium-order-price{font-size:clamp(23px,3vw,30px)}
+.premium-flow-actions button{min-height:46px;border-radius:999px;padding:13px 20px}
+.premium-flow-actions button.secondary{background:#fff}
+.premium-faq{max-width:900px}
+.premium-faq details{padding:19px 20px;border:1px solid #e1e7ee;border-radius:12px;background:#fff;margin:0 0 10px}
+.premium-faq summary{font-family:"DM Sans",Arial,sans-serif;font-size:14px;font-weight:700;list-style-position:inside}
+.premium-faq details p{margin:12px 0 2px;font-size:13px;line-height:1.75}
+.premium-bottom-cta{border:0;border-radius:18px;background:#eaf0f6;padding:34px 22px}
+.premium-bottom-cta h2{font-size:clamp(24px,3vw,32px)}
+.premium-footer{padding:30px max(24px,calc((100% - 1080px)/2));align-items:center}
+button,a,input{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d5a65b;outline-offset:3px}
+@media(max-width:760px){
+ .premium-masthead{padding:20px 18px 0}
+ .premium-wrap{padding:0 17px}
+ .premium-hero{margin-top:18px;padding:40px 24px;border-radius:17px}
+ .premium-hero h1{font-size:clamp(34px,8vw,48px)}
+ .premium-hero p{font-size:15px}
+ .premium-entry-actions{display:grid;grid-template-columns:1fr;width:100%;max-width:420px}
+ .premium-entry-actions button{width:100%;min-height:48px}
+ .premium-section{padding:32px 0}
+ .premium-section-head{display:block}
+ .premium-section-head p{margin-top:9px}
+ .premium-model{grid-template-columns:1fr}
+ .premium-issue{grid-template-columns:1fr}
+ .premium-issue-art{min-height:230px}
+ .premium-issue-copy{padding:27px 23px}
+ .premium-list{grid-template-columns:1fr}
+ .premium-card{padding:23px 20px}
+ .premium-plan-options{grid-template-columns:1fr}
+ .premium-footer{padding:25px 18px}
+}
+@media(max-width:420px){
+ .premium-top-inner{padding:10px 14px}
+ .premium-nav{justify-content:flex-start;gap:4px}
+ .premium-nav a{padding:9px 11px;font-size:11px}
+ .premium-brand{font-size:35px}
+ .premium-hero{padding:34px 19px}
+ .premium-hero-note{font-size:9px;line-height:1.6}
+ .premium-section-head h2{font-size:27px}
+ .premium-faq details{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Match the homepage masthead and bilingual flag controls. */
+.premium-top{background:transparent;color:#687789}
+.premium-top-inner{position:relative;min-height:42px;padding:9px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-size:10px;letter-spacing:.14em}
+.premium-top a{color:#687789;text-decoration:none}
+.premium-top-description{text-align:center;color:#687789;font-size:9px;font-weight:700;letter-spacing:.14em}
+.premium-language{justify-self:end;display:flex;gap:5px}
+.premium-language button{display:inline-flex;align-items:center;gap:5px;min-width:40px;border:1px solid #dce1e6;background:transparent;color:#687789;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:800}
+.premium-language button[aria-pressed=true]{background:#102b4e;border-color:#102b4e;color:#fff}
+.premium-flag{font-size:14px;line-height:1}
+.premium-masthead{padding:22px 28px 0}
+.premium-brand{display:flex;width:max-content;max-width:100%;justify-content:center;align-items:baseline;gap:8px;margin:14px auto 18px;color:#102b4e;font-family:"DM Sans",Arial,sans-serif;font-size:clamp(37px,5vw,54px);font-weight:900;letter-spacing:-.065em;line-height:1;text-transform:uppercase}
+.premium-brand-name{color:#102b4e!important;font-style:normal!important}
+.premium-brand-news{color:#a52d3a!important;font-size:.72em;font-style:normal!important;letter-spacing:.025em}
+@media(max-width:560px){.premium-top-inner{grid-template-columns:1fr auto;padding:9px 16px;gap:8px}.premium-top-description{display:none}.premium-masthead{padding:18px 16px 0}.premium-brand{font-size:39px;margin:12px auto 15px}}
+
+
+/* Definitive masthead correction: same two-tone wordmark as the News homepage. */
+.premium-masthead{text-align:center!important}
+header.premium-masthead > a.premium-brand{
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:14px auto 18px!important;
+  padding:0!important;
+  align-items:baseline!important;
+  justify-content:center!important;
+  gap:8px!important;
+  color:#102b4e!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(37px,5vw,54px)!important;
+  font-weight:900!important;
+  letter-spacing:-.065em!important;
+  line-height:1!important;
+  text-transform:none!important;
+  text-decoration:none!important;
+}
+header.premium-masthead > a.premium-brand > span.premium-brand-name{
+  color:#102b4e!important;
+  font-style:normal!important;
+  font-size:1em!important;
+  font-weight:900!important;
+}
+header.premium-masthead > a.premium-brand > span.premium-brand-news{
+  color:#a52d3a!important;
+  font-style:normal!important;
+  font-size:.72em!important;
+  font-weight:900!important;
+  letter-spacing:.025em!important;
+}
+.premium-top-inner .premium-language button{
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  padding:0!important;
+  border:1px solid #dce1e6!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  line-height:1!important;
+}
+.premium-top-inner .premium-language button[aria-pressed="true"]{
+  background:#102b4e!important;
+  border-color:#102b4e!important;
+}
+.premium-top-inner .premium-flag{display:block!important;font-size:19px!important;line-height:1!important}
+@media(max-width:560px){
+ header.premium-masthead > a.premium-brand{font-size:39px!important}
+ .premium-top-inner .premium-language button{width:36px!important;height:36px!important;min-width:36px!important}
+}
+
+
+/* Language selector copied from the News homepage masthead: flat, no shadows. */
+.premium-top-inner .premium-language{
+  display:flex!important;
+  align-items:center!important;
+  justify-self:end!important;
+  gap:3px!important;
+  margin-left:8px!important;
+  padding:3px!important;
+  border:1px solid #e3e7eb!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.premium-top-inner .premium-language button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:45px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:6px 8px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#687789!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  cursor:pointer!important;
+}
+.premium-top-inner .premium-language button[aria-pressed="true"]{
+  border:0!important;
+  background:#102b4e!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.premium-top-inner .premium-language button .premium-flag{
+  display:inline-block!important;
+  font-size:15px!important;
+  line-height:1!important;
+  filter:none!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+ .premium-top-inner .premium-language button{min-width:42px!important;padding:6px 7px!important}
+ .premium-top-inner .premium-language button .premium-flag{font-size:14px!important}
+}
+
+</style>
+
+<meta name="subscription-offer-version" content="20261220-1gbp6m-299monthly-1999yearly"></head>
+<body>
+<div class="premium-top"><div class="premium-top-inner"><a href="index.html" data-es="LONDRES · REINO UNIDO" data-en="LONDON · UNITED KINGDOM">LONDRES · REINO UNIDO</a><span class="premium-top-description" data-es="INFORMACIÓN · OPINIÓN · ANÁLISIS" data-en="INFORMATION · OPINION · ANALYSIS">INFORMACIÓN · OPINIÓN · ANÁLISIS</span><div class="premium-language" aria-label="Idioma / Language"><button type="button" data-premium-lang="es" data-news-language="es" aria-label="Español" title="Español" aria-pressed="true"><span class="premium-flag" aria-hidden="true">🇪🇸</span></button><button type="button" data-premium-lang="en" data-news-language="en" aria-label="English" title="English" aria-pressed="false"><span class="premium-flag" aria-hidden="true">🇬🇧</span></button></div></div></div>
+<header class="premium-masthead" style="text-align:center"><a class="premium-brand" href="index.html" style="display:flex!important;width:max-content!important;max-width:100%;margin:14px auto 18px!important;align-items:baseline;justify-content:center;gap:8px;color:#102b4e;font-family:Georgia,\u0022Times New Roman\u0022,serif;font-size:clamp(37px,5vw,54px);font-weight:900;letter-spacing:-.065em;line-height:1;text-decoration:none"><span class="premium-brand-name" style="color:#102b4e!important;font-style:normal!important;font-size:1em!important;font-weight:900">EVOFORD</span> <span class="premium-brand-news" style="color:#a52d3a!important;font-style:normal!important;font-size:.72em!important;font-weight:900;letter-spacing:.025em">NEWS</span></a><nav class="premium-nav" aria-label="Navegación de suscriptores"><a href="index.html" data-es="Noticias" data-en="News">Noticias</a><a href="#plans" data-es="Suscríbete" data-en="Subscribe">Suscríbete</a><a href="#reader-account" data-es="Mi cuenta" data-en="My account">Mi cuenta</a></nav></header>
+<main class="premium-wrap">
+<section class="premium-hero" aria-hidden="true" hidden></section>
+<section class="premium-section reader-account-section" id="reader-account" hidden>
+<div class="reader-account-heading"><div><span class="reader-eyebrow" data-es="ÁREA PERSONAL" data-en="READER AREA">ÁREA PERSONAL</span><h2 data-es="Tu cuenta" data-en="Your account">Tu cuenta</h2></div><p data-es="Todo lo de tu suscripción y tus ediciones, en un solo lugar." data-en="Your subscription and editions, all in one place.">Todo lo de tu suscripción y tus ediciones, en un solo lugar.</p></div>
+<div class="reader-account-card">
+<div id="readerSignedOut" class="reader-signed-out">
+<p id="readerAccessHint" class="reader-access-hint" data-es="Si ya tienes una cuenta de EVOFORD NEWS, inicia sesión con tu correo electrónico." data-en="If you already have an EVOFORD NEWS account, sign in with your email address.">Si ya tienes una cuenta de EVOFORD NEWS, inicia sesión con tu correo electrónico.</p>
+<label for="readerEmail" data-es="Correo electrónico" data-en="Email address">Correo electrónico</label>
+<input id="readerEmail" type="email" autocomplete="email" required placeholder="nombre@correo.com">
+<button id="readerLogin" type="button" class="reader-action reader-primary" data-es="Iniciar sesión" data-en="Sign in">Iniciar sesión</button>
+<p class="reader-access-switch"><span data-es="¿Aún no tienes suscripción?" data-en="Don't have a subscription yet?">¿Aún no tienes suscripción?</span> <a href="#plans" data-es="Ver planes y suscribirme" data-en="View plans and subscribe">Ver planes y suscribirme</a></p>
+</div>
+<div id="readerSignedIn" hidden>
+<div class="reader-profile-top"><div><span class="reader-eyebrow" data-es="SESIÓN INICIADA" data-en="SIGNED IN">SESIÓN INICIADA</span><strong id="readerIdentity"></strong></div><button id="readerLogout" type="button" class="reader-action reader-quiet" data-es="Cerrar sesión" data-en="Sign out">Cerrar sesión</button></div>
+<div class="reader-settings-row"><div><strong data-es="Idioma de lectura" data-en="Reading language">Idioma de lectura</strong><small data-es="El idioma elegido se guardará en tu suscripción." data-en="Your choice will be saved to your subscription.">El idioma elegido se guardará en tu suscripción.</small></div><select id="readerLanguage" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option></select></div>
+<div class="reader-settings-row"><div><strong data-es="Mi suscripción" data-en="My subscription">Mi suscripción</strong><small id="readerSubscriptionStatus" data-es="Consulta el estado de tu suscripción." data-en="Check your subscription status.">Consulta el estado de tu suscripción.</small></div><button id="readerPortal" type="button" class="reader-action reader-secondary" data-es="Ver suscripción" data-en="Manage subscription">Ver suscripción</button></div>
+<div class="reader-editions-heading"><div><strong data-es="Mis ediciones" data-en="My editions">Mis ediciones</strong><small data-es="Tus publicaciones disponibles para abrir o descargar." data-en="Your available editions to open or download.">Tus publicaciones disponibles para abrir o descargar.</small></div><button id="readerLoadEditions" type="button" class="reader-action reader-primary" data-es="Ver ediciones" data-en="View editions">Ver ediciones</button></div>
+<div id="readerEditions" class="reader-editions-list"></div>
+</div>
+<p id="readerMessage" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="premium-section" id="plans">
+<div class="simple-plans-intro">
+ <span class="premium-eyebrow" data-es="EVOFORD NEWS · SUSCRIPCIONES" data-en="EVOFORD NEWS · SUBSCRIPTIONS">EVOFORD NEWS · SUSCRIPCIONES</span>
+ <h1 data-es="Elige tu suscripción" data-en="Choose your subscription">Elige tu suscripción</h1>
+ <p data-es="La Edición Semanal, en tu idioma y lista para leer o descargar." data-en="The Weekly Edition, in your language and ready to read or download.">La Edición Semanal, en tu idioma y lista para leer o descargar.</p>
+</div>
+<div class="simple-plan-grid">
+ <article class="simple-plan-card">
+  <div class="simple-plan-name" data-es="Mensual" data-en="Monthly">Mensual</div>
+  <div class="simple-plan-price"><strong>£1</strong><span data-es="/ mes" data-en="/ month">/ mes</span></div>
+  <div class="simple-plan-note" data-es="£1 al mes durante los primeros 6 meses. Después £2,99/mes." data-en="£1/month for the first 6 months. Then £2.99/month.">£1 al mes durante los primeros 6 meses. Después £2,99/mes.</div>
+  <ul>
+   <li data-es="La Edición Semanal en PDF" data-en="The Weekly Edition in PDF">La Edición Semanal en PDF</li>
+   <li data-es="Acceso al archivo de ediciones" data-en="Access to the edition archive">Acceso al archivo de ediciones</li>
+   <li data-es="Lectura en móvil, tableta y ordenador" data-en="Read on mobile, tablet and desktop">Lectura en móvil, tableta y ordenador</li>
+   <li data-es="Cancela desde tu cuenta" data-en="Cancel from your account">Cancela desde tu cuenta</li>
+  </ul>
+  <button type="button" class="premium-cta premium-checkout" data-plan="monthly" data-es="Suscribirme" data-en="Subscribe">Suscribirme</button>
+ </article>
+ <article class="simple-plan-card recommended">
+  <div class="simple-plan-ribbon" data-es="MEJOR PRECIO" data-en="BEST VALUE">MEJOR PRECIO</div>
+  <div class="simple-plan-name" data-es="Anual" data-en="Annual">Anual</div>
+  <div class="simple-plan-price"><strong>£19,99</strong><span data-es="/ año" data-en="/ year">/ año</span></div>
+  <div class="simple-plan-note" data-es="£19,99 al año. Renovación automática." data-en="£19.99 per year. Automatic renewal.">£19,99 al año. Renovación automática.</div>
+  <ul>
+   <li data-es="La Edición Semanal en PDF" data-en="The Weekly Edition in PDF">La Edición Semanal en PDF</li>
+   <li data-es="Acceso al archivo de ediciones" data-en="Access to the edition archive">Acceso al archivo de ediciones</li>
+   <li data-es="Lectura en móvil, tableta y ordenador" data-en="Read on mobile, tablet and desktop">Lectura en móvil, tableta y ordenador</li>
+   <li data-es="Cancela desde tu cuenta" data-en="Cancel from your account">Cancela desde tu cuenta</li>
+  </ul>
+  <button type="button" class="premium-cta premium-checkout" data-plan="yearly" data-es="Suscribirme" data-en="Subscribe">Suscribirme</button>
+ </article>
+</div>
+<p class="simple-plans-footnote" data-es="Las noticias de la web siguen siendo gratuitas. La suscripción corresponde a La Edición Semanal. Los pagos se procesan de forma segura mediante Stripe y la renovación es automática." data-en="Website news remains free. The subscription is for The Weekly Edition. Payments are processed securely through Stripe and renew automatically.">Las noticias de la web siguen siendo gratuitas. La suscripción corresponde a La Edición Semanal. Los pagos se procesan de forma segura mediante Stripe y la renovación es automática.</p>
+</section>
+
+<section class="premium-section" id="subscription-review" hidden>
+<div class="premium-checkout-flow" id="premiumCheckoutFlow">
+<div class="premium-flow-steps"><span class="premium-flow-step active" data-es="1. Cuenta" data-en="1. Account">1. Cuenta</span><span class="premium-flow-step active" data-es="2. Resumen" data-en="2. Summary">2. Resumen</span><span class="premium-flow-step" data-es="3. Pago seguro" data-en="3. Secure payment">3. Pago seguro</span></div>
+<div class="premium-section-head"><h2 data-es="Revisa tu suscripción" data-en="Review your subscription">Revisa tu suscripción</h2><p data-es="Comprueba el plan y el importe antes de continuar al pago seguro." data-en="Check your plan and price before continuing to secure payment.">Comprueba el plan y el importe antes de continuar al pago seguro.</p></div>
+<div class="premium-order"><div><h3 id="reviewPlanName">La Edición Semanal · Mensual</h3><p id="reviewPlanDescription" data-es="Suscripción con renovación automática. Puedes gestionarla desde tu cuenta de lector." data-en="Automatically renewing subscription. You can manage it from your reader account.">Suscripción con renovación automática. Puedes gestionarla desde tu cuenta de lector.</p></div><div class="premium-order-price" id="reviewPlanPrice">£2,99 / mes</div></div>
+<div class="premium-flow-actions"><button type="button" id="confirmSubscription" data-es="Continuar al pago seguro" data-en="Continue to secure payment">Continuar al pago seguro</button><button type="button" class="secondary" id="changeSubscription" data-es="Cambiar modalidad" data-en="Change plan">Cambiar modalidad</button></div><p id="checkoutMessage" role="status" aria-live="polite" class="premium-flow-hint" hidden></p>
+<p class="premium-flow-hint" data-es="El pago se realizará en Stripe. Se aplicará un cargo real por el importe y la periodicidad indicados. Al continuar, aceptas las condiciones de suscripción y renovación." data-en="Payment will be processed by Stripe. You will be charged the amount and billing frequency shown. By continuing, you agree to the subscription and renewal terms.">El pago se realizará en Stripe. Se aplicará un cargo real por el importe y la periodicidad indicados. Al continuar, aceptas las condiciones de suscripción y renovación.</p>
+</div>
+</section>
+
+<section class="premium-section" id="weekly-edition" hidden><div class="premium-issue"><div class="premium-issue-art" role="img" aria-label="EVOFORD NEWS digital editorial edition"></div><div class="premium-issue-copy"><div class="premium-eyebrow" data-es="EVOFORD NEWS · PUBLICACIÓN DIGITAL" data-en="EVOFORD NEWS · DIGITAL PUBLICATION">EVOFORD NEWS · PUBLICACIÓN DIGITAL</div><h2 data-es="La Edición Semanal" data-en="The Weekly Edition">La Edición Semanal</h2><p data-es="No será una simple recopilación automática de enlaces. La redacción seleccionará los temas, resumirá los acontecimientos, añadirá contexto y organizará la lectura en una publicación con portada, secciones, fotografías y una agenda de interés." data-en="This will not be an automated collection of links. The newsroom will select the stories, summarise developments, add context and organise them into a publication with a cover, sections, photography and a useful diary.">No será una simple recopilación automática de enlaces. La redacción seleccionará los temas, resumirá los acontecimientos, añadirá contexto y organizará la lectura en una publicación con portada, secciones, fotografías y una agenda de interés.</p><p data-es="La idea inicial es una edición semanal, con especiales de mayor profundidad cuando haya temas que lo merezcan." data-en="The initial plan is a weekly edition, with in-depth special issues when a subject warrants it.">La idea inicial es una edición semanal, con especiales de mayor profundidad cuando haya temas que lo merezcan.</p></div></div></section>
+<section class="premium-section" id="edition-details" hidden><div class="premium-section-head"><h2 data-es="Qué encontrarás en cada edición" data-en="What each edition will include">Qué encontrarás en cada edición</h2><p data-es="Una publicación con mirada transnacional, pensada para quienes mantienen vínculos con varios países." data-en="A publication with a cross-border perspective, for readers whose lives and interests connect several countries.">Una publicación con mirada transnacional, pensada para quienes mantienen vínculos con varios países.</p></div><div class="premium-list">
+<article><h3 data-es="República Dominicana" data-en="Dominican Republic">República Dominicana</h3><p data-es="Actualidad nacional, sociedad, cultura, economía y acontecimientos relevantes para quienes viven dentro y fuera del país." data-en="National affairs, society, culture, economy and developments that matter to readers at home and abroad.">Actualidad nacional, sociedad, cultura, economía y acontecimientos relevantes para quienes viven dentro y fuera del país.</p></article>
+<article><h3 data-es="Reino Unido" data-en="United Kingdom">Reino Unido</h3><p data-es="Información práctica y actualidad que afecta a los dominicanos residentes, sus familias, asociaciones y proyectos." data-en="Practical information and news affecting Dominican residents, their families, associations and projects.">Información práctica y actualidad que afecta a los dominicanos residentes, sus familias, asociaciones y proyectos.</p></article>
+<article><h3 data-es="España y Europa" data-en="Spain and Europe">España y Europa</h3><p data-es="Noticias, iniciativas, políticas y oportunidades relevantes para la comunidad dominicana y los lectores internacionales." data-en="News, initiatives, policy and opportunities relevant to the Dominican community and international readers.">Noticias, iniciativas, políticas y oportunidades relevantes para la comunidad dominicana y los lectores internacionales.</p></article>
+<article><h3 data-es="Comunidad y protagonistas" data-en="Community and people">Comunidad y protagonistas</h3><p data-es="Entrevistas, historias personales, asociaciones, cultura, agenda y proyectos que conectan a nuestra gente." data-en="Interviews, personal stories, associations, culture, events and projects connecting our communities.">Entrevistas, historias personales, asociaciones, cultura, agenda y proyectos que conectan a nuestra gente.</p></article>
+</div></section>
+<section class="premium-section" id="premium-faq-section" hidden><div class="premium-section-head"><h2 data-es="Preguntas frecuentes" data-en="Frequently asked questions">Preguntas frecuentes</h2><p data-es="Información sobre el acceso abierto y el servicio de suscripción." data-en="Information about open access and the subscription service.">Información sobre el acceso abierto y el servicio de suscripción.</p></div><div class="premium-faq">
+<details><summary data-es="¿Tendré que pagar para leer las noticias?" data-en="Will I have to pay to read the news?">¿Tendré que pagar para leer las noticias?</summary><p data-es="No. Las noticias y las secciones públicas de EVOFORD NEWS seguirán abiertas. La suscripción será para La Edición Semanal y sus publicaciones complementarias." data-en="No. News articles and public sections of EVOFORD NEWS will remain open. The subscription will cover The Weekly Edition and related publications.">No. Las noticias y las secciones públicas de EVOFORD NEWS seguirán abiertas. La suscripción será para La Edición Semanal y sus publicaciones complementarias.</p></details>
+<details><summary data-es="¿Qué recibiré como suscriptor?" data-en="What will I receive as a subscriber?">¿Qué recibiré como suscriptor?</summary><p data-es="Recibirás La Edición Semanal en formato PDF, con selección editorial, resúmenes, contexto, entrevistas, agenda y acceso al archivo de ediciones." data-en="You will receive The Weekly Edition as a PDF, with editorial selection, summaries, context, interviews, a diary and access to the edition archive.">Recibirás La Edición Semanal en formato PDF, con selección editorial, resúmenes, contexto, entrevistas, agenda y acceso al archivo de ediciones.</p></details>
+<details><summary data-es="¿La edición será un periódico impreso?" data-en="Will this be a printed newspaper?">¿La edición será un periódico impreso?</summary><p data-es="No. Es una publicación digital en PDF, diseñada con identidad de periódico y presentación visual de revista. Puedes leerla en tus dispositivos y descargarla desde tu cuenta de lector." data-en="No. It is a digital PDF publication, with a newspaper identity and magazine-style visual presentation. You can read it on your devices and download it from your reader account.">No. Es una publicación digital en PDF, diseñada con identidad de periódico y presentación visual de revista. Puedes leerla en tus dispositivos y descargarla desde tu cuenta de lector.</p></details>
+<details><summary data-es="¿Habrá suscripción mensual y anual?" data-en="Will monthly and annual subscriptions be available?">¿Habrá suscripción mensual y anual?</summary><p data-es="Sí. El plan mensual cuesta £1 durante los primeros 6 meses y después £2,99 al mes. El plan anual cuesta £19,99. Ambos se renuevan automáticamente y puedes gestionarlos o cancelarlos desde tu cuenta de lector." data-en="Yes. The monthly plan costs £1 for the first 6 months and £2.99 per month thereafter. The annual plan costs £19.99. Both renew automatically and can be managed or cancelled from your reader account.">Sí. El plan mensual cuesta £1 durante los primeros 6 meses y después £2,99 al mes. El plan anual cuesta £19,99. Ambos se renuevan automáticamente y puedes gestionarlos o cancelarlos desde tu cuenta de lector.</p></details>
+<details><summary data-es="¿Cómo puedo cancelar mi suscripción?" data-en="How can I cancel my subscription?">¿Cómo puedo cancelar mi suscripción?</summary><p data-es="Puedes gestionar la renovación y solicitar la cancelación desde el portal de suscripción de tu cuenta de lector. El acceso se mantiene según las condiciones del periodo ya pagado." data-en="You can manage renewal and request cancellation through the subscription portal in your reader account. Access continues according to the terms of the period already paid.">Puedes gestionar la renovación y solicitar la cancelación desde el portal de suscripción de tu cuenta de lector. El acceso se mantiene según las condiciones del periodo ya pagado.</p></details>
+</div></section>
+<section class="premium-bottom-cta" id="premium-bottom-cta" hidden><h2 data-es="EVOFORD NEWS. Nace en Londres. Conecta Europa y República Dominicana." data-en="EVOFORD NEWS. Born in London. Connecting Europe and the Dominican Republic.">EVOFORD NEWS. Nace en Londres. Conecta Europa y República Dominicana.</h2><p data-es="Las noticias siguen abiertas. La Edición Semanal reunirá lo más importante en una publicación propia." data-en="The news stays open. The Weekly Edition will bring the most important stories together in one publication.">Las noticias siguen abiertas. La Edición Semanal reunirá lo más importante en una publicación propia.</p><a class="premium-cta" href="index.html" data-es="Volver a las noticias" data-en="Back to the news">Volver a las noticias</a></section>
+</main>
+<footer class="premium-footer"><a class="premium-footer-brand" href="index.html">EVOFORD NEWS</a><a href="index.html" data-es="Volver a portada" data-en="Back to home">Volver a portada</a><a href="legal.html#about" data-es="Sobre EVOFORD" data-en="About EVOFORD">Sobre EVOFORD</a><a href="mailto:info@evoford.com">info@evoford.com</a><span>© EVOFORD NEWS</span></footer>
+<script>
+(function(){
+ const SUPABASE_URL="https://poywsdigujbarvnzbfnz.supabase.co";
+ const SUPABASE_KEY="sb_publishable_1t7gv1Y9-6HHwMqW5E343A_51GH_L7f";
+ const $=id=>document.getElementById(id);
+ const message=(value)=>{if($("readerMessage"))$("readerMessage").textContent=value;};
+ function localizedError(error){
+  const raw=String(error?.message||error||"");
+  if(document.documentElement.lang==="en")return raw;
+  const lower=raw.toLowerCase();
+  if(lower.includes("permission")||lower.includes("coupon")||lower.includes("restricted key"))return "No se pudo aplicar la oferta mensual en Stripe. El sistema de pago necesita permisos de lectura y escritura de cupones. No se ha realizado ningún cobro. Contacta con soporte o vuelve a intentarlo más tarde.";
+  const translations={
+   "An active subscription is required":"Necesitas una suscripción activa para acceder a tus ediciones.",
+   "No active subscription found":"No encontramos una suscripción activa en tu cuenta.",
+   "No subscription found":"No encontramos una suscripción asociada a tu cuenta.",
+   "No billing profile was found for this account":"No se encontró un perfil de facturación asociado a esta cuenta. Si ya tienes una suscripción, vuelve a iniciar sesión o contacta con soporte.",
+   "No billing profile was found for this account.":"No se encontró un perfil de facturación asociado a esta cuenta. Si ya tienes una suscripción, vuelve a iniciar sesión o contacta con soporte.",
+   "Unauthorized":"Tu sesión ha caducado. Inicia sesión de nuevo.",
+   "Invalid JWT":"Tu sesión ha caducado. Inicia sesión de nuevo."
+  };
+  if(translations[raw])return translations[raw];
+  const matched=Object.keys(translations).find(key=>raw.toLowerCase().includes(key.toLowerCase()));
+  return matched?translations[matched]:raw;
+ }
+ let client=null;
+ if(window.supabase?.createClient){
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"sb-poywsdigujbarvnzbfnz-auth-token"}});
+
+  const READER_IDLE_LIMIT=5*60*1000;
+  let readerIdleTimer=null,readerLastActivity=Date.now(),readerIdleSigningOut=false,readerSessionActive=false;
+  const stopReaderIdle=()=>{if(readerIdleTimer)clearTimeout(readerIdleTimer);readerIdleTimer=null;};
+  const readerActivity=()=>{
+   if(!readerSessionActive)return;
+   readerLastActivity=Date.now();stopReaderIdle();
+   readerIdleTimer=setTimeout(checkReaderIdle,READER_IDLE_LIMIT+50);
+  };
+  async function checkReaderIdle(){
+   const remaining=READER_IDLE_LIMIT-(Date.now()-readerLastActivity);
+   if(remaining>0){readerIdleTimer=setTimeout(checkReaderIdle,remaining+50);return;}
+   if(readerIdleSigningOut)return;
+   const {data:{session}}=await client.auth.getSession();
+   if(!session){stopReaderIdle();return;}
+   readerIdleSigningOut=true;stopReaderIdle();
+   try{await client.auth.signOut({scope:"local"});}catch(error){console.error("Reader idle sign-out:",error);}
+   $("readerEditions").innerHTML="";
+   message(document.documentElement.lang==="en"?"You were signed out after five minutes of inactivity for security.":"Tu sesión se cerró automáticamente tras 5 minutos sin actividad por seguridad.");
+   readerIdleSigningOut=false;
+  }
+  ["pointerdown","pointermove","keydown","scroll","touchstart","click"].forEach(type=>document.addEventListener(type,readerActivity,{passive:true}));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)readerActivity();else checkReaderIdle();});
+  window.addEventListener("focus",readerActivity);
+  const renderAccount=async()=>{
+   const {data:{session}}=await client.auth.getSession();
+   readerSessionActive=!!session;
+   $("readerSignedOut").hidden=!!session;
+   $("readerSignedIn").hidden=!session;
+   if(session){$("readerIdentity").textContent=session.user.email||"";readerActivity();}else stopReaderIdle();
+  };
+  client.auth.onAuthStateChange((_event,session)=>{readerSessionActive=!!session;if(session)readerActivity();else stopReaderIdle();renderAccount();});
+  renderAccount();
+  readerActivity();
+  $("readerLogin").addEventListener("click",async()=>{
+   const email=$("readerEmail").value.trim();
+   if(!email){message(document.documentElement.lang==="en"?"Enter your email address.":"Introduce tu correo electrónico.");return;}
+   const subscribing=!!selectedPlan;
+   message(document.documentElement.lang==="en"?(subscribing?"Sending your account link…":"Sending sign-in link…"):(subscribing?"Enviando el enlace para continuar con tu suscripción…":"Enviando enlace de inicio de sesión…"));
+   const redirect=new URL("https://evoford.com/news/premium.html");
+   if(subscribing)redirect.searchParams.set("plan",selectedPlan);
+   const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:redirect.toString(),shouldCreateUser:subscribing}});
+   message(error?localizedError(error):(document.documentElement.lang==="en"?"Check your inbox and follow the link to continue.":"Revisa tu correo y abre el enlace para continuar."));
+
+  });
+  async function callFunction(name,body={}){
+   const {data:{session}}=await client.auth.getSession();
+   if(!session)throw new Error(document.documentElement.lang==="en"?"Please sign in first.":"Inicia sesión primero.");
+   const response=await fetch(SUPABASE_URL+"/functions/v1/"+name,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(body)});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
+   return data;
+  }
+  function revealSection(id){
+   const section=$(id);
+   if(!section)return;
+   section.hidden=false;
+   section.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  if(location.hash==="#reader-account"){
+   $("reader-account").hidden=false;
+   window.addEventListener("load",()=>$("reader-account").scrollIntoView({block:"start"}),{once:true});
+  }
+  document.querySelectorAll('.premium-nav a[href="#reader-account"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();revealSection("reader-account");}));
+  document.querySelectorAll('.premium-nav a[href="#plans"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();revealSection("plans");}));
+
+
+
+  document.querySelectorAll('.premium-nav a[href="#reader-account"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();revealSection("reader-account");}));
+  document.querySelectorAll('.premium-nav a[href="#plans"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();revealSection("plans");}));
+  let selectedPlan=null;
+  const planDetails={
+   monthly:{nameEs:"La Edición Semanal · Mensual",nameEn:"The Weekly Edition · Monthly",priceEs:"£1 / mes durante 6 meses; después £2,99 / mes",priceEn:"£1 / month for 6 months; then £2.99 / month"},
+   yearly:{nameEs:"La Edición Semanal · Anual",nameEn:"The Weekly Edition · Annual",priceEs:"£19,99 / año",priceEn:"£19.99 / year"}
+  };
+  selectedPlan=new URLSearchParams(location.search).get("plan");
+  if(!["monthly","yearly"].includes(selectedPlan))selectedPlan=null;
+  const updateReaderAccessMode=()=>{
+   const en=document.documentElement.lang==="en";
+   const hint=$("readerAccessHint"),button=$("readerLogin");
+   if(selectedPlan){
+    hint.textContent=en?"Create your reader account or sign in to continue with your selected subscription.":"Crea tu cuenta de lector o inicia sesión para continuar con el plan que has elegido.";
+    button.textContent=en?"Continue with email":"Continuar con mi correo";
+   }else{
+    hint.textContent=en?"If you already have an EVOFORD NEWS account, sign in with your email address.":"Si ya tienes una cuenta de EVOFORD NEWS, inicia sesión con tu correo electrónico.";
+    button.textContent=en?"Sign in":"Iniciar sesión";
+   }
+  };
+  const showSelectedPlanReview=()=>{
+   if(!selectedPlan)return;
+   const lang=document.documentElement.lang==="en"?"en":"es";
+   const details=planDetails[selectedPlan];
+   $("reviewPlanName").textContent=lang==="en"?details.nameEn:details.nameEs;
+   $("reviewPlanPrice").textContent=lang==="en"?details.priceEn:details.priceEs;
+   $("subscription-review").hidden=false;
+   $("subscription-review").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  updateReaderAccessMode();
+  client.auth.onAuthStateChange((_event,session)=>{
+   if(session&&selectedPlan)setTimeout(showSelectedPlanReview,0);
+  });
+  client.auth.getSession().then(({data:{session}})=>{
+   if(session&&selectedPlan)showSelectedPlanReview();
+  });
+  document.querySelectorAll(".premium-checkout").forEach(button=>{
+   button.addEventListener("click",async()=>{
+    const lang=document.documentElement.lang==="en"?"en":"es";
+    const {data:{session}}=await client.auth.getSession();
+    if(!session){
+     selectedPlan=button.dataset.plan;
+     updateReaderAccessMode();
+     revealSection("reader-account");
+     $("readerEmail").focus();
+     $("readerSignedOut").scrollIntoView({behavior:"smooth",block:"center"});
+     return;
+    }
+    selectedPlan=button.dataset.plan;
+    updateReaderAccessMode();
+    const details=planDetails[selectedPlan];
+    $("reviewPlanName").textContent=lang==="en"?details.nameEn:details.nameEs;
+    $("reviewPlanPrice").textContent=lang==="en"?details.priceEn:details.priceEs;
+    $("subscription-review").hidden=false;
+    $("subscription-review").scrollIntoView({behavior:"smooth",block:"start"});
+    message("");
+   });
+  });
+  $("confirmSubscription").addEventListener("click",async()=>{
+   const lang=document.documentElement.lang==="en"?"en":"es";
+   if(!selectedPlan){message(lang==="en"?"Choose a subscription plan first.":"Selecciona primero una modalidad de suscripción.");return;}
+   const {data:{session}}=await client.auth.getSession();
+   if(!session){message(lang==="en"?"Sign in to continue.":"Inicia sesión para continuar.");$("readerEmail").focus();$("readerAccount")?.scrollIntoView({behavior:"smooth"});return;}
+   const button=$("confirmSubscription");button.disabled=true;
+   const checkoutStatus=$("checkoutMessage");checkoutStatus.hidden=false;checkoutStatus.textContent=lang==="en"?"Preparing secure payment…":"Preparando el pago seguro…";
+   try{
+    const data=await callFunction("create-checkout-session",{plan_id:selectedPlan,language:lang});
+    if(data.url){checkoutStatus.textContent=lang==="en"?"Redirecting to Stripe…":"Redirigiendo a Stripe…";window.location.assign(data.url);}
+    else throw new Error(data.error||(lang==="en"?"Checkout could not be started.":"No se pudo iniciar el pago."));
+   }catch(e){
+    const closed=e.message==="Subscriptions are not open yet";
+    checkoutStatus.textContent=closed?(lang==="en"?"Checkout is not available yet. No payment has been taken.":"La contratación no está disponible todavía. No se ha realizado ningún cobro."):localizedError(e);
+   }finally{button.disabled=false;}
+  });
+  $("changeSubscription").addEventListener("click",()=>{ $("subscription-review").hidden=true;$("plans").scrollIntoView({behavior:"smooth"}); });
+  $("readerPortal").addEventListener("click",async()=>{
+   message(document.documentElement.lang==="en"?"Opening billing portal…":"Abriendo el portal de suscripción…");
+   try{const data=await callFunction("create-customer-portal");if(data.url)location.href=data.url;else throw new Error("Stripe did not return a portal URL.");}catch(e){message(localizedError(e));}
+  });
+  function renderReaderAccountLanguage(language){
+   const lang=language==="en"?"en":"es";
+   const root=$("reader-account");
+   root.querySelectorAll("[data-es][data-en]").forEach(node=>{
+    const value=node.getAttribute("data-"+lang);
+    if(value!==null)node.textContent=value;
+   });
+   $("readerLanguage").setAttribute("aria-label",lang==="en"?"Reading language":"Idioma de lectura");
+   if($("readerSubscriptionStatus").dataset.plan){
+    const plan=$("readerSubscriptionStatus").dataset.plan;
+    const status=$("readerSubscriptionStatus").dataset.status;
+    $("readerSubscriptionStatus").textContent=(lang==="en"?(status==="active"?"Active":"Trial"):(status==="active"?"Activa":"En prueba"))+" · "+(plan==="yearly"?(lang==="en"?"Annual":"Anual"):(lang==="en"?"Monthly":"Mensual"));
+   }
+  }
+  function renderReaderEditions(editions){
+   const box=$("readerEditions"),lang=$("readerLanguage").value==="en"?"en":"es";
+   box.innerHTML="";
+   if(!editions?.length){box.textContent=lang==="en"?"No published weekly editions are available yet.":"Todavía no hay ediciones semanales publicadas.";return;}
+   editions.slice(0,2).forEach(item=>{
+    const card=document.createElement("article");card.className="reader-edition-item";
+    const details=document.createElement("div");
+    const meta=document.createElement("div");meta.className="reader-edition-meta";
+    const number=document.createElement("span");number.textContent=(lang==="en"?"ISSUE ":"EDICIÓN ")+(item.issue_number??"—");
+    const date=document.createElement("span");
+    const published=item.published_at?new Date(item.published_at):null;
+    date.textContent=published&&!Number.isNaN(published.getTime())?new Intl.DateTimeFormat(lang==="en"?"en-GB":"es-ES",{day:"2-digit",month:"long",year:"numeric"}).format(published):"";
+    meta.append(number,date);
+    const heading=document.createElement("h3");
+    const rawTitle=String(item.title||"");
+    heading.textContent=lang==="en"?(rawTitle.replace(/La Edición Semanal/gi,"The Weekly Edition").replace(/Edición Semanal/gi,"Weekly Edition")||"The Weekly Edition"):(rawTitle||"La Edición Semanal");
+    details.append(meta,heading);
+    const actions=document.createElement("div");actions.className="reader-edition-actions";
+    const readLink=document.createElement("a");readLink.className="reader-edition-open reader-edition-read";readLink.href="reader.html";readLink.textContent=lang==="en"?"Read edition":"Leer edición";
+    readLink.addEventListener("click",async(event)=>{event.preventDefault();readLink.setAttribute("aria-busy","true");const {data:{session},error}=await client.auth.getSession();if(error||!session){message(lang==="en"?"Your reader session has expired. Please sign in again from this account page.":"La sesión de lector ha caducado. Vuelve a iniciar sesión desde esta misma cuenta.");$("readerSignedOut").hidden=false;$("readerSignedIn").hidden=true;$("readerAccount")?.scrollIntoView({behavior:"smooth",block:"center"});readLink.removeAttribute("aria-busy");return;}try{sessionStorage.setItem("evoford_reader_session_bridge",JSON.stringify({access_token:session.access_token,refresh_token:session.refresh_token,expires_at:session.expires_at,created_at:Date.now()}));window.location.assign(readLink.href);}catch(e){readLink.removeAttribute("aria-busy");message(lang==="en"?"Could not open reading mode.":"No se pudo abrir el modo lectura.");}});
+    actions.append(readLink);
+    if(item.download_url_es){const link=document.createElement("a");link.className="reader-edition-open reader-edition-language";link.href=item.download_url_es;link.target="_blank";link.rel="noopener";link.textContent=lang==="en"?"PDF · Español":"PDF · Español";actions.append(link);}
+    if(item.download_url_en){const link=document.createElement("a");link.className="reader-edition-open reader-edition-language";link.href=item.download_url_en;link.target="_blank";link.rel="noopener";link.textContent=lang==="en"?"PDF · English":"PDF · English";actions.append(link);}
+    card.append(details,actions);box.append(card);
+   });
+  }
+  $("readerLanguage").addEventListener("change",async()=>{
+   const select=$("readerLanguage"),chosen=select.value;
+   select.disabled=true;
+   renderReaderAccountLanguage(chosen);
+   message(chosen==="en"?"Saving language…":"Guardando idioma…");
+   try{
+    const saved=await callFunction("subscriber-editions",{action:"set_language",language:chosen});
+    const refreshed=await callFunction("subscriber-editions");
+    readerEditionCache=refreshed.editions||[];
+    renderReaderEditions(readerEditionCache);
+    renderReaderAccountLanguage(chosen);
+    const activeLanguage=chosen==="en"?"en":"es";
+    const pending=Number(saved?.pending_deliveries_updated||0);
+    message(activeLanguage==="en"
+      ? "Language saved. Your editions now use English. "+pending+" pending delivery/deliveries updated; emails already sent remain unchanged."
+      : "Idioma guardado. Tus ediciones utilizarán español. "+pending+" envíos pendientes actualizados; los correos ya enviados no cambian.");
+   }catch(error){
+    message(localizedError(error));
+   }finally{select.disabled=false;}
+  });
+  let readerEditionCache=[];
+  $("readerLoadEditions").addEventListener("click",async()=>{
+   message(document.documentElement.lang==="en"?"Checking subscription…":"Comprobando suscripción…");
+   try{
+    const data=await callFunction("subscriber-editions");
+    readerEditionCache=data.editions||[];
+    const sub=data.subscription||{};
+    // Set the saved subscription language before rendering edition links.
+    // Otherwise the first render can use the selector's stale/default value.
+    $("readerLanguage").value=sub.preferred_language==="en"?"en":"es";
+    renderReaderAccountLanguage($("readerLanguage").value);
+    renderReaderEditions(readerEditionCache);
+    $("readerSubscriptionStatus").dataset.plan=sub.plan_id==="yearly"?"yearly":"monthly";
+    $("readerSubscriptionStatus").dataset.status=sub.status;
+    renderReaderAccountLanguage($("readerLanguage").value);
+    message("");
+   }catch(e){message(localizedError(e));}
+  });
+  $("readerLogout").addEventListener("click",async()=>{await client.auth.signOut();$("readerEditions").innerHTML="";message("");});
+ }else{message("No se pudo cargar el servicio de acceso. Recarga la página.");}
+ const controls=[...document.querySelectorAll("[data-premium-lang]")];
+ const nodes=[...document.querySelectorAll("[data-es][data-en]")];
+ function render(lang){
+  lang=lang==="en"?"en":"es";
+  document.documentElement.lang=lang;
+  nodes.forEach(node=>{const value=node.getAttribute("data-"+lang);if(value!==null)node.textContent=value;});
+  const reviewPlan=selectedPlan||"monthly";
+  if(planDetails[reviewPlan]){
+   const details=planDetails[reviewPlan];
+   $("reviewPlanName").textContent=lang==="en"?details.nameEn:details.nameEs;
+   $("reviewPlanPrice").textContent=lang==="en"?details.priceEn:details.priceEs;
+  }
+  if(readerEditionCache.length)renderReaderEditions(readerEditionCache);
+  controls.forEach(button=>{const active=button.dataset.premiumLang===lang;button.setAttribute("aria-pressed",String(active));button.classList.toggle("is-active",active);});
+ }
+ controls.forEach(button=>button.addEventListener("click",()=>{const next=button.dataset.premiumLang;render(next);if(window.EvofordNews?.language!==next)window.EvofordNews?.setLanguage(next);}));
+ if(window.EvofordNews?.onLanguageChange)window.EvofordNews.onLanguageChange(render);
+ render(window.EvofordNews?.language||document.documentElement.lang||"es");
+  if(readerEditionCache.length)renderReaderEditions(readerEditionCache);
+})();
+</script>
+
+</body>
+</html>
