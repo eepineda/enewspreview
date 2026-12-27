@@ -242,7 +242,7 @@ function renderPublishedArticles(articles) {
   renderOpinionAuthorStories();
 
   const briefItems=remaining.slice(0,5);
-  const publicationItems=remaining.slice(3,9);
+  const publicationItems=remaining.slice(5,11);
   const feature=document.getElementById("featuredStory");
   if(feature){
     feature.classList.add("feature-pair-shell");
