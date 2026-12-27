@@ -41,7 +41,7 @@
  .nav .nav-subscribe{color:#a52d3a;font-weight:800}
 </style>
   <link rel="stylesheet" href="assets/reader-tools.css?v=20261117-1">
-  <link rel="stylesheet" href="assets/desktop-navigation.css?v=20261217-navgrey6">
+  <link rel="stylesheet" href="assets/desktop-navigation.css?v=20261227-times-editorial1">
 <link rel="stylesheet" href="assets/app-navigation.css?v=20261202-mobile-nav3">
 <link rel="stylesheet" href="assets/cream-editorial.css?v=5">
 <link rel="stylesheet" href="assets/editorial-subscription-redesign.css?v=20261217-1">
@@ -107,6 +107,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
 @media(max-width:560px){.home-account-strip__inner{width:calc(100% - 28px);min-height:40px}.home-account-strip__inner a{min-height:30px;padding:6px 11px;font-size:9px}}
 </style>
   <link rel="stylesheet" href="assets/home-newspaper.css?v=20261217-menu-titlecase13">
+  <link rel="stylesheet" href="assets/home-times-layout.css?v=20261227-times-columns1">
 
 <style id="evo-home-menu-final-override">
 /* Homepage horizontal section menu: one line, lowercase, neutral grey. */
@@ -526,14 +527,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
     <a href="participa.html" data-es="Participa" data-en="Participate">Participate</a>
   </nav>
 </header>
-<div class="top-promo-row" id="topPromoRow">
-  <section class="print-cover-preview print-cover-preview--side" id="printCoverPreview" aria-label="Portada de la edición impresa" hidden>
-    <div class="print-cover-preview__heading"><div><span class="kicker" data-es="PREMIUM" data-en="PREMIUM">PREMIUM</span><h2 data-es="La portada de esta semana" data-en="This week’s cover">La portada de esta semana</h2><p id="printCoverMeta" data-es="Vista previa de la primera página" data-en="First-page preview">Vista previa de la primera página</p></div><span class="print-cover-preview__tag" data-es="VISTA PREVIA" data-en="PREVIEW">VISTA PREVIA</span></div>
-    <div class="print-cover-preview__body"><button type="button" id="printCoverOpen" class="print-cover-preview__image-button" aria-label="Ampliar vista previa de la portada" data-es-aria-label="Ampliar vista previa de la portada" data-en-aria-label="Enlarge cover preview"><img id="printCoverImage" alt="Primera página de la edición de Evoford News" loading="lazy"></button><div class="print-cover-preview__caption"><strong id="printCoverTitle">Evoford News</strong><span data-es="Primera página · Solo vista previa" data-en="First page · Preview only">Primera página · Solo vista previa</span></div></div>
-  </section>
-
-<div class="ad-slot ad-slot-banner" data-ad-slot="banner" hidden aria-label="Publicidad"></div>
-</div>
 
 
 
@@ -562,7 +555,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
   <div id="newsSearchResults" class="reader-results" aria-live="polite" hidden></div>
   <div id="savedStoriesPanel" class="saved-stories-panel" hidden><div class="reader-panel-heading"><strong>Mis noticias guardadas</strong><button type="button" id="closeSavedStories" aria-label="Cerrar favoritos">×</button></div><div id="savedStoriesList"></div></div>
 </section>
-  <dialog id="printCoverDialog" class="print-cover-dialog" aria-label="Vista previa ampliada de la portada"><button type="button" id="printCoverClose" aria-label="Cerrar vista previa">×</button><img id="printCoverLarge" alt="Vista previa ampliada de la primera página"></dialog>
   <section class="frontpage" aria-label="En portada">
     <div class="frontpage-top"><span class="kicker">EN PORTADA</span><span class="live-mark"><i></i> ACTUALIDAD</span></div>
     <div class="frontpage-grid">
@@ -570,16 +562,14 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
         <div class="feature-visual"><span>EVOFORD<br>NEWS</span></div>
         <div class="feature-copy"><div class="kicker">ACTUALIDAD INTERNACIONAL</div><h1>Las noticias que importan, con contexto y perspectiva</h1><p class="dek">Información internacional, análisis y opinión con autoría identificada y fuentes verificables.</p><div class="lead-meta">EVOFORD NEWS · LONDRES</div></div>
       </article>
-      <aside class="frontpage-aside"><div class="aside-heading"><span>EN DESARROLLO</span><span>ÚLTIMAS</span></div><div id="latestBriefs"><div class="brief"><span class="number">01</span><div><b>Información</b><p>Hechos contrastados y fuentes identificadas.</p></div></div><div class="brief"><span class="number">02</span><div><b>Contexto</b><p>Claves para entender cada acontecimiento.</p></div></div><div class="brief"><span class="number">03</span><div><b>Opinión</b><p>Análisis firmado y diferenciado de la información.</p></div></div></div><div class="ad-slot ad-slot-sidebar" data-ad-slot="sidebar" hidden aria-label="Publicidad"></div></aside>
+      <aside class="frontpage-aside"><div class="aside-heading"><span>EN DESARROLLO</span><span>ÚLTIMAS</span></div><div id="latestBriefs"><div class="brief"><span class="number">01</span><div><b>Información</b><p>Hechos contrastados y fuentes identificadas.</p></div></div><div class="brief"><span class="number">02</span><div><b>Contexto</b><p>Claves para entender cada acontecimiento.</p></div></div><div class="brief"><span class="number">03</span><div><b>Opinión</b><p>Análisis firmado y diferenciado de la información.</p></div></div></div></aside>
     </div>
   </section>
-  <div class="ad-slot ad-slot-homepage" data-ad-slot="homepage" hidden aria-label="Publicidad en portada"></div>
   <section class="section" id="latest-publications">
     <div class="section-head"><h2>Últimas publicaciones</h2><span>ARTÍCULOS PUBLICADOS</span></div>
     <div id="publishedArticles" class="cards"><p class="muted">Cargando publicaciones…</p></div>
   </section>
   <div id="sectionFeeds" aria-label="Noticias por sección"></div>
-  <div class="ad-slot ad-slot-sponsored" data-ad-slot="sponsored" hidden aria-label="Contenido patrocinado"></div>
   <section class="opinion" id="espacio-opinion">
     <div class="opinion-intro">
       <div class="kicker">ESPACIO DE OPINIÓN</div>
@@ -623,54 +613,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
 <script src="assets/home-subscription-banner.js?v=20261217-footerfix2" defer></script>
 <script src="assets/app-navigation.js?v=20261221-countries-nav1" defer></script>
 <script src="assets/pwa.js?v=20261122-cache1" defer></script>
-<script src="assets/desktop-navigation.js?v=20261215-premiumnav1" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
-<script>
-(function(){
- const endpoint="https://poywsdigujbarvnzbfnz.supabase.co/functions/v1/print-edition",publicKey="sb_publishable_1t7gv1Y9-6HHwMqW5E343A_51GH_L7f";
- const root=document.getElementById("printCoverPreview"),image=document.getElementById("printCoverImage"),large=document.getElementById("printCoverLarge"),dialog=document.getElementById("printCoverDialog");
- if(!root||!image||!large||!dialog)return;
- const renderCover=async pdfUrl=>{
-  if(!window.pdfjsLib)throw new Error("No se pudo cargar el visor PDF.");
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  const pdf=await window.pdfjsLib.getDocument({url:pdfUrl}).promise;
-  const page=await pdf.getPage(1),viewport=page.getViewport({scale:1.15});
-  const canvas=document.createElement("canvas"),context=canvas.getContext("2d",{alpha:false});
-  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
-  await page.render({canvasContext:context,viewport}).promise;
-  const preview=canvas.toDataURL("image/jpeg",0.9);image.src=preview;large.src=preview;
- };
- fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicKey,"Authorization":"Bearer "+publicKey},body:JSON.stringify({action:"cover_preview"})})
- .then(response=>{if(!response.ok)throw new Error("Cover preview unavailable ("+response.status+")");return response.json();})
- .then(async data=>{const cover=data.edition;if(!cover||!/^https:/i.test(cover.pdf_url||""))throw new Error("La edición publicada no tiene un PDF de portada disponible.");
-  await renderCover(cover.pdf_url);
-  const title=document.getElementById("printCoverTitle"),meta=document.getElementById("printCoverMeta");
-  if(title)title.textContent=cover.title||"Evoford News";
-  if(meta){const date=cover.published_at?new Date(cover.published_at):null;meta.textContent="N.º "+(cover.issue_number||"—")+(date&&!Number.isNaN(date.getTime())?" · "+date.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}):"")+" · Primera página";}
-  root.hidden=false;
- }).catch(error=>{console.warn("Evoford print cover preview:",error);root.hidden=true;});
- document.getElementById("printCoverOpen")?.addEventListener("click",()=>{if(dialog.showModal)dialog.showModal();});
- document.getElementById("printCoverClose")?.addEventListener("click",()=>dialog.close());
- dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
-})();
-</script>
-<script>
-(function(){
- const translations={es:{title:"La portada de esta semana",meta:"Vista previa de la primera página",tag:"VISTA PREVIA",caption:"Primera página · Solo vista previa",aria:"Ampliar vista previa de la portada",alt:"Primera página de la edición de Evoford News"},en:{title:"This week’s cover",meta:"First-page preview",tag:"PREVIEW",caption:"First page · Preview only",aria:"Enlarge cover preview",alt:"First page of the Evoford News edition"}};
- function applyCoverLanguage(lang){
-  const t=translations[lang==="en"?"en":"es"];
-  const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value;};
-  set(".print-cover-preview__heading h2",t.title);
-  set("#printCoverMeta",t.meta);
-  set(".print-cover-preview__tag",t.tag);
-  set(".print-cover-preview__caption span",t.caption);
-  const button=document.getElementById("printCoverOpen"),img=document.getElementById("printCoverImage");
-  if(button)button.setAttribute("aria-label",t.aria);
-  if(img)img.setAttribute("alt",t.alt);
- }
- const initial=new URLSearchParams(location.search).get("lang")||localStorage.getItem("evoford-news-language")||"en";
- applyCoverLanguage(initial);
- window.addEventListener("evoford:languagechange",event=>applyCoverLanguage(event.detail?.language||"en"));
-})();
-</script>
+<script src="assets/desktop-navigation.js?v=20261227-times-editorial1" defer></script>
+
+
 </body></html>

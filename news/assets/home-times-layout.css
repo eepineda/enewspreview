@@ -1,0 +1,274 @@
+/* EVOFORD NEWS — editorial front page inspired by the multi-column newspaper layout.
+   Presentation only: article data, links, language, subscriptions and navigation stay unchanged. */
+body.evo-home-editorial,
+body.evo-home-editorial .feature-copy,
+body.evo-home-editorial .story-copy,
+body.evo-home-editorial .brief,
+body.evo-home-editorial .country-story,
+body.evo-home-editorial .opinion-related-story {
+  font-family: Georgia, "Times New Roman", serif;
+}
+body.evo-home-editorial h1,
+body.evo-home-editorial h2,
+body.evo-home-editorial h3,
+body.evo-home-editorial .feature-copy h1,
+body.evo-home-editorial .feature-copy h2,
+body.evo-home-editorial .story-copy h3,
+body.evo-home-editorial .section-head h2,
+body.evo-home-editorial .country-title h3,
+body.evo-home-editorial .opinion h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+body.evo-home-editorial .feature-copy h1 {
+  font-size: clamp(29px, 3.1vw, 43px) !important;
+  line-height: 1.08 !important;
+}
+body.evo-home-editorial .feature-copy h2,
+body.evo-home-editorial .story-copy h3,
+body.evo-home-editorial .brief b,
+body.evo-home-editorial .country-story b {
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.16;
+}
+body.evo-home-editorial .feature-copy .dek,
+body.evo-home-editorial .story-copy p,
+body.evo-home-editorial .brief p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.48;
+  color: #414141 !important;
+}
+body.evo-home-editorial .kicker,
+body.evo-home-editorial .lead-meta,
+body.evo-home-editorial .feature-meta,
+body.evo-home-editorial .section-head > span,
+body.evo-home-editorial .topline {
+  font-family: Arial, sans-serif !important;
+}
+
+/* Three editorial columns: lead story, secondary story and latest-news rail. */
+body.evo-home-editorial .frontpage-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2fr) minmax(245px, .92fr) !important;
+  gap: 22px !important;
+  align-items: start;
+}
+body.evo-home-editorial #featuredStory.feature-pair-shell {
+  min-width: 0;
+  overflow: visible;
+  background: #fff;
+}
+body.evo-home-editorial #featuredStory .feature-pair {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) !important;
+  gap: 18px !important;
+  align-items: start;
+}
+body.evo-home-editorial #featuredStory .feature-card {
+  display: flex !important;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 16px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #d8d8d8 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+body.evo-home-editorial #featuredStory .feature-card-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #eef0f2;
+}
+body.evo-home-editorial #featuredStory .feature-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body.evo-home-editorial #featuredStory .feature-card-lead .feature-card-image {
+  aspect-ratio: 4 / 3;
+}
+body.evo-home-editorial #featuredStory .feature-copy {
+  padding: 12px 0 0 !important;
+}
+body.evo-home-editorial #featuredStory .feature-copy h1,
+body.evo-home-editorial #featuredStory .feature-copy h2 {
+  margin: 7px 0 8px;
+}
+body.evo-home-editorial #featuredStory .feature-copy h1 a,
+body.evo-home-editorial #featuredStory .feature-copy h2 a,
+body.evo-home-editorial .story-copy h3 a {
+  color: #102b4e !important;
+  text-decoration: none;
+}
+body.evo-home-editorial #featuredStory .feature-copy h1 a:hover,
+body.evo-home-editorial #featuredStory .feature-copy h2 a:hover,
+body.evo-home-editorial .story-copy h3 a:hover {
+  color: #a9232d !important;
+}
+body.evo-home-editorial #featuredStory .feature-card .feature-cta {
+  color: #a9232d;
+  font: 700 10px/1.3 Arial, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+body.evo-home-editorial .frontpage-aside {
+  min-width: 0;
+  padding: 0 0 0 18px !important;
+  border-left: 1px solid #d8d8d8;
+  background: #fff !important;
+}
+body.evo-home-editorial .frontpage-aside .aside-heading {
+  font-family: Arial, sans-serif;
+  color: #102b4e;
+}
+body.evo-home-editorial .frontpage-aside .brief {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid #d8d8d8;
+}
+body.evo-home-editorial .frontpage-aside .brief .number {
+  display: none;
+}
+body.evo-home-editorial .frontpage-aside .brief b {
+  display: block;
+  margin: 4px 0;
+  color: #102b4e;
+}
+body.evo-home-editorial .frontpage-aside .brief p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+body.evo-home-editorial .brief-category {
+  color: #a9232d;
+  font: 700 9px/1.2 Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* A proper three-column latest-news grid, expanding to two and one on smaller screens. */
+body.evo-home-editorial #publishedArticles.cards,
+body.evo-home-editorial .category-section .cards {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start;
+  gap: 22px !important;
+}
+body.evo-home-editorial #publishedArticles .story,
+body.evo-home-editorial .category-section .story {
+  min-width: 0;
+  padding: 0 0 17px !important;
+  border: 0 !important;
+  border-top: 1px solid #bdbdbd !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+body.evo-home-editorial #publishedArticles .story-image,
+body.evo-home-editorial .category-section .story-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+body.evo-home-editorial #publishedArticles .story-copy,
+body.evo-home-editorial .category-section .story-copy {
+  padding: 10px 0 0;
+}
+body.evo-home-editorial #publishedArticles .story-copy h3,
+body.evo-home-editorial .category-section .story-copy h3 {
+  margin: 5px 0 7px;
+  font-size: clamp(18px, 1.65vw, 23px);
+  line-height: 1.14;
+}
+body.evo-home-editorial #publishedArticles .story-copy p,
+body.evo-home-editorial .category-section .story-copy p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+body.evo-home-editorial #sectionFeeds .category-section {
+  border-top: 2px solid #171717;
+  padding-top: 15px;
+}
+body.evo-home-editorial .section-head h2 {
+  color: #102b4e !important;
+}
+body.evo-home-editorial .section-head {
+  border-bottom: 1px solid #c9c9c9 !important;
+}
+
+/* Medium screens retain columns without squeezing headlines. */
+@media (max-width: 980px) {
+  body.evo-home-editorial .frontpage-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(220px, .85fr) !important;
+    gap: 16px !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) !important;
+    gap: 14px !important;
+  }
+  body.evo-home-editorial #publishedArticles.cards,
+  body.evo-home-editorial .category-section .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+}
+@media (max-width: 700px) {
+  body.evo-home-editorial .frontpage-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-pair {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card-lead .feature-card-image {
+    aspect-ratio: 16 / 9;
+  }
+  body.evo-home-editorial .frontpage-aside {
+    padding: 14px 0 0 !important;
+    border-left: 0;
+    border-top: 1px solid #d8d8d8;
+  }
+  body.evo-home-editorial .frontpage-aside .brief {
+    padding: 12px 0;
+  }
+  body.evo-home-editorial #publishedArticles.cards,
+  body.evo-home-editorial .category-section .cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+  body.evo-home-editorial #publishedArticles .story,
+  body.evo-home-editorial .category-section .story {
+    display: grid;
+    grid-template-columns: minmax(110px, .85fr) minmax(0, 1.15fr);
+    column-gap: 12px;
+  }
+  body.evo-home-editorial #publishedArticles .story .story-link,
+  body.evo-home-editorial .category-section .story .story-link {
+    display: contents;
+  }
+  body.evo-home-editorial #publishedArticles .story-image,
+  body.evo-home-editorial .category-section .story-image {
+    grid-row: span 2;
+    aspect-ratio: 4 / 3;
+  }
+  body.evo-home-editorial #publishedArticles .story .lead-meta,
+  body.evo-home-editorial #publishedArticles .story .read-link,
+  body.evo-home-editorial .category-section .story .lead-meta,
+  body.evo-home-editorial .category-section .story .read-link {
+    grid-column: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.evo-home-editorial *, body.evo-home-editorial *::before, body.evo-home-editorial *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
