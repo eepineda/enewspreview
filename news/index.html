@@ -37,15 +37,46 @@
 @media (display-mode: fullscreen){.ecosystem-nav{display:none!important}}
 </style>
   <link rel="stylesheet" href="assets/reader-tools.css?v=20261117-1">
+<link rel="stylesheet" href="assets/preview-cream-editorial.css?v=1">
+<link rel="stylesheet" href="assets/preview-editorial-subscription-redesign.css?v=1">
+<link rel="stylesheet" href="assets/preview-home-newspaper.css?v=1">
+<link rel="stylesheet" href="assets/preview-home-menu-final.css?v=1">
+
+<style id="preview-production-visual-alignment">
+/* Keep preview-only content and routes; align its visual shell with evoford.com/news. */
+.ecosystem-nav{background:#fff!important;color:#202020!important;border-bottom:1px solid #dedede!important}
+.ecosystem-nav-inner{max-width:1060px!important;min-height:42px!important;padding:0 12px!important}
+.ecosystem-mark,.ecosystem-links a,.ecosystem-nav nav a{color:#202020!important;text-decoration:none!important}
+.ecosystem-mark{font-size:9px!important;font-weight:800!important;letter-spacing:.08em!important}
+.ecosystem-mark span{color:#777!important;font-weight:500!important}
+.ecosystem-nav nav{gap:20px!important}
+.ecosystem-nav nav a{font-size:9px!important;letter-spacing:.08em!important}
+.ecosystem-nav nav a[aria-current=page]{color:#a52d3a!important;background:transparent!important;border-bottom:2px solid #a52d3a!important;border-radius:0!important}
+.masthead{max-width:1060px!important;padding:22px 12px 0!important}
+.topline{display:flex!important;align-items:center!important;gap:16px!important;min-height:34px!important;border-bottom:1px solid #d8d8d8!important;color:#626b75!important}
+.topline-description{margin-left:auto!important}
+.language-switch--masthead{display:flex!important;gap:4px!important;margin-left:8px!important;padding:3px!important;border:1px solid #ddd!important;border-radius:18px!important;background:#fff!important}
+.language-switch--masthead button{min-width:34px!important;padding:5px 8px!important;border:0!important;border-radius:14px!important;background:transparent!important;color:#555!important;font-size:10px!important;font-weight:800!important}
+.language-switch--masthead button[aria-pressed=true]{background:#171717!important;color:#fff!important}
+.masthead .brand{display:flex!important;width:max-content!important;max-width:100%!important;justify-content:center!important;align-items:baseline!important;margin:28px auto 30px!important;color:#102b4e!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(42px,5.2vw,58px)!important;font-weight:900!important;letter-spacing:-.055em!important;line-height:1!important;text-transform:uppercase!important}
+.masthead .brand em{color:#a52d3a!important;font-size:.72em!important;font-style:normal!important;letter-spacing:.015em!important}
+.masthead nav.nav{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:4px!important;overflow-x:auto!important;overflow-y:hidden!important;border-top:1px solid #bbb!important;border-bottom:1px solid #ddd!important;padding:9px 0!important;scrollbar-width:none!important}
+.masthead nav.nav::-webkit-scrollbar{display:none!important}
+.masthead nav.nav a{flex:0 0 auto!important;padding:7px 6px!important;color:#555!important;font:400 11px/1.2 Georgia,'Times New Roman',serif!important;text-decoration:none!important;white-space:nowrap!important}
+.ad-slot-banner{width:min(814px,calc(100% - 36px))!important;max-width:814px!important;margin:18px auto!important;background:#fff!important;border:1px solid #ddd!important}
+.wrap{width:min(850px,calc(100% - 36px))!important}
+.edition{display:flex!important;justify-content:space-between!important;border-radius:0!important;border-width:0 0 1px!important;background:transparent!important;padding:10px 12px!important}
+@media(max-width:700px){.masthead{padding:14px 14px 0!important}.masthead .brand{margin:20px auto!important;font-size:40px!important}.masthead nav.nav{justify-content:flex-start!important}.topline{font-size:8px!important;gap:6px!important}.topline-description{letter-spacing:.08em!important}}
+</style>
 </head>
-<body>
+<body class="evo-home-editorial">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JJ2FSP3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <div class="ecosystem-nav"><div class="ecosystem-nav-inner"><a class="ecosystem-mark" href="../index.html">EVOFORD <span>ECOSYSTEM</span></a><nav aria-label="Evoford ecosystem"><a href="../index.html">EvoSustain</a><a href="../app/evosustainhub.html">Platform Hub</a><a href="a.html?i=aW5kZXguaHRtbA" aria-current="page">News</a></nav></div></div>
 <header class="masthead">
-  <div class="topline"><span>Londres · Reino Unido</span><span>INFORMACIÓN · OPINIÓN · ANÁLISIS</span></div>
+  <div class="topline"><span>Londres · Reino Unido</span><span class="topline-description">INFORMACIÓN · OPINIÓN · ANÁLISIS</span><div class="language-switch language-switch--masthead" aria-label="Idioma"><button type="button" data-language="es" aria-pressed="true" aria-label="Español" title="Español"><span>ES</span></button><button type="button" data-language="en" aria-pressed="false" aria-label="English" title="English"><span>EN</span></button></div></div>
   <a class="brand" href="a.html?i=aW5kZXguaHRtbA">EVOFORD <em>NEWS</em></a>
   <nav class="nav" aria-label="Secciones">
     <a href="a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLWludGVybmFjaW9uYWw">Internacional</a><a href="a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLXBvbGl0aWNh">Política</a><a href="a.html?i=aW5kZXguaHRtbCNzZWN0aW9uLWVjb25vbWlh">Economía</a>
@@ -54,7 +85,7 @@
 </header>
 <div class="ad-slot ad-slot-banner" data-ad-slot="banner" hidden aria-label="Publicidad" style="width:min(814px,calc(100% - 36px));max-width:814px;margin:18px auto;padding:0;box-sizing:border-box"></div>
 <main class="wrap">
-  <div class="edition"><span id="editionLabel">EDICIÓN DIGITAL</span><span id="today"></span><div class="edition-actions"><div class="language-switch" aria-label="Language"><button type="button" data-language="es" aria-pressed="true">ES</button><button type="button" data-language="en" aria-pressed="false">EN</button></div></div></div>
+  <div class="edition"><span id="editionLabel">EDICIÓN DIGITAL</span><span id="today"></span></div>
   <section class="app-install" id="appInstall" aria-label="Aplicación móvil Evoford News" hidden>
     <div><strong>Lee Evoford News como una app</strong><span>Instálala en tu móvil para acceder más rápido.</span></div>
     <button type="button" id="installAppBtn">Instalar app</button>
