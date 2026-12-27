@@ -815,3 +815,165 @@ body.evo-home-editorial .reader-tools {
     padding: 16px 0 0 !important;
   }
 }
+
+
+/* BALANCED FRONT PAGE GRID — 2026-12-27
+   Use a two-region outer layout: the lead-story pair occupies the left region
+   and the latest-news rail occupies the right. The pair itself owns its
+   two-column grid. This avoids relying on display:contents for the article
+   wrapper, which left an empty middle track in production. */
+@media (min-width: 1101px) {
+  html body.evo-home-editorial main.wrap {
+    width: min(1320px, calc(100% - 64px)) !important;
+    max-width: 1320px !important;
+    margin-inline: auto !important;
+  }
+  html body.evo-home-editorial .frontpage {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 16px 0 30px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body.evo-home-editorial .frontpage-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr) !important;
+    gap: 24px !important;
+    align-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body.evo-home-editorial #featuredStory,
+  html body.evo-home-editorial #featuredStory.featured-story,
+  html body.evo-home-editorial #featuredStory.feature-pair-shell {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-pair {
+    display: grid !important;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.55fr) !important;
+    gap: 22px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    align-items: start !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 16px 16px 0 !important;
+    border: 0 !important;
+    border-right: 1px solid #d8d5ce !important;
+    border-bottom: 1px solid #d8d5ce !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-card-image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-card-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 0 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-copy h1 {
+    font-size: clamp(27px, 2.1vw, 34px) !important;
+    line-height: 1.08 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: auto !important;
+  }
+  html body.evo-home-editorial #featuredStory .feature-copy h2 {
+    font-size: clamp(23px, 1.75vw, 29px) !important;
+    line-height: 1.1 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: auto !important;
+  }
+  html body.evo-home-editorial .frontpage-grid > .frontpage-aside {
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 0 18px !important;
+    border: 0 !important;
+    border-left: 1px solid #d8d5ce !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html body.evo-home-editorial .frontpage-aside #latestBriefs {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body.evo-home-editorial .frontpage-aside #latestBriefs > a.brief-link {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(112px, 38%) !important;
+    gap: 12px !important;
+    align-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d8d5ce !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  html body.evo-home-editorial .frontpage-aside .brief-copy {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body.evo-home-editorial .frontpage-aside .brief-thumb {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    overflow: hidden !important;
+  }
+  html body.evo-home-editorial .frontpage-aside .brief-thumb img,
+  html body.evo-home-editorial .frontpage-aside .brief-thumb .story-art {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
