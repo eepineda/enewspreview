@@ -68,7 +68,25 @@
   .app-install .install-dismiss{padding:2px 4px;font-size:18px}
 }
 </style>
-</head>
+
+<link rel="stylesheet" href="assets/preview-cream-editorial.css?v=1">
+<link rel="stylesheet" href="assets/preview-editorial-subscription-redesign.css?v=1">
+<link rel="stylesheet" href="assets/preview-home-newspaper.css?v=1">
+<link rel="stylesheet" href="assets/preview-home-menu-final.css?v=1">
+<style id="preview-production-article-shell">
+/* Match the production masthead while preserving the article renderer and its routes. */
+body.article-page{background:#f7f6f2!important;color:#202020!important}
+body.article-page .ecosystem-bar,body.article-page .ecosystem-nav{background:#fff!important;color:#202020!important;border-bottom:1px solid #ddd!important}
+body.article-page .ecosystem-bar a,body.article-page .ecosystem-nav a{color:#202020!important}
+body.article-page header.masthead{max-width:1060px!important;padding:22px 12px 0!important;background:transparent!important}
+body.article-page header.masthead .topline{display:flex!important;align-items:center!important;gap:16px!important;min-height:34px!important;border-bottom:1px solid #d8d8d8!important;color:#626b75!important}
+body.article-page header.masthead .brand{display:flex!important;width:max-content!important;max-width:100%!important;justify-content:center!important;margin:28px auto 30px!important;color:#102b4e!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(42px,5.2vw,58px)!important;font-weight:900!important;letter-spacing:-.055em!important}
+body.article-page header.masthead .brand em{color:#a52d3a!important}
+body.article-page header.masthead nav.nav{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:4px!important;overflow-x:auto!important;border-top:1px solid #bbb!important;border-bottom:1px solid #ddd!important;padding:9px 0!important;scrollbar-width:none!important}
+body.article-page header.masthead nav.nav a{flex:0 0 auto!important;padding:7px 6px!important;color:#555!important;font:400 11px/1.2 Georgia,'Times New Roman',serif!important;white-space:nowrap!important}
+body.article-page #articleView{background:transparent!important}
+@media(max-width:700px){body.article-page header.masthead{padding:14px 14px 0!important}body.article-page header.masthead .brand{margin:20px auto!important;font-size:40px!important}body.article-page header.masthead nav.nav{justify-content:flex-start!important}}
+</style></head>
 <body class="article-page">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JJ2FSP3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
