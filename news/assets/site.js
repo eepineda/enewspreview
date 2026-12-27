@@ -241,18 +241,29 @@ function renderPublishedArticles(articles) {
   };
   renderOpinionAuthorStories();
 
-  const briefItems=remaining.slice(0,5);
-  const publicationItems=remaining.slice(5,11);
+  const leftItems=remaining.slice(2,5);
+  const centerSecondaryItems=remaining.slice(0,2);
+  const briefItems=remaining.slice(5,10);
+  const publicationItems=remaining.slice(10,16);
   const feature=document.getElementById("featuredStory");
+  const renderHeadline=(a,extraClass="")=>{
+    const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
+    const summary=currentLanguage==="en"?(a.summary_en||""):(a.summary||"");
+    return '<article class="center-secondary-story '+extraClass+'"><a href="'+articleUrl(a)+'" class="center-secondary-image">'+articleImage(a,"feature-image")+'</a><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><h2><a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a></h2><p>'+escapeHtml(summary)+'</p></article>';
+  };
+  const leftRoot=document.getElementById("leftRecentStories");
+  if(leftRoot)leftRoot.innerHTML=leftItems.map((a,i)=>'<article class="left-recent-story"><span class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</span><h3><a href="'+articleUrl(a)+'">'+escapeHtml(currentLanguage==="en"?(a.title_en||a.title):a.title)+'</a></h3><p>'+escapeHtml(currentLanguage==="en"?(a.summary_en||""):(a.summary||""))+'</p></article>').join("")||'<p class="muted">'+(currentLanguage==="en"?"More stories coming soon.":"Más noticias próximamente.")+'</p>';
   if(feature){
-    feature.classList.add("feature-pair-shell");
-    feature.innerHTML='<div class="feature-pair">'+frontStories.map((a,i)=>{
+    const a=frontStories[0];
+    if(a){
       const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
       const summary=currentLanguage==="en"?(a.summary_en||""):(a.summary||"");
       const isBriefing=String(a.category||"").toLowerCase()==="evoford briefing" || String(a.slug||"").includes("evoford-briefing");
-      return '<article class="feature-card'+(i===0?' feature-card-lead':'')+(isBriefing?' feature-card-briefing':'')+'"><a class="feature-card-image" href="'+articleUrl(a)+'">'+articleImage(a,"feature-image")+(!isBriefing&&i===0?'<span class="image-stamp">EVOFORD<br>NEWS</span>':'')+'</a><div class="feature-copy"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div>'+(i===0?'<h1>':'<h2>')+'<a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a>'+(i===0?'</h1>':'</h2>')+'<p class="dek">'+escapeHtml(summary)+'</p><div class="feature-meta"><span>'+tr("author")+' '+escapeHtml(a.author||"EVOFORD NEWS")+'</span><span>'+tr("source")+'</span></div><a class="feature-cta" href="'+articleUrl(a)+'">'+tr("readFeature")+' <b>↗</b></a></div></article>';
-    }).join("")+'</div>';
+      feature.innerHTML='<a class="feature-card-image" href="'+articleUrl(a)+'">'+articleImage(a,"feature-image")+(!isBriefing?'<span class="image-stamp">EVOFORD<br>NEWS</span>':'')+'</a><div class="feature-copy"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><h1><a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a></h1><p class="dek">'+escapeHtml(summary)+'</p><div class="feature-meta"><span>'+tr("author")+' '+escapeHtml(a.author||"EVOFORD NEWS")+'</span><span>'+tr("source")+'</span></div><a class="feature-cta" href="'+articleUrl(a)+'">'+tr("readFeature")+' <b>↗</b></a></div>';
+    }
   }
+  const secondary=document.getElementById("centerSecondary");
+  if(secondary)secondary.innerHTML=centerSecondaryItems.map((a,i)=>renderHeadline(a,i===0?"secondary-lead":"")).join("");
   const briefs=document.getElementById("latestBriefs");
   if(briefs) briefs.innerHTML=briefItems.map((a,i)=>'<a class="brief brief-link" href="'+articleUrl(a)+'"><span class="number">'+String(i+1).padStart(2,"0")+'</span><div class="brief-copy"><span class="brief-category">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</span><b>'+escapeHtml(currentLanguage==="en"?(a.title_en||a.title):a.title)+'</b><p>'+escapeHtml(currentLanguage==="en"?(a.summary_en||""):(a.summary||""))+'</p></div><div class="brief-thumb">'+articleImage(a,"brief-image")+'</div></a>').join("")||'<p class="muted">'+(currentLanguage==="en"?"More stories coming soon.":"Más noticias próximamente.")+'</p>';
   container.innerHTML=publicationItems.map((a,i)=>'<article class="story reveal" style="--delay:'+i*70+'ms"><a class="story-link" href="'+articleUrl(a)+'">'+articleImage(a,"story-image")+
