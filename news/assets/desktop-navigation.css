@@ -808,3 +808,35 @@ body .directory-nav a.directory-subnav {
   text-transform: capitalize !important;
   letter-spacing: 0 !important;
 }
+
+
+/* EVOFORD NEWS — Times-inspired editorial header refinement.
+   Keeps EVOFORD navy/red identity and existing drawer destinations. */
+@media(min-width:761px) and (display-mode:browser){
+ .evo-scrollbar{
+   height:62px; gap:clamp(12px,1.6vw,24px);
+   padding-inline:max(22px,calc((100vw - 1240px)/2));
+   background:#fff;color:#172638;
+   border-bottom:1px solid #d8dde3;box-shadow:0 4px 18px rgba(16,35,55,.10);
+ }
+ .evo-menu-trigger{color:#172638;border-right:1px solid #e1e5e9;padding:12px 15px 12px 2px}
+ .evo-menu-trigger span{background:currentColor}
+ .evo-mini-brand{color:#102b4e;font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:-.7px}
+ .evo-quick-links{flex:1;gap:clamp(9px,1.35vw,20px)}
+ .evo-quick-links a{color:#4e5965;font-family:Georgia,"Times New Roman",serif;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
+ .evo-quick-links a:hover{color:#a9232d}
+ .evo-bar-search{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #dce2e8;border-radius:50%;background:#fff;color:#172638;cursor:pointer}
+ .evo-bar-search:hover{border-color:#a9232d;color:#a9232d}
+ .evo-bar-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+ .evo-bar-account{flex:0 0 auto;padding:9px 12px;border:1px solid #a9232d;background:#a9232d;color:#fff;text-decoration:none;font:700 10px/1 Arial,sans-serif;white-space:nowrap}
+ .evo-bar-account:hover{background:#84212b;border-color:#84212b}
+ .evo-bar-languages{display:flex;align-items:center;gap:4px;padding-left:10px;border-left:1px solid #e1e5e9}
+ .evo-bar-languages button{border:0;background:transparent;color:#687585;padding:7px 5px;font:800 10px/1 Arial,sans-serif;cursor:pointer}
+ .evo-bar-languages button[aria-pressed=true]{color:#102b4e;text-decoration:underline;text-decoration-color:#a9232d;text-underline-offset:5px}
+ .evo-drawer{width:min(370px,88vw);padding:27px 30px;background:#fff;color:#172638;border-right:1px solid #dce2e8}
+ .evo-drawer-head{border-bottom:2px solid #102b4e}
+ .evo-drawer-links a{padding:12px 2px;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:600;text-transform:none}
+ .evo-drawer-links a:hover{padding-left:8px;color:#a9232d}
+ .evo-drawer-search{border-radius:2px;background:#f7f8f9}
+}
+@media(prefers-reduced-motion:reduce){.evo-scrollbar,.evo-drawer{transition:none!important}}
