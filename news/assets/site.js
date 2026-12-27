@@ -241,10 +241,16 @@ function renderPublishedArticles(articles) {
   };
   renderOpinionAuthorStories();
 
-  const leftItems=remaining.slice(2,5);
-  const centerSecondaryItems=remaining.slice(0,2);
-  const briefItems=remaining.slice(5,10);
-  const publicationItems=remaining.slice(10,16);
+  // Always fill the three-column front page. If the newsroom has not explicitly
+  // marked a lead story, use the newest published article as the lead instead
+  // of leaving the entire centre column empty.
+  const leadStory=frontStories[0]||remaining[0]||null;
+  const remainingForLayout=frontStories.length?remaining:remaining.slice(1);
+  const layoutStories=frontStories.slice(1,2).concat(remainingForLayout);
+  const leftItems=layoutStories.slice(2,5);
+  const centerSecondaryItems=layoutStories.slice(0,2);
+  const briefItems=layoutStories.slice(5,10);
+  const publicationItems=layoutStories.slice(10,16);
   const feature=document.getElementById("featuredStory");
   const renderHeadline=(a,extraClass="")=>{
     const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
@@ -254,7 +260,7 @@ function renderPublishedArticles(articles) {
   const leftRoot=document.getElementById("leftRecentStories");
   if(leftRoot)leftRoot.innerHTML=leftItems.map((a,i)=>'<article class="left-recent-story"><span class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</span><h3><a href="'+articleUrl(a)+'">'+escapeHtml(currentLanguage==="en"?(a.title_en||a.title):a.title)+'</a></h3><p>'+escapeHtml(currentLanguage==="en"?(a.summary_en||""):(a.summary||""))+'</p></article>').join("")||'<p class="muted">'+(currentLanguage==="en"?"More stories coming soon.":"Más noticias próximamente.")+'</p>';
   if(feature){
-    const a=frontStories[0];
+    const a=leadStory;
     if(a){
       const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
       const summary=currentLanguage==="en"?(a.summary_en||""):(a.summary||"");
