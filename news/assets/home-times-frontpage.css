@@ -418,3 +418,206 @@ body.evo-home-editorial .reader-tools {
     object-fit:cover !important;
   }
 }
+
+/* Newspaper reference correction: fixed editorial canvas and balanced 3-column grid. */
+@media (min-width: 1100px) {
+  body.evo-home-editorial .frontpage {
+    width: min(1024px, calc(100% - 40px)) !important;
+    max-width: 1024px !important;
+    margin: 18px auto 30px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.evo-home-editorial .frontpage-grid {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: 220px minmax(0, 438px) 330px !important;
+    gap: 18px !important;
+    align-items: start !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  body.evo-home-editorial #featuredStory.feature-pair-shell,
+  body.evo-home-editorial #featuredStory .feature-pair {
+    display: contents !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 220px !important;
+    padding: 0 16px 14px 0 !important;
+    border-right: 1px solid #d8dde3 !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card:first-child .feature-card-image {
+    display: none !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card:first-child .feature-copy h1 {
+    margin-top: 0 !important;
+    font-size: 28px !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.025em !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 438px !important;
+    padding: 0 16px 14px 0 !important;
+    border-right: 1px solid #d8dde3 !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card:nth-child(2) .feature-card-image {
+    display: block !important;
+    width: 100% !important;
+    height: 292px !important;
+    max-height: 292px !important;
+    aspect-ratio: 3 / 2 !important;
+    overflow: hidden !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card-image img,
+  body.evo-home-editorial #featuredStory .feature-card-image .story-art {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+  }
+  body.evo-home-editorial #featuredStory .feature-card:nth-child(2) .feature-copy h2 {
+    font-size: 23px !important;
+    line-height: 1.12 !important;
+  }
+  body.evo-home-editorial .frontpage-aside {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: 330px !important;
+    max-width: 330px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+  }
+  body.evo-home-editorial .frontpage-aside .aside-heading {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 0 0 10px !important;
+    border-bottom: 1px solid #d8dde3 !important;
+  }
+  body.evo-home-editorial .frontpage-aside #latestBriefs {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-link {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 140px !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 104px !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    align-items: start !important;
+    border-bottom: 1px dashed #c9cdd2 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-copy {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    overflow-wrap: break-word !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-link .number {
+    display: none !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-category {
+    display: block !important;
+    margin: 0 0 4px !important;
+    color: #a9232d !important;
+    font: 700 10px/1.2 Arial, sans-serif !important;
+    text-transform: uppercase !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-link b {
+    display: block !important;
+    margin: 0 !important;
+    color: #102b4e !important;
+    font: 700 16px/1.13 Georgia, "Times New Roman", serif !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-link p {
+    display: block !important;
+    margin: 5px 0 0 !important;
+    color: #596574 !important;
+    font: 11px/1.3 Georgia, "Times New Roman", serif !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-thumb {
+    display: block !important;
+    position: relative !important;
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+    height: 104px !important;
+    min-height: 104px !important;
+    max-height: 104px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-thumb img,
+  body.evo-home-editorial .frontpage-aside .brief-thumb .story-art {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+@media (min-width: 701px) and (max-width: 1099px) {
+  body.evo-home-editorial .frontpage {
+    width: calc(100% - 36px) !important;
+    max-width: 900px !important;
+    margin: 18px auto 28px !important;
+  }
+  body.evo-home-editorial .frontpage-grid {
+    display: grid !important;
+    grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.4fr) !important;
+    gap: 16px !important;
+  }
+  body.evo-home-editorial .frontpage-aside {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.evo-home-editorial .frontpage-aside .brief-link {
+    grid-template-columns:minmax(0, 1fr) 140px !important;
+  }
+}
