@@ -1,749 +1,199 @@
-/* EVOFORD NEWS — final authoritative Times-style front-page grid.
-   Desktop: left 3 text-only recent stories; centre: 1 lead + 2 stories;
-   right: 5 latest stories with thumbnails. This file is loaded last on purpose. */
-@media screen {
-  html body.evo-home-editorial main.wrap {
-    display:block!important;
-    width:min(1320px,calc(100% - 56px))!important;
-    max-width:1320px!important;
-    min-width:0!important;
-    margin:0 auto!important;
-    padding:0!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage {
-    display:block!important;
-    width:100%!important;
-    max-width:none!important;
-    margin:18px 0 34px!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    background:#fff!important;
-    overflow:visible!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-top {
-    display:flex!important;
-    justify-content:space-between!important;
-    align-items:center!important;
-    margin:0 0 16px!important;
-    padding:12px 0!important;
-    border-top:2px solid #111!important;
-    border-bottom:1px solid #d3d3d3!important;
-  }
-  html body.evo-home-editorial .frontpage-grid {
-    display:grid!important;
-    grid-template-columns:minmax(205px,.88fr) minmax(0,1.62fr) minmax(275px,1.12fr)!important;
-    grid-template-rows:auto!important;
-    align-items:start!important;
-    gap:22px!important;
-    width:100%!important;
-    min-width:0!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid>.frontpage-left {
-    display:block!important;grid-column:1!important;grid-row:1!important;
-    width:auto!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 18px 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;
-    box-sizing:border-box!important;overflow:visible!important;
-  }
-  html body.evo-home-editorial .frontpage-left-heading {
-    display:block!important;margin:0 0 8px!important;padding:0 0 10px!important;
-    border-bottom:1px solid #c9cdd2!important;color:#596574!important;
-    font:700 10px/1.2 Arial,sans-serif!important;letter-spacing:.14em!important;
-  }
-  html body.evo-home-editorial #leftRecentStories {
-    display:block!important;width:100%!important;min-width:0!important;
-  }
-  html body.evo-home-editorial #leftRecentStories .left-recent-story {
-    display:block!important;width:100%!important;min-width:0!important;
-    margin:0!important;padding:12px 0!important;
-    border:0!important;border-bottom:1px dashed #c9cdd2!important;
-    border-radius:0!important;background:#fff!important;box-shadow:none!important;
-  }
-  html body.evo-home-editorial #leftRecentStories .left-recent-story .kicker {
-    display:block!important;margin:0 0 5px!important;color:#a9232d!important;
-    font:700 9px/1.2 Arial,sans-serif!important;letter-spacing:.09em!important;
-  }
-  html body.evo-home-editorial #leftRecentStories .left-recent-story h3 {
-    display:block!important;margin:0 0 6px!important;
-    font:700 clamp(17px,1.35vw,20px)/1.16 Georgia,"Times New Roman",serif!important;
-    letter-spacing:-.02em!important;overflow-wrap:break-word!important;word-break:normal!important;
-  }
-  html body.evo-home-editorial #leftRecentStories .left-recent-story h3 a {
-    color:#111!important;text-decoration:none!important;
-  }
-  html body.evo-home-editorial #leftRecentStories .left-recent-story h3 a:hover {color:#a9232d!important}
-  html body.evo-home-editorial #leftRecentStories .left-recent-story p {
-    display:block!important;margin:0!important;color:#414141!important;
-    font:13px/1.45 Georgia,"Times New Roman",serif!important;
-  }
-
-  html body.evo-home-editorial .frontpage-grid>.frontpage-center {
-    display:grid!important;grid-column:2!important;grid-row:1!important;
-    grid-template-columns:minmax(0,1fr)!important;gap:0!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 18px 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;
-    box-sizing:border-box!important;overflow:visible!important;
-  }
-  html body.evo-home-editorial #featuredStory.featured-story {
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-    grid-column:1!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 0 16px!important;
-    border:0!important;border-bottom:1px solid #c9cdd2!important;
-    border-radius:0!important;background:#fff!important;box-shadow:none!important;
-    overflow:visible!important;box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-card-image {
-    display:block!important;position:relative!important;width:100%!important;
-    height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-card-image img {
-    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-  }
-  html body.evo-home-editorial #featuredStory .image-stamp {display:none!important}
-  html body.evo-home-editorial #featuredStory .feature-copy {
-    display:block!important;width:100%!important;min-width:0!important;
-    padding:10px 0 0!important;box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-copy .kicker {
-    color:#a9232d!important;font:700 9px/1.2 Arial,sans-serif!important;letter-spacing:.1em!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-copy h1 {
-    display:block!important;max-width:none!important;margin:6px 0 8px!important;
-    color:#111!important;font:700 clamp(25px,2.1vw,34px)/1.08 Georgia,"Times New Roman",serif!important;
-    letter-spacing:-.025em!important;overflow-wrap:break-word!important;word-break:normal!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-copy h1 a {color:#111!important;text-decoration:none!important}
-  html body.evo-home-editorial #featuredStory .feature-copy .dek {
-    margin:0!important;color:#414141!important;font:14px/1.48 Georgia,"Times New Roman",serif!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-meta {
-    display:flex!important;flex-wrap:wrap!important;gap:5px 12px!important;
-    margin-top:10px!important;color:#687585!important;font:10px/1.3 Arial,sans-serif!important;
-  }
-  html body.evo-home-editorial #featuredStory .feature-cta {display:none!important}
-
-  html body.evo-home-editorial #centerSecondary.center-secondary {
-    display:grid!important;grid-column:1!important;grid-row:2!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:16px!important;width:100%!important;min-width:0!important;
-    margin:14px 0 0!important;padding:0!important;
-  }
-  html body.evo-home-editorial #centerSecondary .center-secondary-story {
-    display:flex!important;flex-direction:column!important;min-width:0!important;
-    margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;
-  }
-  html body.evo-home-editorial #centerSecondary .center-secondary-image {
-    display:block!important;width:100%!important;aspect-ratio:16/9!important;overflow:hidden!important;
-  }
-  html body.evo-home-editorial #centerSecondary .center-secondary-image img {
-    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-  }
-  html body.evo-home-editorial #centerSecondary .kicker {
-    margin:8px 0 4px!important;color:#a9232d!important;font:700 9px/1.2 Arial,sans-serif!important;letter-spacing:.08em!important;
-  }
-  html body.evo-home-editorial #centerSecondary h2 {
-    margin:0 0 6px!important;font:700 clamp(17px,1.45vw,21px)/1.14 Georgia,"Times New Roman",serif!important;letter-spacing:-.02em!important;
-  }
-  html body.evo-home-editorial #centerSecondary h2 a {color:#111!important;text-decoration:none!important}
-  html body.evo-home-editorial #centerSecondary p {
-    margin:0!important;color:#414141!important;font:12px/1.42 Georgia,"Times New Roman",serif!important;
-  }
-
-  html body.evo-home-editorial .frontpage-grid>.frontpage-aside {
-    display:block!important;grid-column:3!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0!important;border:0!important;
-    background:#fff!important;box-sizing:border-box!important;overflow:visible!important;
-  }
-  html body.evo-home-editorial .frontpage-aside .aside-heading {
-    display:flex!important;justify-content:space-between!important;gap:10px!important;
-    margin:0!important;padding:0 0 9px!important;border:0!important;border-bottom:1px solid #c9cdd2!important;
-    color:#596574!important;font:700 9px/1.2 Arial,sans-serif!important;letter-spacing:.12em!important;
-  }
-  html body.evo-home-editorial #latestBriefs {display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
-  html body.evo-home-editorial #latestBriefs>a.brief-link {
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(108px,39%)!important;
-    align-items:start!important;gap:12px!important;width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:12px 0!important;border:0!important;border-bottom:1px dashed #c9cdd2!important;
-    border-radius:0!important;background:#fff!important;box-shadow:none!important;box-sizing:border-box!important;overflow:hidden!important;
-  }
-  html body.evo-home-editorial #latestBriefs .number {display:none!important}
-  html body.evo-home-editorial #latestBriefs .brief-copy {display:block!important;min-width:0!important}
-  html body.evo-home-editorial #latestBriefs .brief-category {
-    display:block!important;margin:0 0 4px!important;color:#a9232d!important;
-    font:700 9px/1.2 Arial,sans-serif!important;letter-spacing:.08em!important;
-  }
-  html body.evo-home-editorial #latestBriefs .brief-copy b {
-    display:block!important;margin:0!important;color:#111!important;
-    font:700 clamp(15px,1.15vw,18px)/1.15 Georgia,"Times New Roman",serif!important;
-  }
-  html body.evo-home-editorial #latestBriefs .brief-copy p {
-    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
-    overflow:hidden!important;margin:5px 0 0!important;color:#596574!important;font:11px/1.35 Georgia,"Times New Roman",serif!important;
-  }
-  html body.evo-home-editorial #latestBriefs .brief-thumb {
-    display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:none!important;
-    height:auto!important;aspect-ratio:4/3!important;overflow:hidden!important;
-  }
-  html body.evo-home-editorial #latestBriefs .brief-thumb img {
-    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-  }
+/* EVOFORD NEWS — authoritative Sunday Times-inspired homepage layout.
+   Desktop: text-only left column / lead + two stories / five illustrated latest stories.
+   Mobile: stack the same content without hiding any stories. */
+:root { --evo-ink:#171717; --evo-navy:#102b4e; --evo-red:#a9232d; --evo-muted:#596574; --evo-rule:#d4d4d4; }
+html body.evo-home-editorial main.wrap {
+  display:block!important; width:min(1320px,calc(100% - 48px))!important;
+  max-width:1320px!important; min-width:0!important; margin:0 auto!important;
+  padding:0!important; box-sizing:border-box!important;
 }
-@media screen and (min-width:761px) and (max-width:1100px) {
-  html body.evo-home-editorial main.wrap {width:calc(100% - 36px)!important;max-width:1100px!important}
-  html body.evo-home-editorial .frontpage-grid {
-    grid-template-columns:minmax(145px,.86fr) minmax(0,1.5fr) minmax(205px,1fr)!important;gap:14px!important;
-  }
-  html body.evo-home-editorial .frontpage-grid>.frontpage-left {grid-column:1!important;grid-row:1!important;padding-right:10px!important}
-  html body.evo-home-editorial .frontpage-grid>.frontpage-center {grid-column:2!important;grid-row:1!important;padding-right:10px!important}
-  html body.evo-home-editorial .frontpage-grid>.frontpage-aside {grid-column:3!important;grid-row:1!important;margin-top:0!important;padding-top:0!important;border-top:0!important}
-  html body.evo-home-editorial #latestBriefs>a.brief-link {grid-template-columns:minmax(0,1fr) 82px!important;gap:8px!important}
-  html body.evo-home-editorial #latestBriefs .brief-copy b {font-size:14px!important}
-  html body.evo-home-editorial #latestBriefs .brief-copy p {display:none!important}
+html body.evo-home-editorial .frontpage {
+  display:block!important; width:100%!important; max-width:none!important;
+  margin:18px 0 32px!important; padding:0!important; border:0!important;
+  border-radius:0!important; background:#fff!important; box-shadow:none!important;
+  box-sizing:border-box!important;
 }
-@media screen and (max-width:760px) {
-  html body.evo-home-editorial main.wrap {width:calc(100% - 28px)!important}
-  html body.evo-home-editorial .frontpage-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
-  html body.evo-home-editorial .frontpage-grid>.frontpage-left,
-  html body.evo-home-editorial .frontpage-grid>.frontpage-center,
-  html body.evo-home-editorial .frontpage-grid>.frontpage-aside {
-    grid-column:1!important;grid-row:auto!important;width:100%!important;padding:0!important;
-    border:0!important;border-bottom:1px solid #d8d5ce!important;
-  }
-  html body.evo-home-editorial #centerSecondary.center-secondary {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  html body.evo-home-editorial #latestBriefs>a.brief-link {grid-template-columns:minmax(0,1fr) 112px!important}
+html body.evo-home-editorial .frontpage-top {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  min-height:42px!important; margin:0 0 16px!important; padding:0 0 10px!important;
+  border-top:2px solid #222!important; border-bottom:1px solid var(--evo-rule)!important;
 }
-@media screen and (max-width:480px) {
-  html body.evo-home-editorial #centerSecondary.center-secondary {grid-template-columns:minmax(0,1fr)!important}
-  html body.evo-home-editorial #latestBriefs>a.brief-link {grid-template-columns:minmax(0,1fr) 104px!important}
+html body.evo-home-editorial .frontpage-top .kicker {
+  color:var(--evo-red)!important; font:800 10px/1.2 Arial,sans-serif!important;
+  letter-spacing:.13em!important;
 }
-
-
-/* EVOFORD NEWS — corrective desktop composition, based on the supplied Sunday Times reference.
-   Reset the page canvas first: a narrow inherited body/wrap was squeezing the centre column to zero. */
-@media screen and (min-width: 761px) {
-  html, body {
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:none!important;
-    margin:0!important;
-    overflow-x:hidden!important;
-  }
-  body.evo-home-editorial main.wrap {
-    display:block!important;
-    width:min(1240px,calc(100vw - 64px))!important;
-    min-width:0!important;
-    max-width:1240px!important;
-    margin:0 auto!important;
-    padding:0!important;
-    box-sizing:border-box!important;
-  }
-  body.evo-home-editorial .frontpage {
-    width:100%!important;
-    max-width:none!important;
-    margin:18px 0 34px!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    background:#fff!important;
-  }
-  body.evo-home-editorial .frontpage-grid {
-    display:grid!important;
-    grid-template-columns:minmax(190px,.82fr) minmax(0,1.62fr) minmax(250px,1.12fr)!important;
-    grid-template-rows:auto!important;
-    align-items:start!important;
-    gap:20px!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  body.evo-home-editorial .frontpage-grid > .frontpage-left {
-    display:block!important;grid-column:1!important;grid-row:1!important;
-    width:auto!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 16px 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;
-    box-sizing:border-box!important;
-  }
-  body.evo-home-editorial #leftRecentStories {display:block!important;width:100%!important;min-width:0!important}
-  body.evo-home-editorial #leftRecentStories > :nth-child(n+4) {display:none!important}
-  body.evo-home-editorial .frontpage-grid > .frontpage-center {
-    display:grid!important;grid-column:2!important;grid-row:1!important;
-    grid-template-columns:minmax(0,1fr)!important;align-content:start!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 16px 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;
-    box-sizing:border-box!important;
-  }
-  body.evo-home-editorial #featuredStory.featured-story {
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-    grid-column:1!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 0 15px!important;
-    border:0!important;border-bottom:1px solid #d0d0d0!important;
-    border-radius:0!important;background:#fff!important;box-shadow:none!important;
-    overflow:visible!important;
-  }
-  body.evo-home-editorial #featuredStory .feature-card-image {
-    display:block!important;width:100%!important;height:auto!important;
-    aspect-ratio:16/9!important;overflow:hidden!important;
-  }
-  body.evo-home-editorial #featuredStory .feature-card-image img {
-    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-  }
-  body.evo-home-editorial #featuredStory .feature-copy {width:100%!important;min-width:0!important;padding:10px 0 0!important}
-  body.evo-home-editorial #featuredStory .feature-copy h1 {
-    max-width:none!important;color:#102b4e!important;
-    font:700 clamp(25px,2.15vw,34px)/1.08 Georgia,"Times New Roman",serif!important;
-    letter-spacing:-.025em!important;overflow-wrap:normal!important;
-  }
-  body.evo-home-editorial #featuredStory .feature-copy h1 a {color:#102b4e!important;text-decoration:none!important}
-  body.evo-home-editorial #centerSecondary.center-secondary {
-    display:grid!important;grid-column:1!important;grid-row:2!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:14px!important;width:100%!important;min-width:0!important;
-    margin:14px 0 0!important;padding:0!important;
-  }
-  body.evo-home-editorial #centerSecondary .center-secondary-story {display:flex!important;flex-direction:column!important;min-width:0!important}
-  body.evo-home-editorial #centerSecondary .center-secondary-image {display:block!important;width:100%!important;aspect-ratio:16/9!important;overflow:hidden!important}
-  body.evo-home-editorial #centerSecondary .center-secondary-image img {display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-  body.evo-home-editorial .frontpage-grid > .frontpage-aside {
-    display:block!important;grid-column:3!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0!important;border:0!important;
-    background:#fff!important;box-sizing:border-box!important;
-  }
-  body.evo-home-editorial #latestBriefs {display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
-  body.evo-home-editorial #latestBriefs > a.brief-link {
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(105px,38%)!important;
-    align-items:start!important;gap:11px!important;width:100%!important;min-width:0!important;
-    max-width:none!important;margin:0!important;padding:11px 0!important;
-    border:0!important;border-bottom:1px dashed #c9cdd2!important;border-radius:0!important;
-    background:#fff!important;box-shadow:none!important;box-sizing:border-box!important;
-  }
-  body.evo-home-editorial #latestBriefs > a.brief-link:nth-child(n+6) {display:none!important}
-  body.evo-home-editorial #latestBriefs .brief-copy {display:block!important;min-width:0!important}
-  body.evo-home-editorial #latestBriefs .brief-copy b {
-    display:block!important;color:#111!important;
-    font:700 clamp(15px,1.12vw,18px)/1.15 Georgia,"Times New Roman",serif!important;
-  }
-  body.evo-home-editorial #latestBriefs .brief-thumb {
-    display:block!important;width:100%!important;min-width:0!important;
-    height:auto!important;aspect-ratio:4/3!important;overflow:hidden!important;
-  }
-  body.evo-home-editorial #latestBriefs .brief-thumb img {
-    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-  }
+html body.evo-home-editorial .frontpage-top .live-mark {
+  color:var(--evo-muted)!important; font:700 9px/1.2 Arial,sans-serif!important;
+  letter-spacing:.1em!important;
+}
+html body.evo-home-editorial .frontpage-grid {
+  display:grid!important; grid-template-columns:minmax(0,.92fr) minmax(0,1.72fr) minmax(0,1.12fr)!important;
+  align-items:start!important; gap:18px!important; width:100%!important;
+  min-width:0!important; margin:0!important; padding:0!important;
+}
+html body.evo-home-editorial .frontpage-grid > .frontpage-left,
+html body.evo-home-editorial .frontpage-grid > .frontpage-center,
+html body.evo-home-editorial .frontpage-grid > .frontpage-aside {
+  display:block!important; grid-row:1!important; grid-column:auto!important;
+  width:auto!important; min-width:0!important; max-width:none!important;
+  margin:0!important; padding:0 14px 0 0!important; border:0!important;
+  border-right:1px solid #dedede!important; border-radius:0!important;
+  background:#fff!important; box-shadow:none!important; box-sizing:border-box!important;
+}
+html body.evo-home-editorial .frontpage-grid > .frontpage-aside {
+  padding-right:0!important; border-right:0!important;
+}
+html body.evo-home-editorial .frontpage-left-heading {
+  margin:0 0 5px!important; color:#222!important;
+  font:600 12px/1.2 Arial,sans-serif!important; letter-spacing:.04em!important;
+}
+html body.evo-home-editorial #leftRecentStories { display:block!important; min-width:0!important; }
+html body.evo-home-editorial #leftRecentStories .left-recent-story {
+  display:block!important; margin:0!important; padding:12px 0!important;
+  border:0!important; border-bottom:1px dashed #ccc!important; background:#fff!important;
+}
+html body.evo-home-editorial #leftRecentStories .left-recent-story:first-child { padding-top:0!important; }
+html body.evo-home-editorial #leftRecentStories .left-recent-story .kicker,
+html body.evo-home-editorial #centerSecondary .kicker {
+  display:block!important; margin:0 0 5px!important; color:#527da9!important;
+  font:800 9px/1.3 Arial,sans-serif!important; letter-spacing:.08em!important;
+}
+html body.evo-home-editorial #leftRecentStories .left-recent-story h3 {
+  margin:0 0 7px!important; color:#111!important;
+  font:700 clamp(16px,1.35vw,21px)/1.13 Georgia,"Times New Roman",serif!important;
+}
+html body.evo-home-editorial #leftRecentStories .left-recent-story h3 a,
+html body.evo-home-editorial #centerSecondary h2 a,
+html body.evo-home-editorial #featuredStory h1 a {
+  color:inherit!important; text-decoration:none!important;
+}
+html body.evo-home-editorial #leftRecentStories .left-recent-story p {
+  margin:0!important; color:#333!important;
+  font:13px/1.42 Georgia,"Times New Roman",serif!important;
+}
+html body.evo-home-editorial .frontpage-center {
+  display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+}
+html body.evo-home-editorial #featuredStory.featured-story {
+  display:block!important; grid-column:1!important; grid-row:1!important;
+  width:100%!important; min-width:0!important; margin:0!important; padding:0 0 14px!important;
+  overflow:visible!important; border:0!important; border-bottom:1px dashed #ccc!important;
+  border-radius:0!important; background:#fff!important; box-shadow:none!important;
+}
+html body.evo-home-editorial #featuredStory > .feature-card-image {
+  display:block!important; position:relative!important; width:100%!important;
+  aspect-ratio:16/9!important; min-height:0!important; overflow:hidden!important;
+  background:#eee!important;
+}
+html body.evo-home-editorial #featuredStory > .feature-card-image img {
+  display:block!important; width:100%!important; height:100%!important; object-fit:cover!important;
+}
+html body.evo-home-editorial #featuredStory .image-stamp { display:none!important; }
+html body.evo-home-editorial #featuredStory .feature-copy {
+  display:block!important; width:100%!important; min-width:0!important; padding:9px 0 0!important;
+}
+html body.evo-home-editorial #featuredStory .feature-copy .kicker {
+  margin:0 0 5px!important; color:#527da9!important;
+  font:800 9px/1.3 Arial,sans-serif!important; letter-spacing:.08em!important;
+}
+html body.evo-home-editorial #featuredStory .feature-copy h1 {
+  max-width:none!important; margin:5px 0 8px!important; color:#111!important;
+  font:700 clamp(23px,2vw,31px)/1.08 Georgia,"Times New Roman",serif!important;
+  letter-spacing:-.02em!important;
+}
+html body.evo-home-editorial #featuredStory .feature-copy .dek {
+  margin:0!important; color:#333!important;
+  font:14px/1.45 Georgia,"Times New Roman",serif!important;
+}
+html body.evo-home-editorial #featuredStory .feature-meta,
+html body.evo-home-editorial #featuredStory .feature-cta { display:none!important; }
+html body.evo-home-editorial #centerSecondary.center-secondary {
+  display:grid!important; grid-column:1!important; grid-row:2!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:14px!important;
+  width:100%!important; min-width:0!important; margin:14px 0 0!important; padding:0!important;
+}
+html body.evo-home-editorial #centerSecondary .center-secondary-story {
+  display:flex!important; flex-direction:column!important; min-width:0!important;
+  margin:0!important; padding:0!important; border:0!important; background:#fff!important;
+}
+html body.evo-home-editorial #centerSecondary .center-secondary-image {
+  display:block!important; width:100%!important; aspect-ratio:16/9!important;
+  overflow:hidden!important; margin:0 0 7px!important;
+}
+html body.evo-home-editorial #centerSecondary .center-secondary-image img {
+  display:block!important; width:100%!important; height:100%!important; object-fit:cover!important;
+}
+html body.evo-home-editorial #centerSecondary .center-secondary-story h2 {
+  margin:4px 0 6px!important; color:#111!important;
+  font:700 clamp(15px,1.25vw,19px)/1.13 Georgia,"Times New Roman",serif!important;
+}
+html body.evo-home-editorial #centerSecondary .center-secondary-story p {
+  margin:0!important; color:#333!important; font:12px/1.4 Georgia,"Times New Roman",serif!important;
+}
+html body.evo-home-editorial .frontpage-aside .aside-heading {
+  display:none!important;
+}
+html body.evo-home-editorial #latestBriefs {
+  display:block!important; width:100%!important; min-width:0!important; margin:0!important; padding:0!important;
+}
+html body.evo-home-editorial #latestBriefs > a.brief-link {
+  display:grid!important; grid-template-columns:minmax(0,1fr) minmax(100px,39%)!important;
+  align-items:start!important; gap:10px!important; width:100%!important; min-width:0!important;
+  margin:0!important; padding:0 0 12px!important; border:0!important;
+  border-bottom:1px dashed #ccc!important; border-radius:0!important;
+  background:#fff!important; box-shadow:none!important; text-decoration:none!important;
+}
+html body.evo-home-editorial #latestBriefs > a.brief-link + a.brief-link { padding-top:12px!important; }
+html body.evo-home-editorial #latestBriefs .number { display:none!important; }
+html body.evo-home-editorial #latestBriefs .brief-copy { display:block!important; min-width:0!important; }
+html body.evo-home-editorial #latestBriefs .brief-category {
+  display:block!important; margin:0 0 4px!important; color:var(--evo-red)!important;
+  font:800 9px/1.3 Arial,sans-serif!important; letter-spacing:.06em!important;
+}
+html body.evo-home-editorial #latestBriefs .brief-copy b {
+  display:block!important; color:#111!important;
+  font:700 clamp(15px,1.18vw,18px)/1.13 Georgia,"Times New Roman",serif!important;
+}
+html body.evo-home-editorial #latestBriefs .brief-copy p { display:none!important; }
+html body.evo-home-editorial #latestBriefs .brief-thumb {
+  display:block!important; width:100%!important; aspect-ratio:4/3!important;
+  min-width:0!important; overflow:hidden!important;
+}
+html body.evo-home-editorial #latestBriefs .brief-thumb img {
+  display:block!important; width:100%!important; height:100%!important; object-fit:cover!important;
 }
 @media screen and (min-width:761px) and (max-width:1050px) {
-  body.evo-home-editorial main.wrap {width:calc(100vw - 36px)!important}
-  body.evo-home-editorial .frontpage-grid {
-    grid-template-columns:minmax(150px,.82fr) minmax(0,1.55fr) minmax(205px,1.1fr)!important;
-    gap:13px!important;
-  }
-  body.evo-home-editorial .frontpage-grid > .frontpage-left {padding-right:10px!important}
-  body.evo-home-editorial .frontpage-grid > .frontpage-center {padding-right:10px!important}
+  html body.evo-home-editorial main.wrap { width:calc(100% - 32px)!important; }
+  html body.evo-home-editorial .frontpage-grid { grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr) minmax(0,1fr)!important; gap:11px!important; }
+  html body.evo-home-editorial .frontpage-grid > .frontpage-left,
+  html body.evo-home-editorial .frontpage-grid > .frontpage-center { padding-right:9px!important; }
+  html body.evo-home-editorial #leftRecentStories .left-recent-story h3 { font-size:15px!important; }
+  html body.evo-home-editorial #leftRecentStories .left-recent-story p { font-size:11px!important; }
+  html body.evo-home-editorial #featuredStory .feature-copy h1 { font-size:22px!important; }
+  html body.evo-home-editorial #featuredStory .feature-copy .dek { font-size:12px!important; }
+  html body.evo-home-editorial #centerSecondary .center-secondary-story h2 { font-size:14px!important; }
+  html body.evo-home-editorial #latestBriefs > a.brief-link { grid-template-columns:minmax(0,1fr) minmax(62px,34%)!important; gap:6px!important; }
+  html body.evo-home-editorial #latestBriefs .brief-copy b { font-size:13px!important; }
 }
 @media screen and (max-width:760px) {
-  html, body {width:100%!important;max-width:none!important}
-  body.evo-home-editorial main.wrap {width:calc(100vw - 28px)!important;max-width:none!important;margin-inline:auto!important}
-  body.evo-home-editorial .frontpage-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
-  body.evo-home-editorial .frontpage-grid > .frontpage-left,
-  body.evo-home-editorial .frontpage-grid > .frontpage-center,
-  body.evo-home-editorial .frontpage-grid > .frontpage-aside {
-    grid-column:1!important;grid-row:auto!important;width:100%!important;
-    min-width:0!important;padding:0 0 14px!important;border:0!important;
-    border-bottom:1px solid #d8d8d8!important;
-  }
-  body.evo-home-editorial #centerSecondary.center-secondary {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media screen and (max-width:480px) {
-  body.evo-home-editorial #centerSecondary.center-secondary {grid-template-columns:minmax(0,1fr)!important}
-}
-
-
-/* FINAL EDITORIAL SHELL — Sunday Times-inspired structure, EVOFORD identity.
-   This block is intentionally last: it neutralises older experimental layouts. */
-@media screen and (min-width:761px) {
-  body.evo-home-editorial {background:#fff!important;color:#171717!important;font-family:Georgia,"Times New Roman",serif!important}
-  body.evo-home-editorial .ecosystem-nav {
-    display:block!important;width:100%!important;min-height:44px!important;
-    margin:0!important;padding:0!important;background:#080808!important;color:#fff!important;
-    border:0!important;box-shadow:none!important;
-  }
-  body.evo-home-editorial .ecosystem-nav-inner {
-    display:flex!important;align-items:center!important;justify-content:space-between!important;
-    width:min(1400px,calc(100% - 48px))!important;max-width:1400px!important;
-    min-height:44px!important;margin:0 auto!important;padding:0!important;gap:24px!important;
-  }
-  body.evo-home-editorial .ecosystem-mark {
-    flex:0 0 auto!important;color:#fff!important;font:700 15px/1 Georgia,serif!important;
-    letter-spacing:.015em!important;text-decoration:none!important;
-  }
-  body.evo-home-editorial .ecosystem-mark span {color:#c8c8c8!important;font:10px/1 Arial,sans-serif!important;letter-spacing:.12em!important}
-  body.evo-home-editorial .ecosystem-nav nav {
-    display:flex!important;align-items:center!important;gap:0!important;margin-left:auto!important;
-  }
-  body.evo-home-editorial .ecosystem-nav nav a {
-    display:flex!important;align-items:center!important;min-height:44px!important;padding:0 15px!important;
-    border:0!important;border-left:1px solid #333!important;border-radius:0!important;
-    background:transparent!important;color:#f2f2f2!important;
-    font:700 10px/1 Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;
-    text-decoration:none!important;
-  }
-  body.evo-home-editorial .ecosystem-nav nav a[aria-current=page] {color:#fff!important;border-bottom:2px solid #b12b36!important}
-  body.evo-home-editorial .home-account-strip {background:#080808!important;color:#fff!important}
-  body.evo-home-editorial .home-account-strip__inner {
-    width:min(1400px,calc(100% - 48px))!important;max-width:1400px!important;
-    min-height:38px!important;margin:0 auto!important;padding:0!important;
-    display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;
-    border:0!important;
-  }
-  body.evo-home-editorial .home-account-strip__inner a {
-    min-height:28px!important;padding:6px 13px!important;border-radius:0!important;
-    font:700 10px/1 Arial,sans-serif!important;text-decoration:none!important;
-  }
-  body.evo-home-editorial .home-account-strip__subscribe {background:#a9232d!important;border:1px solid #a9232d!important;color:#fff!important}
-  body.evo-home-editorial .home-account-strip__login {background:transparent!important;border:1px solid #777!important;color:#fff!important}
-  body.evo-home-editorial header.masthead {
-    display:block!important;width:min(1240px,calc(100% - 56px))!important;max-width:1240px!important;
-    margin:0 auto!important;padding:15px 0 0!important;background:#fff!important;border:0!important;
-  }
-  body.evo-home-editorial header.masthead .topline {
-    display:flex!important;align-items:center!important;min-height:28px!important;padding:0 0 8px!important;
-    border-bottom:1px solid #d5d5d5!important;color:#666!important;
-    font:700 9px/1.2 Arial,sans-serif!important;letter-spacing:.13em!important;
-  }
-  body.evo-home-editorial header.masthead .topline-description {margin-left:auto!important}
-  body.evo-home-editorial header.masthead .language-switch--masthead {margin-left:16px!important}
-  body.evo-home-editorial header.masthead .brand {
-    display:flex!important;justify-content:center!important;align-items:baseline!important;
-    width:max-content!important;max-width:100%!important;margin:14px auto 16px!important;padding:0!important;
-    color:#102b4e!important;font:700 clamp(42px,5.4vw,66px)/1 Georgia,"Times New Roman",serif!important;
-    letter-spacing:-.055em!important;text-decoration:none!important;text-align:center!important;
-  }
-  body.evo-home-editorial header.masthead .brand em {color:#a9232d!important;font:700 .72em/1 Georgia,"Times New Roman",serif!important;font-style:normal!important}
-  body.evo-home-editorial header.masthead>nav.nav {
-    display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;
-    width:100%!important;max-width:none!important;min-width:0!important;min-height:42px!important;
-    margin:0!important;padding:0 4px!important;gap:0!important;overflow-x:auto!important;overflow-y:hidden!important;
-    white-space:nowrap!important;scrollbar-width:none!important;
-    border-top:1px solid #222!important;border-bottom:1px solid #cfcfcf!important;
-    background:#fff!important;box-shadow:none!important;
-  }
-  body.evo-home-editorial header.masthead>nav.nav::-webkit-scrollbar {display:none!important}
-  body.evo-home-editorial header.masthead>nav.nav>a {
-    display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
-    min-height:40px!important;margin:0!important;padding:0 10px!important;
-    border:0!important;border-radius:0!important;background:transparent!important;
-    color:#242424!important;-webkit-text-fill-color:#242424!important;
-    font:600 11px/1 Georgia,"Times New Roman",serif!important;letter-spacing:0!important;
-    text-transform:none!important;text-decoration:none!important;white-space:nowrap!important;
-  }
-  body.evo-home-editorial header.masthead>nav.nav>a:hover,
-  body.evo-home-editorial header.masthead>nav.nav>a[aria-current=page] {
-    color:#a9232d!important;-webkit-text-fill-color:#a9232d!important;background:#f7f5f2!important;
-  }
-  body.evo-home-editorial main.wrap {
-    display:block!important;width:min(1320px,calc(100% - 56px))!important;max-width:1320px!important;
-    min-width:0!important;margin:0 auto!important;padding:0!important;
-  }
-  body.evo-home-editorial .frontpage {
-    display:block!important;width:100%!important;max-width:none!important;margin:18px 0 34px!important;
-    padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;
-  }
-  body.evo-home-editorial .frontpage-grid {
-    display:grid!important;grid-template-columns:minmax(230px,.9fr) minmax(440px,1.65fr) minmax(300px,1.12fr)!important;
-    grid-template-rows:auto!important;align-items:start!important;gap:20px!important;
-    width:100%!important;min-width:0!important;
-  }
-  body.evo-home-editorial .frontpage-grid>.frontpage-left {
-    display:block!important;grid-column:1!important;grid-row:1!important;min-width:0!important;
-    margin:0!important;padding:0 16px 0 0!important;border:0!important;border-right:1px solid #d8d8d8!important;
-  }
-  body.evo-home-editorial .frontpage-grid>.frontpage-center {
-    display:grid!important;grid-column:2!important;grid-row:1!important;grid-template-columns:minmax(0,1fr)!important;
-    align-content:start!important;min-width:0!important;margin:0!important;padding:0 16px 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;
-  }
-  body.evo-home-editorial #featuredStory.featured-story {
-    display:block!important;grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important;
-    margin:0!important;padding:0 0 15px!important;border:0!important;border-bottom:1px solid #d0d0d0!important;
-    border-radius:0!important;background:#fff!important;box-shadow:none!important;overflow:visible!important;
-  }
-  body.evo-home-editorial #featuredStory>.feature-card-image {
-    display:block!important;position:relative!important;width:100%!important;height:auto!important;
-    aspect-ratio:16/9!important;overflow:hidden!important;background:#eee!important;
-  }
-  body.evo-home-editorial #featuredStory>.feature-card-image>img {
-    display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-  }
-  body.evo-home-editorial #featuredStory .feature-copy {display:block!important;width:100%!important;min-width:0!important;padding:9px 0 0!important}
-  body.evo-home-editorial #featuredStory .feature-copy h1 {
-    max-width:none!important;margin:6px 0 8px!important;color:#102b4e!important;
-    font:700 clamp(27px,2.15vw,35px)/1.08 Georgia,"Times New Roman",serif!important;letter-spacing:-.025em!important;
-  }
-  body.evo-home-editorial #featuredStory .feature-copy h1 a {color:#102b4e!important;text-decoration:none!important}
-  body.evo-home-editorial #featuredStory .feature-copy .dek {margin:0!important;color:#414141!important;font:14px/1.48 Georgia,"Times New Roman",serif!important}
-  body.evo-home-editorial #centerSecondary.center-secondary {
-    display:grid!important;grid-column:1!important;grid-row:2!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:14px!important;width:100%!important;min-width:0!important;margin:14px 0 0!important;padding:0!important;
-  }
-  body.evo-home-editorial #centerSecondary .center-secondary-story {display:flex!important;flex-direction:column!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important}
-  body.evo-home-editorial #centerSecondary .center-secondary-image {display:block!important;width:100%!important;aspect-ratio:16/9!important;overflow:hidden!important}
-  body.evo-home-editorial #centerSecondary .center-secondary-image img {display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-  body.evo-home-editorial .frontpage-grid>.frontpage-aside {
-    display:block!important;grid-column:3!important;grid-row:1!important;min-width:0!important;width:100%!important;
-    margin:0!important;padding:0!important;border:0!important;background:#fff!important;
-  }
-  body.evo-home-editorial #latestBriefs {display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
-  body.evo-home-editorial #latestBriefs>a.brief-link {
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(112px,38%)!important;align-items:start!important;
-    gap:11px!important;width:100%!important;min-width:0!important;margin:0!important;padding:12px 0!important;
-    border:0!important;border-bottom:1px dashed #c9cdd2!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;
-  }
-  body.evo-home-editorial #latestBriefs>a.brief-link:nth-child(n+6) {display:none!important}
-  body.evo-home-editorial #latestBriefs .number {display:none!important}
-  body.evo-home-editorial #latestBriefs .brief-copy {display:block!important;min-width:0!important}
-  body.evo-home-editorial #latestBriefs .brief-copy b {display:block!important;color:#111!important;font:700 17px/1.15 Georgia,"Times New Roman",serif!important}
-  body.evo-home-editorial #latestBriefs .brief-copy p {display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin:5px 0 0!important;color:#596574!important;font:11px/1.35 Georgia,"Times New Roman",serif!important}
-  body.evo-home-editorial #latestBriefs .brief-thumb {display:block!important;width:100%!important;min-width:0!important;aspect-ratio:4/3!important;overflow:hidden!important}
-  body.evo-home-editorial #latestBriefs .brief-thumb img {display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-}
-@media screen and (min-width:761px) and (max-width:1200px) {
-  body.evo-home-editorial main.wrap {width:calc(100% - 36px)!important}
-  body.evo-home-editorial .frontpage-grid {grid-template-columns:minmax(175px,.86fr) minmax(0,1.5fr) minmax(230px,1.08fr)!important;gap:13px!important}
-  body.evo-home-editorial .frontpage-grid>.frontpage-left {padding-right:10px!important}
-  body.evo-home-editorial .frontpage-grid>.frontpage-center {padding-right:10px!important}
-  body.evo-home-editorial header.masthead {width:calc(100% - 36px)!important}
-}
-@media screen and (max-width:760px) {
-  body.evo-home-editorial .ecosystem-nav {background:#080808!important;color:#fff!important}
-  body.evo-home-editorial .ecosystem-nav-inner {width:calc(100% - 24px)!important;min-height:40px!important;gap:10px!important}
-  body.evo-home-editorial .ecosystem-mark {color:#fff!important;font-size:12px!important}
-  body.evo-home-editorial .ecosystem-nav nav {gap:0!important;overflow-x:auto!important;white-space:nowrap!important}
-  body.evo-home-editorial .ecosystem-nav nav a {min-height:40px!important;padding:0 8px!important;color:#fff!important;font-size:9px!important}
-  body.evo-home-editorial .home-account-strip {background:#080808!important}
-  body.evo-home-editorial .home-account-strip__inner {width:calc(100% - 24px)!important;min-height:34px!important;justify-content:flex-end!important}
-  body.evo-home-editorial .home-account-strip__inner a {min-height:27px!important;padding:5px 9px!important;border-radius:0!important;font-size:9px!important}
-  body.evo-home-editorial header.masthead {width:calc(100% - 28px)!important;max-width:none!important;margin:0 auto!important;padding:12px 0 0!important}
-  body.evo-home-editorial header.masthead .brand {display:flex!important;width:max-content!important;max-width:100%!important;margin:12px auto!important;padding:0!important;font:700 clamp(34px,9vw,48px)/1 Georgia,"Times New Roman",serif!important;color:#102b4e!important}
-  body.evo-home-editorial header.masthead .brand em {color:#a9232d!important}
-  body.evo-home-editorial header.masthead>nav.nav {display:flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;white-space:nowrap!important;border-top:1px solid #222!important;border-bottom:1px solid #ccc!important;padding:0 3px!important}
-  body.evo-home-editorial header.masthead>nav.nav>a {flex:0 0 auto!important;min-height:38px!important;padding:0 10px!important;border:0!important;border-radius:0!important;background:#fff!important;color:#222!important;-webkit-text-fill-color:#222!important;font:600 11px/1 Georgia,serif!important;text-transform:none!important}
-  body.evo-home-editorial main.wrap {width:calc(100% - 28px)!important;max-width:none!important;margin:0 auto!important;padding:0!important}
-  body.evo-home-editorial .frontpage {margin:14px 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
-  body.evo-home-editorial .frontpage-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
-  body.evo-home-editorial .frontpage-grid>.frontpage-left,
-  body.evo-home-editorial .frontpage-grid>.frontpage-center,
-  body.evo-home-editorial .frontpage-grid>.frontpage-aside {grid-column:1!important;grid-row:auto!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid #d8d8d8!important}
-  body.evo-home-editorial #centerSecondary.center-secondary {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  body.evo-home-editorial #latestBriefs>a.brief-link {grid-template-columns:minmax(0,1fr) 112px!important}
-}
-@media screen and (max-width:480px) {
-  body.evo-home-editorial #centerSecondary.center-secondary {grid-template-columns:minmax(0,1fr)!important}
-  body.evo-home-editorial #latestBriefs>a.brief-link {grid-template-columns:minmax(0,1fr) 100px!important}
-}
-
-
-/* FINAL FRONT-PAGE GRID: three parallel editorial columns on desktop */
-@media screen and (min-width:900px) {
-  html body.evo-home-editorial main.wrap {
-    display:block!important;
-    width:min(1320px,calc(100vw - 56px))!important;
-    max-width:1320px!important;
-    min-width:0!important;
-    margin:0 auto!important;
-    padding:0!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage {
-    display:block!important;
-    width:100%!important;
-    max-width:none!important;
-    margin:18px 0 34px!important;
-    padding:0!important;
-    overflow:visible!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid {
-    display:grid!important;
-    grid-template-columns:minmax(190px,.82fr) minmax(320px,1.35fr) minmax(220px,1.03fr)!important;
-    grid-template-rows:auto!important;
-    align-items:start!important;
-    gap:18px!important;
-    width:100%!important;
-    max-width:none!important;
-    min-width:0!important;
-    margin:0!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid>.frontpage-left {
-    display:block!important;
-    grid-column:1!important;
-    grid-row:1!important;
-    width:auto!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0 14px 0 0!important;
-    border:0!important;
-    border-right:1px solid #d8d8d8!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid>.frontpage-center {
-    display:grid!important;
-    grid-column:2!important;
-    grid-row:1!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    align-content:start!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0 14px 0 0!important;
-    border:0!important;
-    border-right:1px solid #d8d8d8!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial #featuredStory.featured-story {
-    grid-column:1!important;
-    grid-row:1!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:none!important;
-  }
-  html body.evo-home-editorial #centerSecondary.center-secondary {
-    display:grid!important;
-    grid-column:1!important;
-    grid-row:2!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:14px!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:14px 0 0!important;
-  }
-  html body.evo-home-editorial .frontpage-grid>.frontpage-aside {
-    display:block!important;
-    grid-column:3!important;
-    grid-row:1!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial #latestBriefs {
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  html body.evo-home-editorial #latestBriefs>a.brief-link {
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(88px,38%)!important;
-    align-items:start!important;
-    gap:10px!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:12px 0!important;
-    border:0!important;
-    border-bottom:1px dashed #c9cdd2!important;
-    border-radius:0!important;
-    background:#fff!important;
-    box-shadow:none!important;
-    box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial #latestBriefs>a.brief-link:nth-child(n+6) {display:none!important}
-}
-
-/* EVOFORD NEWS — definitive three-column layout for desktop and zoomed desktop.
-   Keep the newspaper's left / lead / latest-news columns until narrow phone widths. */
-@media screen and (min-width:620px) {
-  html body.evo-home-editorial main.wrap {
-    width:calc(100% - 32px)!important;max-width:1320px!important;
-    margin:0 auto!important;padding:0!important;
-  }
-  html body.evo-home-editorial .frontpage,
-  html body.evo-home-editorial .frontpage-grid {
-    width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid {
-    display:grid!important;
-    grid-template-columns:minmax(0,.88fr) minmax(0,1.34fr) minmax(0,1fr)!important;
-    grid-template-rows:auto!important;align-items:start!important;
-    gap:clamp(9px,1.35vw,20px)!important;
-  }
-  html body.evo-home-editorial .frontpage-grid > .frontpage-left {
-    display:block!important;grid-column:1!important;grid-row:1!important;
-    width:auto!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 clamp(7px,1vw,15px) 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid > .frontpage-center {
-    display:grid!important;grid-column:2!important;grid-row:1!important;
-    grid-template-columns:minmax(0,1fr)!important;align-content:start!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0 clamp(7px,1vw,15px) 0 0!important;
-    border:0!important;border-right:1px solid #d8d8d8!important;box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial .frontpage-grid > .frontpage-aside {
-    display:block!important;grid-column:3!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0!important;border:0!important;box-sizing:border-box!important;
-  }
-  html body.evo-home-editorial #featuredStory.featured-story {
-    display:grid!important;grid-column:1!important;grid-row:1!important;
-    grid-template-columns:minmax(0,1fr)!important;width:100%!important;
-    min-width:0!important;max-width:none!important;margin:0!important;
-  }
-  html body.evo-home-editorial #centerSecondary.center-secondary {
-    display:grid!important;grid-column:1!important;grid-row:2!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:clamp(8px,1vw,14px)!important;width:100%!important;
-    min-width:0!important;margin:14px 0 0!important;
-  }
-  html body.evo-home-editorial #latestBriefs {
-    display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
-  }
-  html body.evo-home-editorial #latestBriefs > a.brief-link {
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(64px,38%)!important;
-    gap:clamp(6px,.8vw,11px)!important;width:100%!important;min-width:0!important;
-    margin:0!important;padding:11px 0!important;box-sizing:border-box!important;
-    border:0!important;border-bottom:1px dashed #c9cdd2!important;border-radius:0!important;
-    background:#fff!important;box-shadow:none!important;
-  }
-}
-@media screen and (min-width:620px) and (max-width:899px) {
-  html body.evo-home-editorial main.wrap {width:calc(100% - 24px)!important}
-  html body.evo-home-editorial .frontpage-grid {gap:9px!important}
-  html body.evo-home-editorial .frontpage-grid > .frontpage-left {padding-right:7px!important}
-  html body.evo-home-editorial .frontpage-grid > .frontpage-center {padding-right:7px!important}
-  html body.evo-home-editorial #leftRecentStories .left-recent-story {padding:9px 0!important}
-  html body.evo-home-editorial #leftRecentStories .left-recent-story h3 {font-size:clamp(14px,2vw,17px)!important}
-  html body.evo-home-editorial #leftRecentStories .left-recent-story p {font-size:11px!important}
-  html body.evo-home-editorial #featuredStory .feature-copy h1 {font-size:clamp(19px,2.8vw,25px)!important}
-  html body.evo-home-editorial #featuredStory .feature-copy .dek {font-size:12px!important}
-  html body.evo-home-editorial #centerSecondary .center-secondary-story h2 {font-size:14px!important}
-  html body.evo-home-editorial #latestBriefs > a.brief-link {grid-template-columns:minmax(0,1fr) minmax(58px,35%)!important}
-  html body.evo-home-editorial #latestBriefs .brief-copy b {font-size:13px!important}
-  html body.evo-home-editorial #latestBriefs .brief-copy p {display:none!important}
-}
-@media screen and (max-width:619px) {
-  html body.evo-home-editorial .frontpage-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  html body.evo-home-editorial main.wrap { width:calc(100% - 28px)!important; }
+  html body.evo-home-editorial .frontpage { margin:12px 0 24px!important; }
+  html body.evo-home-editorial .frontpage-grid { grid-template-columns:minmax(0,1fr)!important; gap:16px!important; }
   html body.evo-home-editorial .frontpage-grid > .frontpage-left,
   html body.evo-home-editorial .frontpage-grid > .frontpage-center,
   html body.evo-home-editorial .frontpage-grid > .frontpage-aside {
-    grid-column:1!important;grid-row:auto!important;width:100%!important;
-    margin:0!important;padding:0 0 14px!important;border:0!important;
-    border-bottom:1px solid #d8d8d8!important;
+    grid-column:1!important; grid-row:auto!important; width:100%!important;
+    padding:0 0 15px!important; border:0!important; border-bottom:1px solid #ddd!important;
   }
+  html body.evo-home-editorial #leftRecentStories .left-recent-story h3 { font-size:19px!important; }
+  html body.evo-home-editorial #leftRecentStories .left-recent-story p { font-size:14px!important; }
+  html body.evo-home-editorial #featuredStory .feature-copy h1 { font-size:26px!important; }
+  html body.evo-home-editorial #centerSecondary.center-secondary { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  html body.evo-home-editorial #latestBriefs > a.brief-link { grid-template-columns:minmax(0,1fr) 112px!important; }
+  html body.evo-home-editorial #latestBriefs .brief-copy b { font-size:17px!important; }
+}
+@media screen and (max-width:480px) {
+  html body.evo-home-editorial #centerSecondary.center-secondary { grid-template-columns:minmax(0,1fr)!important; }
+  html body.evo-home-editorial #latestBriefs > a.brief-link { grid-template-columns:minmax(0,1fr) 100px!important; }
 }
