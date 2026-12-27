@@ -1,25 +1,18 @@
 /* Evoford News service worker: cache-first static assets, network-first pages, no API caching. */
 "use strict";
-const VERSION = "evoford-news-pwa-v39";
+const VERSION = "evoford-news-pwa-v40";
+const BASE = new URL("./", self.registration.scope).pathname;
 const SHELL = VERSION + "-shell";
 const STATIC = VERSION + "-static";
+const local = path => new URL(path, self.registration.scope).href;
 const PRECACHE = [
-  "/news/",
-  "/news/offline.html",
-  "/news/manifest.webmanifest",
-  "/news/icons/icon-192.svg",
-  "/news/icons/icon-512.svg",
-  "/news/assets/style.css?v=20261114-ads2",
-  "/news/assets/news-core.css?v=1",
-  "/news/assets/editorial-premium.css?v=20261114-premium5",
-  "/news/assets/modern-home.css?v=5",
-  "/news/assets/home-print.css?v=1",
-  "/news/assets/app-shell.css?v=11",
-  "/news/assets/news-core.js?v=1",
-  "/news/assets/site.js?v=20261117-reader-en2",
-  "/news/assets/ads.js?v=20261117-editorial2",
-  "/news/assets/pwa.js?v=6"
-];
+  "", "offline.html", "manifest.webmanifest", "icons/icon-192.svg", "icons/icon-512.svg",
+  "assets/style.css?v=20261114-ads2", "assets/news-core.css?v=1",
+  "assets/editorial-premium.css?v=20261114-premium5", "assets/modern-home.css?v=5",
+  "assets/home-print.css?v=1", "assets/app-shell.css?v=11", "assets/news-core.js?v=1",
+  "assets/site.js?v=20261117-reader-en2", "assets/ads.js?v=20261117-editorial2",
+  "assets/pwa.js?v=6"
+].map(local);
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL);
@@ -45,24 +38,24 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith("/news/")) return;
-  if (url.pathname.startsWith("/news/admin/") || url.pathname.includes("/api/")) return;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  if (url.pathname.startsWith(BASE + "admin/") || url.pathname.includes("/api/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response && response.ok && url.pathname === "/news/") {
+        if (response && response.ok && url.pathname === BASE) {
           const cache = await caches.open(SHELL);
-          cache.put("/news/", response.clone());
+          cache.put(local(""), response.clone());
         }
         return response;
       } catch (_) {
         const cache = await caches.open(SHELL);
-        if (url.pathname === "/news/" || url.pathname === "/news/index.html") {
-          return (await cache.match("/news/")) || (await cache.match("/news/offline.html"));
+        if (url.pathname === BASE || url.pathname === BASE + "index.html") {
+          return (await cache.match(local(""))) || (await cache.match(local("offline.html")));
         }
-        return (await cache.match("/news/offline.html"));
+        return (await cache.match(local("offline.html")));
       }
     })());
     return;
@@ -71,22 +64,14 @@ self.addEventListener("fetch", event => {
   if (["style", "script", "image", "font"].includes(request.destination) || url.pathname.endsWith(".webmanifest") || url.pathname.endsWith(".svg")) {
     event.respondWith((async () => {
       const cache = await caches.open(STATIC);
-
-      // Only use cache-first for explicitly versioned assets. Unversioned
-      // resources (for example icons replaced at the same URL) are refreshed
-      // from the network and use the cache only as an offline fallback.
-      const isVersioned = url.searchParams.has("v") || /\.[a-f0-9]{8,}\./i.test(url.pathname);
+      const isVersioned = url.searchParams.has("v") || /\\.[a-f0-9]{8,}\\./i.test(url.pathname);
       const cached = await cache.match(request);
       if (isVersioned && cached) return cached;
-
       const shell = await caches.open(SHELL);
       const precached = await shell.match(request);
-
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
-          await cache.put(request, response.clone());
-        }
+        if (response && response.ok) await cache.put(request, response.clone());
         return response;
       } catch (_) {
         return cached || precached || Response.error();
