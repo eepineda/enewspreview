@@ -34,7 +34,9 @@ jobs:
                   text = path.read_text(encoding='utf-8')
               except (UnicodeDecodeError, OSError):
                   continue
-              updated = re.sub(r'(?<![A-Za-z0-9._-])/news/', base + '/news/', text)
+              updated = updated.replace('https://evoford.com/news/', 'https://eepineda.github.io' + base + '/news/')
+              updated = re.sub(r'(?<![A-Za-z0-9._-])/news/', base + '/news/', updated)
+              updated = updated.replace('https://evoford.com/maintenance.js', 'https://eepineda.github.io' + base + '/maintenance.js')
               updated = updated.replace('/maintenance.js', base + '/maintenance.js')
               if updated != text:
                   path.write_text(updated, encoding='utf-8')
