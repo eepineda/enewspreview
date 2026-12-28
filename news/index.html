@@ -115,7 +115,6 @@ body.evo-home-editorial a:hover{color:#a52b36!important}
 </style>
 
 
-/* Remove the small weekly-cover promo and the advertising banner from the homepage. */
 <style id="evoford-homepage-cleanup">
 body.evo-home-editorial #topPromoRow,
 body.evo-home-editorial #printCoverPreview,
@@ -128,6 +127,15 @@ body.evo-home-editorial [aria-label="Advertisement"]{display:none!important}
 body.evo-home-editorial main.wrap{margin-top:26px!important}
 </style>
 
+<style id="evoford-frontpage-final-fix">
+body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(210px,.82fr) minmax(440px,1.7fr) minmax(260px,1fr)!important;gap:18px!important;align-items:start!important}
+body.evo-home-editorial .frontpage-grid a,body.evo-home-editorial .frontpage-grid a:visited{color:#111!important;text-decoration:none!important}
+body.evo-home-editorial .frontpage-grid a:hover{text-decoration:underline!important;text-decoration-color:#a52b36!important}
+body.evo-home-editorial #featuredStory .front-card-image{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:1.55!important;height:auto!important;max-height:440px!important;overflow:hidden!important}
+body.evo-home-editorial #featuredStory .front-card-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.evo-home-editorial #featuredStory .front-card-copy h1 a,body.evo-home-editorial .front-left-story h2 a,body.evo-home-editorial #latestBriefs a{color:#111!important;text-decoration:none!important}
+@media(max-width:760px){body.evo-home-editorial .frontpage-grid{grid-template-columns:1fr!important;gap:20px!important}body.evo-home-editorial #featuredStory{grid-column:1!important;grid-row:1!important}body.evo-home-editorial .frontpage-left{grid-column:1!important;grid-row:2!important}body.evo-home-editorial .frontpage-aside{grid-column:1!important;grid-row:3!important}}
+</style>
 </head>
 <body class="evo-home-editorial">
 <!-- Google Tag Manager (noscript) -->
