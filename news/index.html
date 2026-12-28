@@ -495,7 +495,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
   html body.article-page header.masthead > nav.nav > a {transition:none!important}
 }
 </style>
-  <link rel="stylesheet" href="assets/sunday-times-inspired-home.css?v=8">
+  <link rel="stylesheet" href="assets/sunday-times-inspired-home.css?v=9">
 
 </head>
 <body class="evo-home-editorial">
@@ -547,6 +547,16 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
     <button type="button" id="installAppBtn">Instalar app</button>
     <button type="button" id="dismissInstallBtn" class="install-dismiss" aria-label="Cerrar aviso">×</button>
   </section>
+
+  <section class="frontpage" aria-label="En portada">
+    <div class="frontpage-top"><span class="kicker">EN PORTADA</span><span class="live-mark"><i></i> ACTUALIDAD</span></div>
+    <div class="frontpage-grid">
+      <section class="frontpage-left" id="frontpageLeft" aria-label="Noticias destacadas secundarias"><p class="muted">Cargando noticias…</p></section>
+      <section id="featuredStory" class="featured-story" aria-label="Noticia principal"><div class="feature-visual"><span>EVOFORD<br>NEWS</span></div><div class="feature-copy"><div class="kicker">ACTUALIDAD INTERNACIONAL</div><h1>Las noticias que importan, con contexto y perspectiva</h1><p class="dek">Información internacional, análisis y opinión con autoría identificada y fuentes verificables.</p></div></section>
+      <aside class="frontpage-aside"><div class="aside-heading"><span>EN DESARROLLO</span><span>ÚLTIMAS</span></div><div id="latestBriefs"><div class="brief"><span class="number">01</span><div><b>Información</b><p>Hechos contrastados y fuentes identificadas.</p></div></div></div><div class="ad-slot ad-slot-sidebar" data-ad-slot="sidebar" hidden aria-label="Publicidad"></div></aside>
+    </div>
+  </section>
+  <div class="ad-slot ad-slot-homepage" data-ad-slot="homepage" hidden aria-label="Publicidad en portada"></div>
   <!-- Market ticker temporarily disabled for security reputation testing. Restore this section if detections do not change. -->
 <section class="country-desk" aria-label="Europa y América Latina">
   <div class="section-head"><h2>Europa y América Latina</h2><span>NOTICIAS EUROPEAS CON IMPACTO EN AMÉRICA LATINA</span></div>
@@ -566,15 +576,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
   <div id="savedStoriesPanel" class="saved-stories-panel" hidden><div class="reader-panel-heading"><strong>Mis noticias guardadas</strong><button type="button" id="closeSavedStories" aria-label="Cerrar favoritos">×</button></div><div id="savedStoriesList"></div></div>
 </section>
   <dialog id="printCoverDialog" class="print-cover-dialog" aria-label="Vista previa ampliada de la portada"><button type="button" id="printCoverClose" aria-label="Cerrar vista previa">×</button><img id="printCoverLarge" alt="Vista previa ampliada de la primera página"></dialog>
-  <section class="frontpage" aria-label="En portada">
-    <div class="frontpage-top"><span class="kicker">EN PORTADA</span><span class="live-mark"><i></i> ACTUALIDAD</span></div>
-    <div class="frontpage-grid">
-      <section class="frontpage-left" id="frontpageLeft" aria-label="Noticias destacadas secundarias"><p class="muted">Cargando noticias…</p></section>
-      <section id="featuredStory" class="featured-story" aria-label="Noticia principal"><div class="feature-visual"><span>EVOFORD<br>NEWS</span></div><div class="feature-copy"><div class="kicker">ACTUALIDAD INTERNACIONAL</div><h1>Las noticias que importan, con contexto y perspectiva</h1><p class="dek">Información internacional, análisis y opinión con autoría identificada y fuentes verificables.</p></div></section>
-      <aside class="frontpage-aside"><div class="aside-heading"><span>EN DESARROLLO</span><span>ÚLTIMAS</span></div><div id="latestBriefs"><div class="brief"><span class="number">01</span><div><b>Información</b><p>Hechos contrastados y fuentes identificadas.</p></div></div></div><div class="ad-slot ad-slot-sidebar" data-ad-slot="sidebar" hidden aria-label="Publicidad"></div></aside>
-    </div>
-  </section>
-  <div class="ad-slot ad-slot-homepage" data-ad-slot="homepage" hidden aria-label="Publicidad en portada"></div>
+
   <section class="section" id="latest-publications">
     <div class="section-head"><h2>Últimas publicaciones</h2><span>ARTÍCULOS PUBLICADOS</span></div>
     <div id="publishedArticles" class="cards"><p class="muted">Cargando publicaciones…</p></div>
