@@ -75,6 +75,45 @@
 @media(max-width:600px){.language-switch--masthead button{min-width:45px!important;padding:6px 8px!important}.language-switch--masthead .language-flag{font-size:14px!important}}
 </style><link rel="stylesheet" href="assets/sunday-times-inspired-home.css?v=11">
 
+
+<style id="evoford-editorial-layout-final">
+/* Homepage editorial layout — applied after every legacy stylesheet. */
+body.evo-home-editorial{background:#fff!important;color:#111!important}
+body.evo-home-editorial main.wrap{width:min(1320px,calc(100% - 48px))!important;max-width:1320px!important;margin:0 auto!important;padding:0!important}
+body.evo-home-editorial .top-promo-row{display:flex!important;justify-content:center!important;align-items:center!important;width:min(1320px,calc(100% - 48px))!important;max-width:1320px!important;margin:18px auto 24px!important;padding:0!important}
+body.evo-home-editorial .print-cover-preview{display:grid!important;grid-template-columns:minmax(0,1fr) 132px!important;align-items:center!important;gap:18px!important;width:min(760px,100%)!important;margin:0 auto!important;padding:12px 16px!important;border:1px solid #d5d5d5!important;border-top:2px solid #111!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+body.evo-home-editorial .print-cover-preview[hidden]{display:none!important}
+body.evo-home-editorial .print-cover-preview__image-button{display:block!important;width:132px!important;max-width:132px!important;margin:0!important;padding:0!important;border:1px solid #ddd!important;border-radius:0!important;background:#fff!important}
+body.evo-home-editorial .print-cover-preview__image-button img{display:block!important;width:100%!important;height:auto!important;max-height:176px!important;object-fit:contain!important}
+body.evo-home-editorial .frontpage{width:100%!important;margin:22px auto 30px!important}
+body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(210px,.85fr) minmax(0,1.8fr) minmax(250px,1fr)!important;gap:20px!important;align-items:start!important}
+body.evo-home-editorial .frontpage-left{grid-column:1!important;grid-row:1!important;min-width:0!important;padding:0 16px 0 0!important;border-right:1px solid #ddd!important}
+body.evo-home-editorial #featuredStory.featured-story{grid-column:2!important;grid-row:1!important;min-width:0!important;padding:0 18px 14px 0!important;border:0!important;border-right:1px solid #ddd!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+body.evo-home-editorial #featuredStory .front-card{display:block!important;margin:0!important;padding:0!important;border:0!important}
+body.evo-home-editorial #featuredStory .front-card-image{display:block!important;width:100%!important;aspect-ratio:1.55/1!important;max-height:440px!important;margin:0 0 10px!important;overflow:hidden!important}
+body.evo-home-editorial #featuredStory .front-card-image img{width:100%!important;height:100%!important;object-fit:cover!important}
+body.evo-home-editorial #featuredStory .front-card-copy h1{font:700 clamp(27px,2.4vw,36px)/1.08 Georgia,serif!important;margin:5px 0 8px!important}
+body.evo-home-editorial .frontpage-aside{grid-column:3!important;grid-row:1!important;min-width:0!important}
+body.evo-home-editorial .front-left-story{padding:0 0 13px!important;margin:0 0 13px!important;border-bottom:1px dashed #bbb!important}
+body.evo-home-editorial .front-left-story h2{font:700 19px/1.14 Georgia,serif!important;margin:4px 0 6px!important}
+body.evo-home-editorial .front-left-story p{font:13px/1.4 Georgia,serif!important;margin:0!important}
+body.evo-home-editorial #latestBriefs .brief-link{display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;gap:12px!important;align-items:start!important;padding:0 0 13px!important;margin:0 0 13px!important;border-bottom:1px dashed #bbb!important;color:#111!important}
+body.evo-home-editorial #latestBriefs .brief-link b{font:700 17px/1.15 Georgia,serif!important;color:#111!important}
+body.evo-home-editorial #latestBriefs .brief-link p{font:12px/1.35 Georgia,serif!important;color:#444!important}
+body.evo-home-editorial #latest-publications{margin:30px 0!important;padding:18px 0 0!important;border-top:3px double #111!important}
+body.evo-home-editorial #publishedArticles.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;align-items:start!important}
+body.evo-home-editorial #publishedArticles .story{display:flex!important;flex-direction:column!important;min-width:0!important;margin:0!important;padding:0 14px 16px 0!important;border:0!important;border-right:1px solid #ddd!important;border-bottom:1px solid #ddd!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+body.evo-home-editorial #publishedArticles .story:nth-child(3n){border-right:0!important;padding-right:0!important}
+body.evo-home-editorial #publishedArticles .story-link{display:flex!important;flex-direction:column!important;gap:9px!important;color:#111!important;text-decoration:none!important}
+body.evo-home-editorial #publishedArticles .story-image{display:block!important;width:100%!important;aspect-ratio:1.55/1!important;object-fit:cover!important}
+body.evo-home-editorial #publishedArticles .story-copy h3{font:700 21px/1.12 Georgia,serif!important;color:#111!important;margin:4px 0 7px!important}
+body.evo-home-editorial #publishedArticles .story-copy p{font:14px/1.42 Georgia,serif!important;color:#333!important;margin:0!important}
+body.evo-home-editorial a,body.evo-home-editorial a:visited{color:inherit!important;text-decoration:none!important}
+body.evo-home-editorial a:hover{color:#a52b36!important}
+@media(max-width:900px){body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important}body.evo-home-editorial .frontpage-aside{grid-column:1/-1!important;grid-row:2!important}body.evo-home-editorial #publishedArticles.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){body.evo-home-editorial main.wrap{width:calc(100% - 28px)!important}body.evo-home-editorial .top-promo-row{width:calc(100% - 28px)!important;margin:12px auto!important}body.evo-home-editorial .print-cover-preview{grid-template-columns:minmax(0,1fr) 92px!important;gap:10px!important;padding:9px!important}body.evo-home-editorial .print-cover-preview__image-button{width:92px!important}body.evo-home-editorial .frontpage-grid{display:flex!important;flex-direction:column!important}body.evo-home-editorial #featuredStory.featured-story{order:0!important;width:100%!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid #ddd!important}body.evo-home-editorial .frontpage-left{order:1!important;width:100%!important;padding:0!important;border:0!important}body.evo-home-editorial .frontpage-aside{order:2!important;width:100%!important}body.evo-home-editorial #publishedArticles.cards{grid-template-columns:1fr!important}body.evo-home-editorial #publishedArticles .story{padding:0 0 14px!important;border-right:0!important}}
+</style>
+
 </head>
 <body class="evo-home-editorial">
 <!-- Google Tag Manager (noscript) -->
