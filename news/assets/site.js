@@ -213,7 +213,7 @@ function renderPublishedArticles(articles) {
       if(!articlesByCountry.has(country))articlesByCountry.set(country,[]);
       articlesByCountry.get(country).push(article);
     }
-    if(article.is_featured===true&&frontStories.length<2&&!category.includes("opinion")){
+    if(article.is_featured===true&&frontStories.length<3&&!category.includes("opinion")){
       frontStories.push(article);
       frontStorySlugs.add(article.slug);
     }else if(!frontStorySlugs.has(article.slug)){
@@ -241,20 +241,30 @@ function renderPublishedArticles(articles) {
   };
   renderOpinionAuthorStories();
 
-  const briefItems=remaining.slice(0,3);
-  const publicationItems=remaining.slice(3,9);
+  const briefItems=remaining.slice(0,5);
+  const publicationItems=remaining.slice(5,11);
   const feature=document.getElementById("featuredStory");
+  const frontLeft=document.getElementById("frontpageLeft");
+  const renderFrontCard=(a,i,lead=false)=>{
+    const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
+    const summary=currentLanguage==="en"?(a.summary_en||""):(a.summary||"");
+    const isBriefing=String(a.category||"").toLowerCase()==="evoford briefing" || String(a.slug||"").includes("evoford-briefing");
+    return '<article class="front-card'+(lead?' front-card-lead':'')+'"><a class="front-card-image" href="'+articleUrl(a)+'">'+articleImage(a,"feature-image")+'</a><div class="front-card-copy"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><'+(lead?'h1':'h2')+'><a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a></'+(lead?'h1':'h2')+'><p class="dek">'+escapeHtml(summary)+'</p><div class="feature-meta"><span>'+escapeHtml(a.author||"EVOFORD NEWS")+'</span></div></div></article>';
+  };
   if(feature){
-    feature.classList.add("feature-pair-shell");
-    feature.innerHTML='<div class="feature-pair">'+frontStories.map((a,i)=>{
+    const lead=frontStories[0];
+    feature.innerHTML=lead?renderFrontCard(lead,0,true):'<div class="feature-copy"><h1>EVOFORD NEWS</h1><p>'+ (currentLanguage==="en"?"Independent news and analysis.":"Noticias y análisis independientes.")+'</p></div>';
+  }
+  if(frontLeft){
+    const sideStories=frontStories.slice(1);
+    frontLeft.innerHTML=sideStories.map((a,i)=>{
       const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
       const summary=currentLanguage==="en"?(a.summary_en||""):(a.summary||"");
-      const isBriefing=String(a.category||"").toLowerCase()==="evoford briefing" || String(a.slug||"").includes("evoford-briefing");
-      return '<article class="feature-card'+(i===0?' feature-card-lead':'')+(isBriefing?' feature-card-briefing':'')+'"><a class="feature-card-image" href="'+articleUrl(a)+'">'+articleImage(a,"feature-image")+(!isBriefing&&i===0?'<span class="image-stamp">EVOFORD<br>NEWS</span>':'')+'</a><div class="feature-copy"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div>'+(i===0?'<h1>':'<h2>')+'<a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a>'+(i===0?'</h1>':'</h2>')+'<p class="dek">'+escapeHtml(summary)+'</p><div class="feature-meta"><span>'+tr("author")+' '+escapeHtml(a.author||"EVOFORD NEWS")+'</span><span>'+tr("source")+'</span></div><a class="feature-cta" href="'+articleUrl(a)+'">'+tr("readFeature")+' <b>↗</b></a></div></article>';
-    }).join("")+'</div>';
+      return '<article class="front-left-story"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><h2><a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a></h2><p>'+escapeHtml(summary)+'</p><a class="front-read" href="'+articleUrl(a)+'">'+tr("readArticle")+' ↗</a></article>';
+    }).join("")||'<p class="muted">'+(currentLanguage==="en"?"More headlines soon.":"Más titulares próximamente.")+'</p>';
   }
   const briefs=document.getElementById("latestBriefs");
-  if(briefs) briefs.innerHTML=briefItems.map((a,i)=>'<a class="brief brief-link" href="'+articleUrl(a)+'"><span class="number">'+String(i+1).padStart(2,"0")+'</span><div><span class="brief-category">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</span><b>'+escapeHtml(currentLanguage==="en"?(a.title_en||a.title):a.title)+'</b><p>'+escapeHtml(currentLanguage==="en"?(a.summary_en||""):(a.summary||""))+'</p></div><span class="brief-arrow">↗</span></a>').join("")||'<p class="muted">'+(currentLanguage==="en"?"More stories coming soon.":"Más noticias próximamente.")+'</p>';
+  if(briefs) briefs.innerHTML=briefItems.map((a,i)=>'<a class="brief brief-link" href="'+articleUrl(a)+'"><span class="number">'+String(i+1).padStart(2,"0")+'</span><div><span class="brief-category">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</span><b>'+escapeHtml(currentLanguage==="en"?(a.title_en||a.title):a.title)+'</b><p>'+escapeHtml(currentLanguage==="en"?(a.summary_en||""):(a.summary||""))+'</p></div></a>').join("")||'<p class="muted">'+(currentLanguage==="en"?"More stories coming soon.":"Más noticias próximamente.")+'</p>';
   container.innerHTML=publicationItems.map((a,i)=>'<article class="story reveal" style="--delay:'+i*70+'ms"><a class="story-link" href="'+articleUrl(a)+'">'+articleImage(a,"story-image")+
     '<div class="story-copy"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><h3>'+escapeHtml(currentLanguage==="en"?(a.title_en||a.title):a.title)+'</h3><p>'+escapeHtml(currentLanguage==="en"?(a.summary_en||""):(a.summary||""))+'</p></div></a>'+
     '<div class="lead-meta">'+escapeHtml(a.author||"EVOFORD NEWS")+'</div><a href="'+articleUrl(a)+'" class="read-link">'+tr("readArticle")+' <span>↗</span></a></article>').join("");
