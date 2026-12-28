@@ -114,6 +114,20 @@ body.evo-home-editorial a:hover{color:#a52b36!important}
 @media(max-width:620px){body.evo-home-editorial main.wrap{width:calc(100% - 28px)!important}body.evo-home-editorial .top-promo-row{width:calc(100% - 28px)!important;margin:12px auto!important}body.evo-home-editorial .print-cover-preview{grid-template-columns:minmax(0,1fr) 92px!important;gap:10px!important;padding:9px!important}body.evo-home-editorial .print-cover-preview__image-button{width:92px!important}body.evo-home-editorial .frontpage-grid{display:flex!important;flex-direction:column!important}body.evo-home-editorial #featuredStory.featured-story{order:0!important;width:100%!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid #ddd!important}body.evo-home-editorial .frontpage-left{order:1!important;width:100%!important;padding:0!important;border:0!important}body.evo-home-editorial .frontpage-aside{order:2!important;width:100%!important}body.evo-home-editorial #publishedArticles.cards{grid-template-columns:1fr!important}body.evo-home-editorial #publishedArticles .story{padding:0 0 14px!important;border-right:0!important}}
 </style>
 
+
+/* Remove the small weekly-cover promo and the advertising banner from the homepage. */
+<style id="evoford-homepage-cleanup">
+body.evo-home-editorial #topPromoRow,
+body.evo-home-editorial #printCoverPreview,
+body.evo-home-editorial .ad-slot,
+body.evo-home-editorial [data-ad-slot],
+body.evo-home-editorial .advertisement,
+body.evo-home-editorial .advertising,
+body.evo-home-editorial [aria-label="Publicidad"],
+body.evo-home-editorial [aria-label="Advertisement"]{display:none!important}
+body.evo-home-editorial main.wrap{margin-top:26px!important}
+</style>
+
 </head>
 <body class="evo-home-editorial">
 <!-- Google Tag Manager (noscript) -->
