@@ -252,11 +252,12 @@ function renderPublishedArticles(articles) {
     feature.innerHTML=lead?renderFrontCard(lead,0,true):'<div class="feature-copy"><h1>EVOFORD NEWS</h1><p>'+ (currentLanguage==="en"?"Independent news and analysis.":"Noticias y análisis independientes.")+'</p></div>';
   }
   if(frontLeft){
-    const sideStories=frontStories.slice(1);
-    frontLeft.innerHTML=sideStories.map((a,i)=>{
+    const sideStories=frontStories.slice(1,3);
+    const fallbackStories=sideStories.length?sideStories:remaining.slice(0,2);
+    frontLeft.innerHTML=fallbackStories.map((a,i)=>{
       const title=currentLanguage==="en"?(a.title_en||a.title):a.title;
       const summary=currentLanguage==="en"?(a.summary_en||""):(a.summary||"");
-      return '<article class="front-left-story"><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><h2><a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a></h2><p>'+escapeHtml(summary)+'</p><a class="front-read" href="'+articleUrl(a)+'">'+tr("readArticle")+' ↗</a></article>';
+      return '<article class="frontpage-middle-story"><a class="frontpage-middle-image" href="'+articleUrl(a)+'">'+articleImage(a,"feature-image")+'</a><div class="kicker">'+escapeHtml(categoryLabel(a.category||"INTERNACIONAL"))+'</div><h2><a href="'+articleUrl(a)+'">'+escapeHtml(title)+'</a></h2><p>'+escapeHtml(summary)+'</p><a class="front-read" href="'+articleUrl(a)+'">'+tr("readArticle")+' ↗</a></article>';
     }).join("")||'<p class="muted">'+(currentLanguage==="en"?"More headlines soon.":"Más titulares próximamente.")+'</p>';
   }
   const briefs=document.getElementById("latestBriefs");
