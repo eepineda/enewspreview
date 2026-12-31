@@ -1,0 +1,76 @@
+/* EVOFORD NEWS — full-viewport newspaper redesign, preview only.
+   Deliberately overrides the accumulated legacy homepage styles. */
+:root{--ep-ink:#111;--ep-navy:#102b4e;--ep-red:#a52d3a;--ep-rule:#d7d7d7}
+html,body{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow-x:hidden!important;background:#fff!important}
+body.evo-home-editorial{color:var(--ep-ink)!important;background:#fff!important}
+body.evo-home-editorial .ecosystem-nav,
+body.evo-home-editorial .home-account-strip{width:100%!important;max-width:none!important;background:#fff!important}
+body.evo-home-editorial .ecosystem-nav-inner,
+body.evo-home-editorial .home-account-strip__inner{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-left:clamp(20px,4vw,72px)!important;padding-right:clamp(20px,4vw,72px)!important}
+body.evo-home-editorial header.masthead{display:grid!important;grid-template-columns:1fr!important;grid-template-areas:"topline" "brand" "nav"!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0 clamp(20px,4vw,72px)!important;background:#fff!important}
+body.evo-home-editorial header.masthead .topline{grid-area:topline!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:20px!important;min-height:42px!important;border-bottom:1px solid var(--ep-rule)!important;font:10px Arial,sans-serif!important;letter-spacing:.12em!important}
+body.evo-home-editorial header.masthead .topline-description{display:none!important}
+body.evo-home-editorial header.masthead .language-switch{margin-left:auto!important}
+body.evo-home-editorial header.masthead .brand{grid-area:brand!important;display:flex!important;align-items:baseline!important;justify-content:center!important;align-self:center!important;width:max-content!important;max-width:100%!important;margin:0 auto!important;padding:25px 0 26px!important;color:var(--ep-navy)!important;font:700 clamp(42px,5vw,76px)/1 Georgia,"Times New Roman",serif!important;letter-spacing:-.06em!important;white-space:nowrap!important}
+body.evo-home-editorial header.masthead .brand em{color:var(--ep-red)!important;font-style:normal!important}
+body.evo-home-editorial header.masthead>.nav{grid-area:nav!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,1.3vw,22px)!important;width:100%!important;min-width:0!important;min-height:48px!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;border-top:1px solid #ccc!important;border-bottom:1px solid #222!important;scrollbar-width:none!important}
+body.evo-home-editorial header.masthead>.nav::-webkit-scrollbar{display:none!important}
+body.evo-home-editorial header.masthead>.nav>a{display:inline-flex!important;flex:0 0 auto!important;padding:14px 0!important;color:#222!important;background:transparent!important;text-decoration:none!important;font:500 clamp(10px,.78vw,13px)/1.2 Arial,sans-serif!important;white-space:nowrap!important}
+body.evo-home-editorial main.wrap{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0 clamp(20px,4vw,72px) 70px!important}
+body.evo-home-editorial main.wrap>.edition{display:flex!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:10px 0 18px!important;padding:8px 0!important;border:0!important;border-bottom:1px solid var(--ep-rule)!important;border-radius:0!important;background:#fff!important}
+body.evo-home-editorial main.wrap>.reader-tools{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0 0 22px!important;padding:12px 0 16px!important;border:0!important;border-bottom:1px solid var(--ep-rule)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+body.evo-home-editorial .reader-tools-heading h2{font:700 22px Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial .reader-search-row{display:grid!important;grid-template-columns:minmax(280px,1.5fr) minmax(150px,.7fr) minmax(150px,.7fr)!important;gap:10px!important}
+body.evo-home-editorial .frontpage{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0 0 32px!important;padding:14px 0 25px!important;border:0!important;border-top:2px solid #222!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+body.evo-home-editorial .frontpage-top{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 18px!important;padding:0 0 10px!important;border-bottom:1px solid var(--ep-rule)!important}
+body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.82fr)!important;grid-template-areas:"lead middle aside"!important;align-items:start!important;gap:clamp(18px,1.8vw,30px)!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+body.evo-home-editorial .frontpage-grid>#featuredStory{grid-area:lead!important;display:block!important;min-width:0!important;margin:0!important;padding:0 clamp(14px,1.5vw,24px) 0 0!important;border:0!important;border-right:1px solid var(--ep-rule)!important;border-radius:0!important;background:#fff!important;overflow:visible!important}
+body.evo-home-editorial #featuredStory>.front-card{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important}
+body.evo-home-editorial #featuredStory .front-card-image{display:block!important;width:100%!important;aspect-ratio:1.48!important;overflow:hidden!important;margin:0 0 10px!important}
+body.evo-home-editorial #featuredStory .front-card-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.evo-home-editorial #featuredStory .front-card-copy{padding:0!important}
+body.evo-home-editorial #featuredStory .front-card-copy h1{margin:10px 0!important;color:#111!important;font:700 clamp(30px,2.9vw,50px)/1.03 Georgia,"Times New Roman",serif!important;letter-spacing:-.035em!important}
+body.evo-home-editorial #featuredStory .front-card-copy h1 a,
+body.evo-home-editorial #frontpageLeft h2 a,
+body.evo-home-editorial #latestBriefs a{color:inherit!important;text-decoration:none!important}
+body.evo-home-editorial #featuredStory .front-card-copy .dek{margin:9px 0!important;color:#444!important;font:clamp(14px,1.15vw,17px)/1.45 Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial #featuredStory .feature-meta{margin-top:13px!important;color:#666!important;font:10px Arial,sans-serif!important}
+body.evo-home-editorial .frontpage-grid>#frontpageLeft{grid-area:middle!important;display:block!important;min-width:0!important;margin:0!important;padding:0 clamp(14px,1.5vw,24px) 0 0!important;border:0!important;border-right:1px solid var(--ep-rule)!important}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-story{display:block!important;min-width:0!important;margin:0 0 18px!important;padding:0 0 16px!important;border:0!important;border-bottom:1px solid var(--ep-rule)!important}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-image{display:block!important;width:100%!important;aspect-ratio:1.48!important;overflow:hidden!important;margin:0 0 9px!important}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-story h2{margin:7px 0!important;color:#111!important;font:700 clamp(19px,1.75vw,29px)/1.08 Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-story p{margin:7px 0!important;color:#555!important;font:14px/1.42 Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial .front-read{color:var(--ep-red)!important;text-decoration:none!important;font:700 10px Arial,sans-serif!important;text-transform:uppercase!important}
+body.evo-home-editorial .frontpage-grid>.frontpage-aside{grid-area:aside!important;display:block!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important}
+body.evo-home-editorial .frontpage-aside .aside-heading{display:flex!important;justify-content:space-between!important;padding:0 0 10px!important;border-bottom:2px solid #222!important;color:#555!important;font:700 9px Arial,sans-serif!important;letter-spacing:.1em!important}
+body.evo-home-editorial #latestBriefs{display:block!important;width:100%!important}
+body.evo-home-editorial #latestBriefs .brief-link{display:block!important;margin:0!important;padding:13px 0!important;border:0!important;border-bottom:1px solid var(--ep-rule)!important;color:#111!important;text-decoration:none!important}
+body.evo-home-editorial #latestBriefs .brief-link .number{display:none!important}
+body.evo-home-editorial #latestBriefs .brief-category{display:block!important;color:var(--ep-red)!important;font:700 9px Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+body.evo-home-editorial #latestBriefs .brief-link b{display:block!important;margin:5px 0!important;color:#111!important;font:700 clamp(17px,1.45vw,23px)/1.13 Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial #latestBriefs .brief-link p{margin:5px 0!important;color:#555!important;font:13px/1.4 Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial #latest-publications{width:100%!important;max-width:none!important;margin:28px 0 0!important;padding:16px 0 0!important;border-top:2px solid #222!important}
+body.evo-home-editorial #latest-publications .cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important;width:100%!important}
+body.evo-home-editorial #latest-publications .cards>.story{display:block!important;min-width:0!important;margin:0!important;padding:0 14px 16px 0!important;border:0!important;border-right:1px solid var(--ep-rule)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+body.evo-home-editorial #latest-publications .story img.story-image{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.5!important;object-fit:cover!important}
+body.evo-home-editorial #latest-publications .story-copy h3{color:#111!important;font:700 clamp(18px,1.45vw,23px)/1.12 Georgia,"Times New Roman",serif!important}
+body.evo-home-editorial .country-desk,body.evo-home-editorial .section{width:100%!important;max-width:none!important;margin-top:34px!important}
+@media(max-width:1100px){
+ body.evo-home-editorial main.wrap{padding-left:24px!important;padding-right:24px!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;grid-template-areas:"lead middle" "aside aside"!important}
+ body.evo-home-editorial .frontpage-grid>.frontpage-aside{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+ body.evo-home-editorial .frontpage-aside .aside-heading{grid-column:1/-1!important}
+ body.evo-home-editorial #latest-publications .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ body.evo-home-editorial header.masthead{padding-left:14px!important;padding-right:14px!important}
+ body.evo-home-editorial header.masthead .brand{font-size:clamp(34px,9vw,48px)!important;padding:18px 0!important}
+ body.evo-home-editorial header.masthead>.nav{justify-content:flex-start!important;gap:18px!important}
+ body.evo-home-editorial main.wrap{padding-left:14px!important;padding-right:14px!important}
+ body.evo-home-editorial .reader-search-row{grid-template-columns:1fr!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"lead" "middle" "aside"!important;gap:18px!important}
+ body.evo-home-editorial .frontpage-grid>#featuredStory,body.evo-home-editorial .frontpage-grid>#frontpageLeft{padding:0 0 16px!important;border-right:0!important;border-bottom:1px solid var(--ep-rule)!important}
+ body.evo-home-editorial .frontpage-grid>.frontpage-aside{display:block!important}
+ body.evo-home-editorial #latest-publications .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
