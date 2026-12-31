@@ -948,4 +948,59 @@ body.evo-home-editorial .frontpage{width:100%!important;box-sizing:border-box!im
  body.evo-home-editorial .frontpage-grid>.frontpage-aside{grid-area:aside!important;display:block!important}
 }
 </style>
+
+<style id="evo-home-viewport-layout-override">
+/* Use the full available desktop viewport; never trap the front page in a narrow centered wrapper. */
+html,body{width:100%!important;max-width:none!important;margin:0!important;overflow-x:hidden!important}
+body.evo-home-editorial .ecosystem-nav,
+body.evo-home-editorial .home-account-strip,
+body.evo-home-editorial header.masthead,
+body.evo-home-editorial main.wrap,
+body.evo-home-editorial footer{
+ box-sizing:border-box!important;width:100vw!important;max-width:none!important;
+ margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
+}
+body.evo-home-editorial header.masthead{
+ padding-left:clamp(24px,4vw,72px)!important;
+ padding-right:clamp(24px,4vw,72px)!important;
+}
+body.evo-home-editorial main.wrap{
+ padding-left:clamp(24px,4vw,72px)!important;
+ padding-right:clamp(24px,4vw,72px)!important;
+ padding-bottom:70px!important;
+}
+body.evo-home-editorial main.wrap>.edition,
+body.evo-home-editorial main.wrap>.frontpage,
+body.evo-home-editorial main.wrap>#latest-publications,
+body.evo-home-editorial main.wrap>.country-desk,
+body.evo-home-editorial main.wrap>.section{
+ width:100%!important;max-width:none!important;box-sizing:border-box!important;
+}
+body.evo-home-editorial .frontpage-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(250px,.82fr)!important;
+ grid-template-areas:"lead middle aside"!important;
+ gap:clamp(18px,2vw,32px)!important;
+ align-items:start!important;width:100%!important;
+}
+body.evo-home-editorial .frontpage-grid>#featuredStory{grid-area:lead!important;min-width:0!important;width:auto!important}
+body.evo-home-editorial .frontpage-grid>#frontpageLeft{grid-area:middle!important;display:block!important;min-width:0!important;width:auto!important}
+body.evo-home-editorial .frontpage-grid>.frontpage-aside{grid-area:aside!important;display:block!important;min-width:0!important;width:auto!important}
+body.evo-home-editorial #featuredStory .front-card-image,
+body.evo-home-editorial #frontpageLeft .frontpage-middle-image{display:block!important;width:100%!important;aspect-ratio:1.5!important;overflow:hidden!important}
+body.evo-home-editorial #featuredStory .front-card-image img,
+body.evo-home-editorial #frontpageLeft .frontpage-middle-image img{width:100%!important;height:100%!important;object-fit:cover!important}
+@media(max-width:1050px){
+ body.evo-home-editorial main.wrap{padding-left:24px!important;padding-right:24px!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;grid-template-areas:"lead middle" "aside aside"!important}
+ body.evo-home-editorial .frontpage-grid>.frontpage-aside{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ body.evo-home-editorial .frontpage-aside .aside-heading{grid-column:1/-1!important}
+}
+@media(max-width:700px){
+ body.evo-home-editorial header.masthead{padding-left:14px!important;padding-right:14px!important}
+ body.evo-home-editorial main.wrap{padding-left:14px!important;padding-right:14px!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"lead" "middle" "aside"!important;gap:18px!important}
+ body.evo-home-editorial .frontpage-grid>.frontpage-aside{display:block!important}
+}
+</style>
 </body></html>
