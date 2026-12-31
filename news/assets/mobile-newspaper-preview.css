@@ -89,3 +89,44 @@
 
 /* Final preview override: the public website has no persistent app toolbar. */
 @media (max-width:760px){html body.evo-home-editorial{padding-bottom:0!important}html body.evo-home-editorial .app-bottom-nav{display:none!important}}
+
+/* 2026-12-31 — clean newspaper hierarchy for the preview homepage */
+body.evo-home-editorial{background:#f4f2ed!important}
+body.evo-home-editorial .masthead{padding-top:20px!important}
+body.evo-home-editorial .top-promo-row,
+body.evo-home-editorial #printCoverPreview,
+body.evo-home-editorial #printCoverDialog{display:none!important}
+body.evo-home-editorial main.wrap{display:flex!important;flex-direction:column!important}
+body.evo-home-editorial main.wrap>.edition{order:1!important}
+body.evo-home-editorial main.wrap>.frontpage{order:2!important}
+body.evo-home-editorial main.wrap>#latest-publications{order:3!important}
+body.evo-home-editorial main.wrap>.ad-slot-banner{order:4!important}
+body.evo-home-editorial main.wrap>#sectionFeeds{order:5!important}
+body.evo-home-editorial main.wrap>.opinion{order:6!important}
+body.evo-home-editorial main.wrap>.country-desk{order:7!important}
+body.evo-home-editorial main.wrap>.reader-tools{order:8!important}
+body.evo-home-editorial main.wrap>#secciones{order:9!important}
+body.evo-home-editorial .frontpage{margin:18px 0 30px!important;padding:0!important}
+body.evo-home-editorial .frontpage-top{margin-bottom:13px!important}
+body.evo-home-editorial .frontpage-grid{gap:22px!important}
+body.evo-home-editorial .featured-story{background:#fff!important}
+body.evo-home-editorial .frontpage-aside{background:#fff!important;border-left:1px solid #ddd!important;border-radius:0!important}
+body.evo-home-editorial #latest-publications{margin-top:14px!important}
+body.evo-home-editorial #latest-publications .cards{align-items:stretch!important}
+body.evo-home-editorial .country-desk,
+body.evo-home-editorial .reader-tools{border:0!important;border-top:2px solid #172638!important;border-bottom:1px solid #d7d4cd!important;border-radius:0!important;padding:20px 0!important;background:transparent!important;box-shadow:none!important}
+body.evo-home-editorial .reader-tools{margin-top:22px!important}
+body.evo-home-editorial .home-subscription-banner{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:min(1160px,calc(100% - 48px))!important;margin:28px auto 0!important;box-shadow:none!important;border:1px solid #ddd!important;background:#fff!important;z-index:1!important}
+body.evo-home-editorial.has-home-subscription-banner{padding-bottom:0!important}
+body.evo-home-editorial .home-subscription-banner.is-footer-visible{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+@media(max-width:760px){
+ body.evo-home-editorial .masthead{padding-top:8px!important}
+ body.evo-home-editorial main.wrap{width:calc(100% - 28px)!important}
+ body.evo-home-editorial main.wrap>.edition{margin:10px 0 14px!important}
+ body.evo-home-editorial .frontpage{margin:10px 0 22px!important}
+ body.evo-home-editorial .frontpage-top{padding-bottom:8px!important;margin-bottom:10px!important}
+ body.evo-home-editorial .frontpage-aside{border-left:0!important;border-top:1px solid #bbb!important}
+ body.evo-home-editorial #latest-publications{margin-top:12px!important}
+ body.evo-home-editorial .home-subscription-banner{width:calc(100% - 28px)!important;margin:24px auto 0!important}
+ body.evo-home-editorial .home-subscription-banner__toggle{min-height:44px!important;padding:9px 12px!important}
+}
