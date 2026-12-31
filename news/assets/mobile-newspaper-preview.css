@@ -86,3 +86,6 @@
 @media (prefers-reduced-motion:reduce) {
   body.evo-home-editorial *, body.evo-home-editorial *::before, body.evo-home-editorial *::after { scroll-behavior:auto!important; transition:none!important; }
 }
+
+/* Final preview override: the public website has no persistent app toolbar. */
+@media (max-width:760px){html body.evo-home-editorial{padding-bottom:0!important}html body.evo-home-editorial .app-bottom-nav{display:none!important}}
