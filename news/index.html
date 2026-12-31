@@ -766,4 +766,54 @@ body.evo-home-editorial .frontpage-aside{min-width:0!important}
  window.addEventListener("evoford:languagechange",event=>applyCoverLanguage(event.detail?.language||"en"));
 })();
 </script>
+
+<style id="evo-newspaper-layout-final-20261231">
+/* Final homepage override: full browser width, newspaper-style layout. */
+html,body,body.evo-home-editorial{width:100%!important;max-width:none!important;margin:0!important;overflow-x:hidden!important}
+body.evo-home-editorial .ecosystem-nav-inner,
+body.evo-home-editorial .home-account-strip__inner,
+body.evo-home-editorial header.masthead,
+body.evo-home-editorial main.wrap{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+ left:auto!important;position:relative!important;box-sizing:border-box!important;
+}
+body.evo-home-editorial header.masthead{padding:18px clamp(22px,3.2vw,58px) 0!important}
+body.evo-home-editorial main.wrap{padding:0 clamp(22px,3.2vw,58px) 50px!important}
+body.evo-home-editorial .masthead .brand{font-size:clamp(42px,5.2vw,76px)!important}
+body.evo-home-editorial header.masthead>.nav{display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;gap:clamp(8px,1vw,18px)!important;overflow-x:auto!important;padding:12px 4px!important;background:#fff!important;border-top:1px solid #222!important;border-bottom:1px solid #d6d6d6!important}
+body.evo-home-editorial header.masthead>.nav>a{flex:0 0 auto!important;white-space:nowrap!important;font-size:clamp(11px,.85vw,14px)!important;color:#333!important;background:transparent!important;border:0!important;text-transform:none!important}
+body.evo-home-editorial .edition{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+body.evo-home-editorial .reader-tools,
+body.evo-home-editorial .frontpage,
+body.evo-home-editorial #latest-publications,
+body.evo-home-editorial .country-desk,
+body.evo-home-editorial .section,
+body.evo-home-editorial .opinion{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+body.evo-home-editorial .frontpage{padding:clamp(16px,2vw,30px)!important;border-radius:0!important;box-shadow:none!important}
+body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(280px,.85fr)!important;gap:clamp(18px,2vw,34px)!important}
+body.evo-home-editorial #frontpageLeft:empty{display:none!important}
+body.evo-home-editorial #frontpageLeft:empty+ .frontpage-aside{grid-column:2!important}
+body.evo-home-editorial .feature-visual{min-height:clamp(260px,34vw,520px)!important}
+body.evo-home-editorial .feature-copy h1{font-size:clamp(32px,3.6vw,58px)!important}
+body.evo-home-editorial #publishedArticles.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+body.evo-home-editorial .country-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){
+ body.evo-home-editorial main.wrap{padding-left:18px!important;padding-right:18px!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1.5fr) minmax(240px,.85fr)!important}
+ body.evo-home-editorial #publishedArticles.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+ body.evo-home-editorial header.masthead{padding:14px 14px 0!important}
+ body.evo-home-editorial main.wrap{padding:0 14px 40px!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1fr)!important}
+ body.evo-home-editorial #frontpageLeft:empty{display:none!important}
+ body.evo-home-editorial #frontpageLeft:empty+.frontpage-aside{grid-column:1!important}
+ body.evo-home-editorial .feature-visual{min-height:210px!important}
+ body.evo-home-editorial #publishedArticles.cards,
+ body.evo-home-editorial .country-grid{grid-template-columns:1fr!important}
+ body.evo-home-editorial .frontpage{padding:12px!important}
+ body.evo-home-editorial header.masthead>.nav{justify-content:flex-start!important}
+}
+</style>
+
 </body></html>
