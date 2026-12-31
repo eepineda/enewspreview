@@ -882,4 +882,33 @@ body.evo-home-editorial #secciones{padding-top:10px}
 }
 </style>
 
+
+<style id="evo-grid-hard-fix">
+/* Grid hard fix: preserve three sibling columns at desktop widths. */
+@media screen and (min-width:1100px){
+ body.evo-home-editorial main.wrap{width:100%!important;max-width:none!important;padding-left:clamp(28px,4vw,72px)!important;padding-right:clamp(28px,4vw,72px)!important}
+ body.evo-home-editorial .frontpage-grid{
+  display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,.9fr)!important;
+  grid-template-areas:"lead middle aside"!important;gap:26px!important;align-items:start!important
+ }
+ body.evo-home-editorial #featuredStory{grid-area:lead!important;width:auto!important;max-width:none!important}
+ body.evo-home-editorial #frontpageLeft{grid-area:middle!important;display:block!important;width:auto!important;max-width:none!important;min-width:0!important;visibility:visible!important;opacity:1!important}
+ body.evo-home-editorial .frontpage-aside{grid-area:aside!important;display:block!important;width:auto!important;max-width:none!important;min-width:0!important}
+ body.evo-home-editorial #frontpageLeft:empty{min-height:1px!important}
+}
+@media screen and (min-width:681px) and (max-width:1099px){
+ body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;grid-template-areas:"lead middle" "aside aside"!important;gap:20px!important}
+ body.evo-home-editorial #featuredStory{grid-area:lead!important}
+ body.evo-home-editorial #frontpageLeft{grid-area:middle!important;display:block!important;min-width:0!important}
+ body.evo-home-editorial .frontpage-aside{grid-area:aside!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ body.evo-home-editorial .frontpage-aside .aside-heading{grid-column:1/-1!important}
+}
+@media screen and (max-width:680px){
+ body.evo-home-editorial .frontpage-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"lead" "middle" "aside"!important;gap:18px!important}
+ body.evo-home-editorial #featuredStory{grid-area:lead!important}
+ body.evo-home-editorial #frontpageLeft{grid-area:middle!important;display:block!important;min-width:0!important}
+ body.evo-home-editorial .frontpage-aside{grid-area:aside!important;display:block!important}
+}
+</style>
+
 </body></html>
