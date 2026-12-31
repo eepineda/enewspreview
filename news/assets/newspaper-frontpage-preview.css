@@ -75,3 +75,75 @@ body.evo-home-editorial #latest-publications .cards>*:last-child{border-right:0!
  body.evo-home-editorial #latest-publications .cards>*{padding:13px 0!important;border-right:0!important;border-bottom:1px solid #ddd!important}
 }
 @media(prefers-reduced-motion:reduce){body.evo-home-editorial *{transition:none!important}}
+
+/* Final layout corrections: one shared grid, no nested card columns. */
+body.evo-home-editorial main.wrap{
+ width:min(1480px,calc(100% - 64px))!important;
+ max-width:1480px!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+body.evo-home-editorial .frontpage-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.86fr)!important;
+ gap:24px!important;
+ align-items:start!important;
+}
+body.evo-home-editorial #featuredStory>.front-card{
+ display:block!important;width:100%!important;max-width:none!important;
+ grid-template-columns:none!important;grid-template-rows:none!important;
+ gap:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;
+}
+body.evo-home-editorial #featuredStory .front-card-image{
+ display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:1.48/1!important;min-height:0!important;max-height:none!important;
+ margin:0!important;overflow:hidden!important;
+}
+body.evo-home-editorial #featuredStory .front-card-image img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;
+}
+body.evo-home-editorial #featuredStory .front-card-copy{
+ display:block!important;width:100%!important;max-width:none!important;
+ padding:13px 0 0!important;margin:0!important;
+}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-story{
+ display:block!important;width:100%!important;min-width:0!important;
+}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-image{
+ display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:16/9!important;min-height:0!important;overflow:hidden!important;
+}
+body.evo-home-editorial #frontpageLeft .frontpage-middle-image img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+body.evo-home-editorial .frontpage-aside{display:block!important;grid-column:auto!important}
+body.evo-home-editorial #latestBriefs .brief-link{
+ display:block!important;width:100%!important;color:inherit!important;text-decoration:none!important;
+}
+body.evo-home-editorial #latestBriefs .brief-link>div{display:block!important;min-width:0!important}
+body.evo-home-editorial #latest-publications .cards>.story{
+ display:block!important;min-width:0!important;overflow:hidden!important;
+}
+body.evo-home-editorial #latest-publications .cards>.story .story-link{
+ display:block!important;width:100%!important;
+}
+body.evo-home-editorial #latest-publications .cards>.story img.story-image{
+ display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:cover!important;
+}
+body.evo-home-editorial .country-desk{margin:30px 0!important}
+@media(max-width:1050px){
+ body.evo-home-editorial main.wrap{width:calc(100% - 40px)!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:18px!important}
+ body.evo-home-editorial .frontpage-aside{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 18px!important}
+ body.evo-home-editorial .frontpage-aside .aside-heading{grid-column:1/-1!important}
+}
+@media(max-width:700px){
+ body.evo-home-editorial main.wrap{width:calc(100% - 28px)!important}
+ body.evo-home-editorial .frontpage-grid{grid-template-columns:1fr!important;gap:0!important}
+ body.evo-home-editorial #featuredStory .front-card-image{aspect-ratio:16/9!important}
+ body.evo-home-editorial #frontpageLeft{grid-template-columns:1fr 1fr!important}
+ body.evo-home-editorial .frontpage-aside{grid-column:auto!important;display:block!important}
+ body.evo-home-editorial #latest-publications .cards{grid-template-columns:1fr!important}
+}
